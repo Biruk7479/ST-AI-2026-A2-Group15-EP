@@ -1,0 +1,6 @@
+1 groups x 4 seeds, 1 workers, script b809c5eb43f2
+pendigits     dynmsc_euclid  seed 29  k=2   ARI= 0.002      81.3s
+pendigits     dynmsc_euclid  seed 28  k=2   ARI= 0.002      89.8s
+pendigits     dynmsc_euclid  seed 27  k=2   ARI= 0.002      93.7s
+pendigits     dynmsc_euclid  seed 26  k=2   ARI= 0.002      88.6s
+finished in 5.9 min, 0 failed groups
