@@ -1,0 +1,28 @@
+\begin{table*}[!htbp]
+\caption{The same score, optimised two ways. DynMSC$_g$ maximises the plain Medoid Silhouette (MS) on DM-EP's geodesic distances over all points; DM-EP's final medoids are scored by the same MS on the same distance matrix. Medians over 30 seeds; $n_{\min}$: size of the smallest cluster. Where DynMSC$_g$ reaches a higher MS but a lower ARI, the plain MS optimum is a degenerate split, which DM-EP's density filter and size penalty rule out.}\label{tab:dynmsc}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\fitbox{\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{MS} & \multicolumn{2}{c}{ARI} & \multicolumn{2}{c}{$k$} & \multicolumn{2}{c}{$n_{\min}$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Dataset & DM-EP & DynMSC$_g$ & DM-EP & DynMSC$_g$ & DM-EP & DynMSC$_g$ & DM-EP & DynMSC$_g$ \\
+\midrule
+Iris & 0.905 & 0.906 & 0.568 & 0.568 & 2 & 2 & 50 & 50 \\
+Wine & 0.635 & 0.638 & 0.454 & 0.446 & 2 & 2 & 54 & 55 \\
+Seeds & 0.674 & 0.678 & 0.481 & 0.465 & 2 & 2 & 73 & 72 \\
+WDBC & 0.637 & 0.916 & 0.161 & 0.005 & 2 & 2 & 54 & 2 \\
+Banknote & 0.621 & 0.911 & 0.230 & -0.003 & 12 & 2 & 12 & 12 \\
+Digits & 0.455 & 0.955 & 0.642 & 0.000 & 9 & 2 & 36 & 1 \\
+Pendigits & 0.585 & 0.886 & 0.359 & 0.000 & 7 & 2 & 151 & 24 \\
+Blobs-convex & 0.962 & 0.964 & 1.000 & 1.000 & 3 & 3 & 166 & 166 \\
+Blobs-mild & 0.986 & 0.986 & 1.000 & 1.000 & 3 & 3 & 100 & 100 \\
+Blobs-hard & 0.899 & 0.990 & 0.820 & 1.000 & 2 & 3 & 225 & 50 \\
+Moons & 0.895 & 0.895 & 1.000 & 1.000 & 2 & 2 & 250 & 250 \\
+Moons-noisy & 0.652 & 0.653 & 0.652 & 0.639 & 2 & 2 & 228 & 226 \\
+Circles & 0.853 & 0.853 & 1.000 & 1.000 & 2 & 2 & 250 & 250 \\
+Circles-noisy & 0.644 & 0.666 & 0.183 & 0.156 & 13 & 22.5 & 16 & 1 \\
+Spirals & 0.759 & 0.763 & 0.705 & 0.211 & 2 & 18.5 & 210 & 3.5 \\
+\botrule
+\end{tabular}}
+\end{table*}

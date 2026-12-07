@@ -1,0 +1,30 @@
+\begin{table*}[!htbp]
+\caption{Euclidean Silhouette (the internal score required by the topic) of the methods not told $k$. It rewards compact, convex groups and is not a measure of non-convex recovery.}\label{tab:sil_free}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\fitbox{\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Dataset & DM-EP & SDPS & RS & DynMSC$_g$ & K-Means++$_s$ & WOA-kMed$_s$ & DynMSC & DBSCAN & HDBSCAN \\
+\midrule
+Iris & \textbf{0.582} & \textbf{0.582}$^{\approx}$ & \textbf{0.582}$^{\approx}$ & \textbf{0.582}$^{\approx}$ & \textbf{0.582}$^{\approx}$ & \textbf{0.582}$^{\approx}$ & \textbf{0.582}$^{\approx}$ & 0.548$^{+}$ & 0.495$^{+}$ \\
+Wine & 0.267 & 0.267$^{\approx}$ & 0.267$^{\approx}$ & 0.268$^{-}$ & \textbf{0.285}$^{-}$ & 0.271$^{-}$ & 0.201$^{+}$ & 0.230$^{+}$ & 0.138$^{+}$ \\
+Seeds & 0.465 & 0.465$^{\approx}$ & 0.465$^{\approx}$ & 0.465$^{+}$ & \textbf{0.466}$^{-}$ & 0.464$^{\approx}$ & 0.459$^{+}$ & 0.194$^{+}$ & 0.094$^{+}$ \\
+Blobs-convex & \textbf{0.854} & \textbf{0.854}$^{\approx}$ & \textbf{0.854}$^{\approx}$ & \textbf{0.854}$^{\approx}$ & \textbf{0.854}$^{\approx}$ & \textbf{0.854}$^{\approx}$ & \textbf{0.854}$^{\approx}$ & 0.568$^{+}$ & \textbf{0.854}$^{\approx}$ \\
+Blobs-hard & 0.706 & 0.706$^{\approx}$ & 0.706$^{-}$ & \textbf{0.885}$^{-}$ & 0.884$^{-}$ & \textbf{0.885}$^{-}$ & \textbf{0.885}$^{-}$ & 0.853$^{-}$ & \textbf{0.885}$^{-}$ \\
+Blobs-mild & \textbf{0.900} & \textbf{0.900}$^{\approx}$ & \textbf{0.900}$^{\approx}$ & \textbf{0.900}$^{\approx}$ & \textbf{0.900}$^{\approx}$ & \textbf{0.900}$^{\approx}$ & \textbf{0.900}$^{\approx}$ & 0.731$^{+}$ & \textbf{0.900}$^{\approx}$ \\
+Circles & 0.112 & 0.112$^{\approx}$ & 0.112$^{\approx}$ & 0.112$^{\approx}$ & \textbf{0.503}$^{-}$ & 0.460$^{-}$ & 0.500$^{-}$ & 0.042$^{+}$ & 0.112$^{\approx}$ \\
+Circles-noisy & 0.441 & 0.423$^{\approx}$ & 0.354$^{\approx}$ & 0.415$^{\approx}$ & \textbf{0.478}$^{-}$ & 0.427$^{\approx}$ & 0.477$^{-}$ & 0.086$^{+}$ & -0.095$^{+}$ \\
+Moons & 0.390 & 0.390$^{\approx}$ & 0.390$^{\approx}$ & 0.390$^{\approx}$ & 0.530$^{-}$ & 0.502$^{-}$ & \textbf{0.531}$^{-}$ & 0.275$^{+}$ & 0.390$^{\approx}$ \\
+Moons-noisy & 0.463 & 0.463$^{\approx}$ & 0.461$^{\approx}$ & 0.465$^{-}$ & \textbf{0.478}$^{-}$ & 0.477$^{-}$ & \textbf{0.478}$^{-}$ & 0.037$^{+}$ & -0.039$^{+}$ \\
+Spirals & 0.025 & 0.025$^{\approx}$ & 0.025$^{\approx}$ & 0.253$^{-}$ & 0.524$^{-}$ & 0.460$^{-}$ & \textbf{0.527}$^{-}$ & 0.294$^{-}$ & 0.288$^{-}$ \\
+WDBC & 0.375 & 0.375$^{\approx}$ & 0.351$^{+}$ & \textbf{0.661}$^{-}$ & 0.343$^{+}$ & 0.346$^{+}$ & 0.634$^{-}$ & 0.558$^{-}$ & -0.028$^{+}$ \\
+Banknote & 0.263 & 0.317$^{-}$ & 0.317$^{-}$ & 0.317$^{-}$ & 0.376$^{-}$ & 0.326$^{-}$ & \textbf{0.392}$^{-}$ & -0.019$^{+}$ & -0.047$^{+}$ \\
+Digits & 0.127 & 0.144$^{-}$ & 0.152$^{\approx}$ & 0.780$^{-}$ & 0.164$^{-}$ & 0.112$^{+}$ & \textbf{0.789}$^{-}$ & 0.573$^{-}$ & -0.079$^{+}$ \\
+Pendigits & 0.206 & 0.183$^{+}$ & 0.182$^{\approx}$ & \textbf{0.369}$^{-}$ & 0.290$^{\approx}$ & 0.255$^{\approx}$ & 0.248$^{-}$ & 0.154$^{+}$ & 0.081$^{+}$ \\
+\midrule
+W/T/L of DM-EP & -- & 1/12/2 & 1/12/2 & 1/6/8 & 1/4/10 & 2/6/7 & 2/3/10 & 11/0/4 & 9/4/2 \\
+Average rank & 5.43 & 5.43 & 5.67 & 4.03 & 2.93 & 4.03 & 3.03 & 7.13 & 7.30 \\
+\botrule
+\end{tabular}}
+\par\smallskip\noindent\parbox{\linewidth}{\footnotesize Median over 30 seeds (deterministic methods: their single value). Markers on a baseline compare it with DM-EP: $^{+}$ DM-EP significantly better, $^{-}$ significantly worse, $^{\approx}$ no significant difference (two-sided Wilcoxon signed-rank, paired by seed, Holm across datasets, $\alpha=0.05$). W/T/L counts these per column. Best median per row in bold. Friedman test over the 15 datasets: $p=5.4e-08$. Nemenyi critical difference of the average ranks: 3.10; DM-EP differs by more than this only from no method.}
+\end{table*}
