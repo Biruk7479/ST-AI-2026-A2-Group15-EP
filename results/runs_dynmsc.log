@@ -1,0 +1,898 @@
+30 groups x 30 seeds, 4 workers, script b809c5eb43f2
+digits        dynmsc_geo     seed  0  k=2   ARI= 0.000       2.5s
+digits        dynmsc_geo     seed  1  k=2   ARI= 0.000       2.5s
+digits        dynmsc_geo     seed  2  k=2   ARI= 0.000       2.6s
+digits        dynmsc_geo     seed  3  k=2   ARI= 0.000       2.3s
+digits        dynmsc_geo     seed  4  k=2   ARI= 0.000       2.2s
+digits        dynmsc_geo     seed  5  k=2   ARI= 0.000       2.4s
+digits        dynmsc_geo     seed  6  k=2   ARI= 0.000       2.5s
+digits        dynmsc_geo     seed  7  k=2   ARI= 0.000       2.4s
+digits        dynmsc_geo     seed  8  k=2   ARI= 0.000       2.3s
+digits        dynmsc_geo     seed  9  k=2   ARI= 0.000       2.2s
+digits        dynmsc_geo     seed 10  k=2   ARI= 0.000       2.4s
+digits        dynmsc_geo     seed 11  k=2   ARI= 0.000       2.5s
+digits        dynmsc_geo     seed 12  k=2   ARI= 0.000       2.7s
+digits        dynmsc_geo     seed 13  k=2   ARI= 0.000       2.8s
+digits        dynmsc_geo     seed 14  k=2   ARI= 0.000       2.4s
+digits        dynmsc_geo     seed 15  k=2   ARI= 0.000       2.7s
+digits        dynmsc_geo     seed 16  k=2   ARI= 0.000       2.4s
+digits        dynmsc_geo     seed 17  k=2   ARI= 0.000       2.5s
+digits        dynmsc_geo     seed 18  k=2   ARI= 0.000       2.7s
+digits        dynmsc_geo     seed 19  k=2   ARI= 0.000       2.6s
+digits        dynmsc_geo     seed 20  k=2   ARI= 0.000       2.3s
+digits        dynmsc_geo     seed 21  k=2   ARI= 0.000       2.5s
+digits        dynmsc_geo     seed 22  k=2   ARI= 0.000       3.1s
+digits        dynmsc_geo     seed 23  k=2   ARI= 0.000       2.5s
+digits        dynmsc_geo     seed 24  k=2   ARI= 0.000       2.5s
+digits        dynmsc_geo     seed 25  k=2   ARI= 0.000       2.5s
+digits        dynmsc_geo     seed 26  k=2   ARI= 0.000       2.6s
+digits        dynmsc_geo     seed 27  k=2   ARI= 0.000       2.8s
+digits        dynmsc_geo     seed 28  k=2   ARI= 0.000       3.1s
+digits        dynmsc_geo     seed 29  k=2   ARI= 0.000       3.1s
+digits        dynmsc_euclid  seed  0  k=2   ARI=-0.000       1.6s
+digits        dynmsc_euclid  seed  1  k=2   ARI=-0.000       2.0s
+digits        dynmsc_euclid  seed  2  k=2   ARI=-0.000       2.2s
+digits        dynmsc_euclid  seed  3  k=2   ARI=-0.000       1.7s
+digits        dynmsc_euclid  seed  4  k=2   ARI=-0.000       2.2s
+digits        dynmsc_euclid  seed  5  k=2   ARI=-0.000       2.0s
+digits        dynmsc_euclid  seed  6  k=2   ARI=-0.000       1.8s
+digits        dynmsc_euclid  seed  7  k=2   ARI=-0.000       1.8s
+digits        dynmsc_euclid  seed  8  k=3   ARI= 0.000       1.7s
+digits        dynmsc_euclid  seed  9  k=2   ARI=-0.000       2.0s
+digits        dynmsc_euclid  seed 10  k=2   ARI=-0.000       2.1s
+digits        dynmsc_euclid  seed 11  k=2   ARI=-0.000       1.9s
+digits        dynmsc_euclid  seed 12  k=2   ARI=-0.000       2.3s
+digits        dynmsc_euclid  seed 13  k=2   ARI=-0.000       2.5s
+digits        dynmsc_euclid  seed 14  k=2   ARI=-0.000       2.1s
+digits        dynmsc_euclid  seed 15  k=2   ARI=-0.000       2.4s
+digits        dynmsc_euclid  seed 16  k=2   ARI=-0.000       2.2s
+digits        dynmsc_euclid  seed 17  k=2   ARI=-0.000       2.0s
+digits        dynmsc_euclid  seed 18  k=2   ARI=-0.000       1.8s
+digits        dynmsc_euclid  seed 19  k=2   ARI=-0.000       3.7s
+digits        dynmsc_euclid  seed 20  k=2   ARI=-0.000       2.7s
+digits        dynmsc_euclid  seed 21  k=2   ARI=-0.000       2.8s
+digits        dynmsc_euclid  seed 22  k=2   ARI=-0.000       2.0s
+digits        dynmsc_euclid  seed 23  k=2   ARI=-0.000       2.4s
+digits        dynmsc_euclid  seed 24  k=2   ARI=-0.000       3.1s
+digits        dynmsc_euclid  seed 25  k=2   ARI=-0.000       2.4s
+digits        dynmsc_euclid  seed 26  k=2   ARI=-0.000       2.6s
+digits        dynmsc_euclid  seed 27  k=2   ARI=-0.000       2.2s
+digits        dynmsc_euclid  seed 28  k=2   ARI=-0.000       2.1s
+digits        dynmsc_euclid  seed 29  k=2   ARI=-0.000       2.7s
+banknote      dynmsc_euclid  seed  0  k=2   ARI= 0.050       1.2s
+banknote      dynmsc_euclid  seed  1  k=2   ARI= 0.050       1.3s
+banknote      dynmsc_euclid  seed  2  k=2   ARI= 0.050       1.4s
+banknote      dynmsc_euclid  seed  3  k=2   ARI= 0.050       1.2s
+banknote      dynmsc_euclid  seed  4  k=2   ARI= 0.050       1.4s
+banknote      dynmsc_euclid  seed  5  k=2   ARI= 0.050       1.4s
+banknote      dynmsc_euclid  seed  6  k=2   ARI= 0.050       1.2s
+banknote      dynmsc_euclid  seed  7  k=2   ARI= 0.050       1.6s
+banknote      dynmsc_euclid  seed  8  k=2   ARI= 0.050       1.9s
+banknote      dynmsc_euclid  seed  9  k=2   ARI= 0.050       2.2s
+banknote      dynmsc_euclid  seed 10  k=2   ARI= 0.050       2.1s
+banknote      dynmsc_euclid  seed 11  k=2   ARI= 0.050       2.1s
+banknote      dynmsc_euclid  seed 12  k=2   ARI= 0.050       2.0s
+banknote      dynmsc_euclid  seed 13  k=2   ARI= 0.050       2.1s
+banknote      dynmsc_euclid  seed 14  k=2   ARI= 0.050       2.0s
+banknote      dynmsc_euclid  seed 15  k=2   ARI= 0.050       1.9s
+banknote      dynmsc_euclid  seed 16  k=2   ARI= 0.050       2.0s
+banknote      dynmsc_euclid  seed 17  k=2   ARI= 0.050       1.9s
+banknote      dynmsc_euclid  seed 18  k=2   ARI= 0.050       1.8s
+banknote      dynmsc_euclid  seed 19  k=2   ARI= 0.050       1.4s
+banknote      dynmsc_euclid  seed 20  k=2   ARI= 0.050       1.5s
+banknote      dynmsc_euclid  seed 21  k=2   ARI= 0.050       2.3s
+banknote      dynmsc_euclid  seed 22  k=2   ARI= 0.050       2.3s
+banknote      dynmsc_euclid  seed 23  k=2   ARI= 0.050       2.1s
+banknote      dynmsc_euclid  seed 24  k=2   ARI= 0.050       2.1s
+banknote      dynmsc_euclid  seed 25  k=2   ARI= 0.050       2.1s
+banknote      dynmsc_euclid  seed 26  k=2   ARI= 0.050       2.1s
+banknote      dynmsc_euclid  seed 27  k=2   ARI= 0.050       1.9s
+banknote      dynmsc_euclid  seed 28  k=2   ARI= 0.050       2.1s
+banknote      dynmsc_euclid  seed 29  k=2   ARI= 0.050       1.4s
+banknote      dynmsc_geo     seed  0  k=2   ARI=-0.003       2.1s
+banknote      dynmsc_geo     seed  1  k=2   ARI=-0.003       2.2s
+banknote      dynmsc_geo     seed  2  k=2   ARI=-0.003       2.0s
+banknote      dynmsc_geo     seed  3  k=2   ARI=-0.003       2.0s
+banknote      dynmsc_geo     seed  4  k=2   ARI=-0.003       2.0s
+banknote      dynmsc_geo     seed  5  k=2   ARI=-0.003       2.1s
+banknote      dynmsc_geo     seed  6  k=2   ARI=-0.003       2.1s
+banknote      dynmsc_geo     seed  7  k=2   ARI=-0.003       2.3s
+banknote      dynmsc_geo     seed  8  k=2   ARI=-0.003       2.0s
+banknote      dynmsc_geo     seed  9  k=2   ARI=-0.003       2.2s
+banknote      dynmsc_geo     seed 10  k=2   ARI=-0.003       2.0s
+banknote      dynmsc_geo     seed 11  k=2   ARI=-0.003       2.1s
+banknote      dynmsc_geo     seed 12  k=2   ARI=-0.003       2.3s
+banknote      dynmsc_geo     seed 13  k=2   ARI=-0.003       2.3s
+banknote      dynmsc_geo     seed 14  k=2   ARI=-0.003       2.4s
+banknote      dynmsc_geo     seed 15  k=2   ARI=-0.003       2.4s
+banknote      dynmsc_geo     seed 16  k=2   ARI=-0.003       2.4s
+banknote      dynmsc_geo     seed 17  k=2   ARI=-0.003       2.6s
+banknote      dynmsc_geo     seed 18  k=2   ARI=-0.003       2.2s
+banknote      dynmsc_geo     seed 19  k=2   ARI=-0.003       3.0s
+banknote      dynmsc_geo     seed 20  k=2   ARI=-0.003       2.5s
+banknote      dynmsc_geo     seed 21  k=2   ARI=-0.003       2.2s
+banknote      dynmsc_geo     seed 22  k=2   ARI=-0.003       2.0s
+banknote      dynmsc_geo     seed 23  k=2   ARI=-0.003       2.2s
+banknote      dynmsc_geo     seed 24  k=2   ARI=-0.003       2.1s
+banknote      dynmsc_geo     seed 25  k=2   ARI=-0.003       2.2s
+banknote      dynmsc_geo     seed 26  k=2   ARI=-0.003       2.1s
+banknote      dynmsc_geo     seed 27  k=2   ARI=-0.003       3.0s
+banknote      dynmsc_geo     seed 28  k=2   ARI=-0.003       2.3s
+banknote      dynmsc_geo     seed 29  k=2   ARI=-0.003       2.4s
+breast_cancer dynmsc_geo     seed  0  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed  1  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed  2  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed  3  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed  4  k=2   ARI= 0.005       0.2s
+breast_cancer dynmsc_geo     seed  5  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed  6  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed  7  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed  8  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed  9  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 10  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 11  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 12  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 13  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 14  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 15  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 16  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 17  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 18  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 19  k=2   ARI= 0.005       0.2s
+breast_cancer dynmsc_geo     seed 20  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 21  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 22  k=2   ARI= 0.005       0.2s
+breast_cancer dynmsc_geo     seed 23  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 24  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 25  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 26  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 27  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 28  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_geo     seed 29  k=2   ARI= 0.005       0.3s
+breast_cancer dynmsc_euclid  seed  0  k=2   ARI= 0.007       0.2s
+breast_cancer dynmsc_euclid  seed  1  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed  2  k=2   ARI= 0.007       0.2s
+breast_cancer dynmsc_euclid  seed  3  k=2   ARI= 0.007       0.2s
+breast_cancer dynmsc_euclid  seed  4  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed  5  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed  6  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed  7  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed  8  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed  9  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 10  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 11  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 12  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 13  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 14  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 15  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 16  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 17  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 18  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 19  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 20  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 21  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 22  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 23  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 24  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 25  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 26  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 27  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 28  k=2   ARI= 0.007       0.3s
+breast_cancer dynmsc_euclid  seed 29  k=2   ARI= 0.007       0.3s
+moons         dynmsc_euclid  seed  0  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed  1  k=11  ARI= 0.184       0.2s
+moons         dynmsc_euclid  seed  2  k=10  ARI= 0.209       0.1s
+moons         dynmsc_euclid  seed  3  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed  4  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed  5  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed  6  k=10  ARI= 0.209       0.1s
+moons         dynmsc_euclid  seed  7  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed  8  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed  9  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 10  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 11  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 12  k=10  ARI= 0.209       0.1s
+moons         dynmsc_euclid  seed 13  k=10  ARI= 0.209       0.1s
+moons         dynmsc_euclid  seed 14  k=11  ARI= 0.184       0.2s
+moons         dynmsc_euclid  seed 15  k=10  ARI= 0.209       0.2s
+moons         dynmsc_euclid  seed 16  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 17  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 18  k=10  ARI= 0.209       0.2s
+moons         dynmsc_euclid  seed 19  k=10  ARI= 0.209       0.2s
+moons         dynmsc_euclid  seed 20  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 21  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 22  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 23  k=10  ARI= 0.209       0.1s
+moons         dynmsc_euclid  seed 24  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 25  k=10  ARI= 0.209       0.1s
+moons         dynmsc_euclid  seed 26  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 27  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 28  k=11  ARI= 0.184       0.1s
+moons         dynmsc_euclid  seed 29  k=11  ARI= 0.184       0.1s
+moons         dynmsc_geo     seed  0  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed  1  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed  2  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed  3  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed  4  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed  5  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed  6  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed  7  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed  8  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed  9  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 10  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 11  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 12  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 13  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 14  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 15  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 16  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 17  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 18  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 19  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 20  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 21  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 22  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 23  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 24  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 25  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 26  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 27  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 28  k=2   ARI= 1.000       0.2s
+moons         dynmsc_geo     seed 29  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed  0  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed  1  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed  2  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed  3  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed  4  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed  5  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed  6  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed  7  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed  8  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed  9  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 10  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 11  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 12  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 13  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 14  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 15  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 16  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 17  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 18  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 19  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 20  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 21  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 22  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 23  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 24  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 25  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 26  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 27  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 28  k=2   ARI= 1.000       0.2s
+circles       dynmsc_geo     seed 29  k=2   ARI= 1.000       0.2s
+circles       dynmsc_euclid  seed  0  k=21  ARI= 0.108       0.2s
+circles       dynmsc_euclid  seed  1  k=23  ARI= 0.102       0.2s
+circles       dynmsc_euclid  seed  2  k=21  ARI= 0.107       0.2s
+circles       dynmsc_euclid  seed  3  k=21  ARI= 0.108       0.2s
+circles       dynmsc_euclid  seed  4  k=22  ARI= 0.101       0.2s
+circles       dynmsc_euclid  seed  5  k=23  ARI= 0.102       0.2s
+circles       dynmsc_euclid  seed  6  k=22  ARI= 0.101       0.2s
+circles       dynmsc_euclid  seed  7  k=23  ARI= 0.102       0.2s
+circles       dynmsc_euclid  seed  8  k=22  ARI= 0.101       0.2s
+circles       dynmsc_euclid  seed  9  k=23  ARI= 0.102       0.2s
+circles       dynmsc_euclid  seed 10  k=19  ARI= 0.112       0.2s
+circles       dynmsc_euclid  seed 11  k=20  ARI= 0.111       0.2s
+circles       dynmsc_euclid  seed 12  k=20  ARI= 0.110       0.2s
+circles       dynmsc_euclid  seed 13  k=22  ARI= 0.101       0.2s
+circles       dynmsc_euclid  seed 14  k=23  ARI= 0.103       0.2s
+circles       dynmsc_euclid  seed 15  k=21  ARI= 0.108       0.2s
+circles       dynmsc_euclid  seed 16  k=22  ARI= 0.105       0.2s
+circles       dynmsc_euclid  seed 17  k=22  ARI= 0.105       0.2s
+circles       dynmsc_euclid  seed 18  k=21  ARI= 0.109       0.2s
+circles       dynmsc_euclid  seed 19  k=21  ARI= 0.109       0.2s
+circles       dynmsc_euclid  seed 20  k=22  ARI= 0.105       0.2s
+circles       dynmsc_euclid  seed 21  k=23  ARI= 0.097       0.2s
+circles       dynmsc_euclid  seed 22  k=22  ARI= 0.105       0.2s
+circles       dynmsc_euclid  seed 23  k=22  ARI= 0.101       0.2s
+circles       dynmsc_euclid  seed 24  k=21  ARI= 0.108       0.2s
+circles       dynmsc_euclid  seed 25  k=22  ARI= 0.105       0.2s
+circles       dynmsc_euclid  seed 26  k=20  ARI= 0.109       0.2s
+circles       dynmsc_euclid  seed 27  k=21  ARI= 0.108       0.2s
+circles       dynmsc_euclid  seed 28  k=22  ARI= 0.105       0.2s
+circles       dynmsc_euclid  seed 29  k=20  ARI= 0.111       0.2s
+moons_noisy   dynmsc_euclid  seed  0  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed  1  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed  2  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed  3  k=2   ARI= 0.472       0.1s
+moons_noisy   dynmsc_euclid  seed  4  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed  5  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed  6  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed  7  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed  8  k=2   ARI= 0.472       0.1s
+moons_noisy   dynmsc_euclid  seed  9  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed 10  k=2   ARI= 0.472       0.1s
+moons_noisy   dynmsc_euclid  seed 11  k=2   ARI= 0.472       0.1s
+moons_noisy   dynmsc_euclid  seed 12  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed 13  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed 14  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed 15  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed 16  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed 17  k=2   ARI= 0.472       0.3s
+moons_noisy   dynmsc_euclid  seed 18  k=2   ARI= 0.472       0.3s
+moons_noisy   dynmsc_euclid  seed 19  k=2   ARI= 0.472       0.3s
+moons_noisy   dynmsc_euclid  seed 20  k=2   ARI= 0.472       0.4s
+moons_noisy   dynmsc_euclid  seed 21  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed 22  k=2   ARI= 0.472       0.4s
+moons_noisy   dynmsc_euclid  seed 23  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed 24  k=2   ARI= 0.472       0.3s
+moons_noisy   dynmsc_euclid  seed 25  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed 26  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_euclid  seed 27  k=2   ARI= 0.472       0.3s
+moons_noisy   dynmsc_euclid  seed 28  k=2   ARI= 0.472       0.3s
+moons_noisy   dynmsc_euclid  seed 29  k=2   ARI= 0.472       0.2s
+moons_noisy   dynmsc_geo     seed  0  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed  1  k=2   ARI= 0.639       0.3s
+moons_noisy   dynmsc_geo     seed  2  k=2   ARI= 0.639       0.3s
+moons_noisy   dynmsc_geo     seed  3  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed  4  k=2   ARI= 0.639       0.5s
+moons_noisy   dynmsc_geo     seed  5  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed  6  k=2   ARI= 0.639       0.5s
+moons_noisy   dynmsc_geo     seed  7  k=2   ARI= 0.639       0.3s
+moons_noisy   dynmsc_geo     seed  8  k=2   ARI= 0.639       0.3s
+moons_noisy   dynmsc_geo     seed  9  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed 10  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed 11  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed 12  k=2   ARI= 0.639       0.5s
+moons_noisy   dynmsc_geo     seed 13  k=2   ARI= 0.639       0.5s
+moons_noisy   dynmsc_geo     seed 14  k=2   ARI= 0.639       0.3s
+moons_noisy   dynmsc_geo     seed 15  k=2   ARI= 0.639       0.3s
+moons_noisy   dynmsc_geo     seed 16  k=2   ARI= 0.639       0.3s
+moons_noisy   dynmsc_geo     seed 17  k=2   ARI= 0.639       0.3s
+moons_noisy   dynmsc_geo     seed 18  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed 19  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed 20  k=2   ARI= 0.639       0.5s
+moons_noisy   dynmsc_geo     seed 21  k=2   ARI= 0.639       0.5s
+moons_noisy   dynmsc_geo     seed 22  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed 23  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed 24  k=2   ARI= 0.639       0.3s
+moons_noisy   dynmsc_geo     seed 25  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed 26  k=2   ARI= 0.639       0.4s
+moons_noisy   dynmsc_geo     seed 27  k=2   ARI= 0.639       0.3s
+moons_noisy   dynmsc_geo     seed 28  k=2   ARI= 0.639       0.3s
+moons_noisy   dynmsc_geo     seed 29  k=2   ARI= 0.639       0.3s
+circles_noisy dynmsc_euclid  seed  0  k=20  ARI= 0.109       0.3s
+circles_noisy dynmsc_euclid  seed  1  k=21  ARI= 0.109       0.2s
+circles_noisy dynmsc_euclid  seed  2  k=19  ARI= 0.113       0.2s
+circles_noisy dynmsc_euclid  seed  3  k=19  ARI= 0.113       0.4s
+circles_noisy dynmsc_euclid  seed  4  k=19  ARI= 0.113       0.3s
+circles_noisy dynmsc_euclid  seed  5  k=21  ARI= 0.109       0.2s
+circles_noisy dynmsc_euclid  seed  6  k=19  ARI= 0.113       0.2s
+circles_noisy dynmsc_euclid  seed  7  k=19  ARI= 0.113       0.2s
+circles_noisy dynmsc_euclid  seed  8  k=20  ARI= 0.109       0.2s
+circles_noisy dynmsc_euclid  seed  9  k=21  ARI= 0.109       0.2s
+circles_noisy dynmsc_euclid  seed 10  k=19  ARI= 0.111       0.1s
+circles_noisy dynmsc_euclid  seed 11  k=23  ARI= 0.104       0.1s
+circles_noisy dynmsc_euclid  seed 12  k=19  ARI= 0.113       0.2s
+circles_noisy dynmsc_euclid  seed 13  k=19  ARI= 0.113       0.2s
+circles_noisy dynmsc_euclid  seed 14  k=19  ARI= 0.113       0.1s
+circles_noisy dynmsc_euclid  seed 15  k=18  ARI= 0.117       0.1s
+circles_noisy dynmsc_euclid  seed 16  k=19  ARI= 0.113       0.1s
+circles_noisy dynmsc_euclid  seed 17  k=20  ARI= 0.109       0.1s
+circles_noisy dynmsc_euclid  seed 18  k=21  ARI= 0.109       0.2s
+circles_noisy dynmsc_euclid  seed 19  k=21  ARI= 0.109       0.1s
+circles_noisy dynmsc_euclid  seed 20  k=19  ARI= 0.113       0.2s
+circles_noisy dynmsc_euclid  seed 21  k=23  ARI= 0.105       0.2s
+circles_noisy dynmsc_euclid  seed 22  k=20  ARI= 0.109       0.2s
+circles_noisy dynmsc_euclid  seed 23  k=19  ARI= 0.113       0.2s
+circles_noisy dynmsc_euclid  seed 24  k=22  ARI= 0.111       0.2s
+circles_noisy dynmsc_euclid  seed 25  k=19  ARI= 0.113       0.2s
+circles_noisy dynmsc_euclid  seed 26  k=21  ARI= 0.107       0.2s
+circles_noisy dynmsc_euclid  seed 27  k=18  ARI= 0.117       0.2s
+circles_noisy dynmsc_euclid  seed 28  k=23  ARI= 0.106       0.2s
+circles_noisy dynmsc_euclid  seed 29  k=19  ARI= 0.113       0.2s
+circles_noisy dynmsc_geo     seed  0  k=23  ARI= 0.156       0.3s
+circles_noisy dynmsc_geo     seed  1  k=23  ARI= 0.156       0.3s
+circles_noisy dynmsc_geo     seed  2  k=23  ARI= 0.153       0.3s
+circles_noisy dynmsc_geo     seed  3  k=23  ARI= 0.125       0.3s
+circles_noisy dynmsc_geo     seed  4  k=15  ARI= 0.174       0.3s
+circles_noisy dynmsc_geo     seed  5  k=22  ARI= 0.223       0.3s
+circles_noisy dynmsc_geo     seed  6  k=23  ARI= 0.141       0.3s
+circles_noisy dynmsc_geo     seed  7  k=13  ARI= 0.179       0.3s
+circles_noisy dynmsc_geo     seed  8  k=22  ARI= 0.171       0.3s
+circles_noisy dynmsc_geo     seed  9  k=15  ARI= 0.174       0.3s
+circles_noisy dynmsc_geo     seed 10  k=23  ARI= 0.128       0.5s
+circles_noisy dynmsc_geo     seed 11  k=22  ARI= 0.171       0.3s
+circles_noisy dynmsc_geo     seed 12  k=13  ARI= 0.179       0.3s
+circles_noisy dynmsc_geo     seed 13  k=15  ARI= 0.174       0.3s
+circles_noisy dynmsc_geo     seed 14  k=23  ARI= 0.155       0.3s
+circles_noisy dynmsc_geo     seed 15  k=23  ARI= 0.156       0.3s
+circles_noisy dynmsc_geo     seed 16  k=15  ARI= 0.174       0.3s
+circles_noisy dynmsc_geo     seed 17  k=23  ARI= 0.154       0.3s
+circles_noisy dynmsc_geo     seed 18  k=23  ARI= 0.125       0.3s
+circles_noisy dynmsc_geo     seed 19  k=20  ARI= 0.160       0.3s
+circles_noisy dynmsc_geo     seed 20  k=20  ARI= 0.156       0.3s
+circles_noisy dynmsc_geo     seed 21  k=23  ARI= 0.142       0.3s
+circles_noisy dynmsc_geo     seed 22  k=23  ARI= 0.141       0.3s
+circles_noisy dynmsc_geo     seed 23  k=15  ARI= 0.174       0.3s
+circles_noisy dynmsc_geo     seed 24  k=16  ARI= 0.174       0.3s
+circles_noisy dynmsc_geo     seed 25  k=23  ARI= 0.153       0.3s
+circles_noisy dynmsc_geo     seed 26  k=23  ARI= 0.156       0.3s
+circles_noisy dynmsc_geo     seed 27  k=16  ARI= 0.158       0.3s
+circles_noisy dynmsc_geo     seed 28  k=23  ARI= 0.155       0.3s
+circles_noisy dynmsc_geo     seed 29  k=18  ARI= 0.173       0.3s
+spirals       dynmsc_euclid  seed  0  k=23  ARI= 0.092       0.1s
+spirals       dynmsc_euclid  seed  1  k=23  ARI= 0.090       0.1s
+spirals       dynmsc_euclid  seed  2  k=23  ARI= 0.091       0.1s
+spirals       dynmsc_euclid  seed  3  k=23  ARI= 0.092       0.1s
+spirals       dynmsc_euclid  seed  4  k=23  ARI= 0.090       0.1s
+spirals       dynmsc_euclid  seed  5  k=23  ARI= 0.090       0.1s
+spirals       dynmsc_euclid  seed  6  k=22  ARI= 0.094       0.2s
+spirals       dynmsc_euclid  seed  7  k=23  ARI= 0.090       0.2s
+spirals       dynmsc_euclid  seed  8  k=23  ARI= 0.090       0.2s
+spirals       dynmsc_euclid  seed  9  k=23  ARI= 0.091       0.1s
+spirals       dynmsc_euclid  seed 10  k=23  ARI= 0.092       0.1s
+spirals       dynmsc_euclid  seed 11  k=23  ARI= 0.093       0.1s
+spirals       dynmsc_euclid  seed 12  k=23  ARI= 0.090       0.1s
+spirals       dynmsc_euclid  seed 13  k=23  ARI= 0.092       0.1s
+spirals       dynmsc_euclid  seed 14  k=23  ARI= 0.090       0.1s
+spirals       dynmsc_euclid  seed 15  k=23  ARI= 0.090       0.1s
+spirals       dynmsc_euclid  seed 16  k=23  ARI= 0.092       0.1s
+spirals       dynmsc_euclid  seed 17  k=23  ARI= 0.092       0.1s
+spirals       dynmsc_euclid  seed 18  k=23  ARI= 0.090       0.1s
+spirals       dynmsc_euclid  seed 19  k=23  ARI= 0.093       0.1s
+spirals       dynmsc_euclid  seed 20  k=23  ARI= 0.090       0.1s
+spirals       dynmsc_euclid  seed 21  k=23  ARI= 0.093       0.1s
+spirals       dynmsc_euclid  seed 22  k=23  ARI= 0.096       0.1s
+spirals       dynmsc_euclid  seed 23  k=23  ARI= 0.093       0.2s
+spirals       dynmsc_euclid  seed 24  k=22  ARI= 0.098       0.1s
+spirals       dynmsc_euclid  seed 25  k=23  ARI= 0.090       0.1s
+spirals       dynmsc_euclid  seed 26  k=23  ARI= 0.100       0.1s
+spirals       dynmsc_euclid  seed 27  k=22  ARI= 0.094       0.2s
+spirals       dynmsc_euclid  seed 28  k=23  ARI= 0.090       0.1s
+spirals       dynmsc_euclid  seed 29  k=23  ARI= 0.095       0.1s
+spirals       dynmsc_geo     seed  0  k=18  ARI= 0.200       0.3s
+spirals       dynmsc_geo     seed  1  k=18  ARI= 0.200       0.3s
+spirals       dynmsc_geo     seed  2  k=22  ARI= 0.222       0.3s
+spirals       dynmsc_geo     seed  3  k=2   ARI= 0.705       0.3s
+spirals       dynmsc_geo     seed  4  k=2   ARI= 0.705       0.3s
+spirals       dynmsc_geo     seed  5  k=13  ARI= 0.279       0.3s
+spirals       dynmsc_geo     seed  6  k=23  ARI= 0.193       0.3s
+spirals       dynmsc_geo     seed  7  k=18  ARI= 0.200       0.3s
+spirals       dynmsc_geo     seed  8  k=23  ARI= 0.195       0.3s
+spirals       dynmsc_geo     seed  9  k=2   ARI= 0.705       0.3s
+spirals       dynmsc_geo     seed 10  k=2   ARI= 0.705       0.3s
+spirals       dynmsc_geo     seed 11  k=23  ARI= 0.197       0.3s
+spirals       dynmsc_geo     seed 12  k=18  ARI= 0.311       0.3s
+spirals       dynmsc_geo     seed 13  k=19  ARI= 0.226       0.3s
+spirals       dynmsc_geo     seed 14  k=23  ARI= 0.195       0.3s
+spirals       dynmsc_geo     seed 15  k=18  ARI= 0.200       0.3s
+spirals       dynmsc_geo     seed 16  k=19  ARI= 0.222       0.3s
+spirals       dynmsc_geo     seed 17  k=21  ARI= 0.195       0.3s
+spirals       dynmsc_geo     seed 18  k=22  ARI= 0.222       0.3s
+spirals       dynmsc_geo     seed 19  k=14  ARI= 0.225       0.3s
+spirals       dynmsc_geo     seed 20  k=19  ARI= 0.196       0.3s
+spirals       dynmsc_geo     seed 21  k=23  ARI= 0.197       0.3s
+spirals       dynmsc_geo     seed 22  k=2   ARI= 0.705       0.3s
+spirals       dynmsc_geo     seed 23  k=19  ARI= 0.196       0.3s
+spirals       dynmsc_geo     seed 24  k=14  ARI= 0.225       0.3s
+spirals       dynmsc_geo     seed 25  k=14  ARI= 0.225       0.3s
+spirals       dynmsc_geo     seed 26  k=23  ARI= 0.222       0.3s
+spirals       dynmsc_geo     seed 27  k=18  ARI= 0.200       0.3s
+spirals       dynmsc_geo     seed 28  k=19  ARI= 0.196       0.3s
+spirals       dynmsc_geo     seed 29  k=23  ARI= 0.194       0.3s
+blobs_mild    dynmsc_euclid  seed  0  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed  1  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_euclid  seed  2  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed  3  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_euclid  seed  4  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed  5  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed  6  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed  7  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed  8  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_euclid  seed  9  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_euclid  seed 10  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 11  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 12  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 13  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 14  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 15  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 16  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 17  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 18  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 19  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 20  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_euclid  seed 21  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 22  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 23  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_euclid  seed 24  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 25  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 26  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 27  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_euclid  seed 28  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_euclid  seed 29  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed  0  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed  1  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed  2  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed  3  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed  4  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed  5  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed  6  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed  7  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed  8  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed  9  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 10  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 11  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 12  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 13  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed 14  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed 15  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 16  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 17  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed 18  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 19  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 20  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 21  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 22  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed 23  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 24  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed 25  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 26  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 27  k=3   ARI= 1.000       0.2s
+blobs_mild    dynmsc_geo     seed 28  k=3   ARI= 1.000       0.1s
+blobs_mild    dynmsc_geo     seed 29  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed  0  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed  1  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed  2  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed  3  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed  4  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed  5  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed  6  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed  7  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed  8  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed  9  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed 10  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed 11  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed 12  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 13  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 14  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed 15  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed 16  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 17  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed 18  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed 19  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 20  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 21  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_euclid  seed 22  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 23  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 24  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 25  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 26  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 27  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 28  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_euclid  seed 29  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_geo     seed  0  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_geo     seed  1  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed  2  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_geo     seed  3  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed  4  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed  5  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed  6  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_geo     seed  7  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_geo     seed  8  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed  9  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 10  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 11  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 12  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 13  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_geo     seed 14  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 15  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 16  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_geo     seed 17  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 18  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 19  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 20  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_geo     seed 21  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 22  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_geo     seed 23  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 24  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 25  k=3   ARI= 1.000       0.1s
+blobs_hard    dynmsc_geo     seed 26  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 27  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 28  k=3   ARI= 1.000       0.2s
+blobs_hard    dynmsc_geo     seed 29  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed  0  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed  1  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed  2  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed  3  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed  4  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed  5  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed  6  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed  7  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed  8  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed  9  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed 10  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 11  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 12  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 13  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed 14  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 15  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed 16  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 17  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed 18  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed 19  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 20  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 21  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 22  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 23  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 24  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 25  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed 26  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed 27  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_geo     seed 28  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_geo     seed 29  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed  0  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed  1  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed  2  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed  3  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed  4  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed  5  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed  6  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed  7  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed  8  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed  9  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed 10  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed 11  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed 12  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed 13  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed 14  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed 15  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed 16  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed 17  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed 18  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed 19  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed 20  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed 21  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed 22  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed 23  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed 24  k=3   ARI= 1.000       0.2s
+blobs_convex  dynmsc_euclid  seed 25  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed 26  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed 27  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed 28  k=3   ARI= 1.000       0.1s
+blobs_convex  dynmsc_euclid  seed 29  k=3   ARI= 1.000       0.2s
+seeds         dynmsc_euclid  seed  0  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed  1  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed  2  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed  3  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed  4  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed  5  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed  6  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed  7  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed  8  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed  9  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 10  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 11  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 12  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 13  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 14  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 15  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 16  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 17  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 18  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 19  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 20  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 21  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 22  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 23  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 24  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 25  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 26  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 27  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 28  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_euclid  seed 29  k=2   ARI= 0.382       0.0s
+seeds         dynmsc_geo     seed  0  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed  1  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed  2  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed  3  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed  4  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed  5  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed  6  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed  7  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed  8  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed  9  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 10  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 11  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 12  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 13  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 14  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 15  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 16  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 17  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 18  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 19  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 20  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 21  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 22  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 23  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 24  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 25  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 26  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 27  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 28  k=2   ARI= 0.465       0.0s
+seeds         dynmsc_geo     seed 29  k=2   ARI= 0.465       0.0s
+wine          dynmsc_geo     seed  0  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed  1  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed  2  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed  3  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed  4  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed  5  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed  6  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed  7  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed  8  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed  9  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 10  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 11  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 12  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 13  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 14  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 15  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 16  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 17  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 18  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 19  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 20  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 21  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 22  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 23  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 24  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 25  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 26  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 27  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 28  k=2   ARI= 0.446       0.0s
+wine          dynmsc_geo     seed 29  k=2   ARI= 0.446       0.0s
+wine          dynmsc_euclid  seed  0  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed  1  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed  2  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed  3  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed  4  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed  5  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed  6  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed  7  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed  8  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed  9  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 10  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 11  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 12  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 13  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 14  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 15  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 16  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 17  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 18  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 19  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 20  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 21  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 22  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 23  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 24  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 25  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 26  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 27  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 28  k=2   ARI=-0.005       0.0s
+wine          dynmsc_euclid  seed 29  k=2   ARI=-0.005       0.0s
+iris          dynmsc_geo     seed  0  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed  1  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed  2  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed  3  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed  4  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed  5  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed  6  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed  7  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed  8  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed  9  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 10  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 11  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 12  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 13  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 14  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 15  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 16  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 17  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 18  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 19  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 20  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 21  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 22  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 23  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 24  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 25  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 26  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 27  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 28  k=2   ARI= 0.568       0.0s
+iris          dynmsc_geo     seed 29  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed  0  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed  1  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed  2  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed  3  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed  4  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed  5  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed  6  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed  7  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed  8  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed  9  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 10  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 11  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 12  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 13  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 14  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 15  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 16  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 17  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 18  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 19  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 20  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 21  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 22  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 23  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 24  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 25  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 26  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 27  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 28  k=2   ARI= 0.568       0.0s
+iris          dynmsc_euclid  seed 29  k=2   ARI= 0.568       0.0s
+pendigits     dynmsc_geo     seed  0  k=2   ARI= 0.000     140.4s
+pendigits     dynmsc_geo     seed  1  k=2   ARI= 0.000     115.5s
+pendigits     dynmsc_geo     seed  2  k=2   ARI= 0.000     110.2s
+pendigits     dynmsc_geo     seed  3  k=2   ARI= 0.000     112.8s
+pendigits     dynmsc_geo     seed  4  k=2   ARI= 0.000     110.6s
+pendigits     dynmsc_geo     seed  5  k=2   ARI= 0.000     109.6s
+pendigits     dynmsc_geo     seed  6  k=2   ARI= 0.000     108.9s
+pendigits     dynmsc_geo     seed  7  k=2   ARI= 0.000     111.7s
+pendigits     dynmsc_geo     seed  8  k=2   ARI= 0.000     114.5s
+pendigits     dynmsc_geo     seed  9  k=2   ARI= 0.000     110.6s
+pendigits     dynmsc_geo     seed 10  k=2   ARI= 0.000     114.7s
+pendigits     dynmsc_geo     seed 11  k=2   ARI= 0.000     112.2s
+pendigits     dynmsc_geo     seed 12  k=2   ARI= 0.000     109.9s
+pendigits     dynmsc_geo     seed 13  k=2   ARI= 0.000     111.4s
+pendigits     dynmsc_geo     seed 14  k=2   ARI= 0.000     110.2s
+pendigits     dynmsc_geo     seed 15  k=2   ARI= 0.000     113.0s
+pendigits     dynmsc_geo     seed 16  k=2   ARI= 0.000     109.8s
+pendigits     dynmsc_geo     seed 17  k=2   ARI= 0.000     112.0s
+pendigits     dynmsc_geo     seed 18  k=2   ARI= 0.000     113.1s
+pendigits     dynmsc_geo     seed 19  k=2   ARI= 0.000     114.0s
+pendigits     dynmsc_geo     seed 20  k=2   ARI= 0.000     112.6s
+pendigits     dynmsc_geo     seed 21  k=2   ARI= 0.000     111.6s
+pendigits     dynmsc_geo     seed 22  k=2   ARI= 0.000     108.7s
+pendigits     dynmsc_geo     seed 23  k=2   ARI= 0.000     109.5s
+pendigits     dynmsc_geo     seed 24  k=2   ARI= 0.000     108.8s
+pendigits     dynmsc_geo     seed 25  k=2   ARI= 0.000     108.6s
+pendigits     dynmsc_geo     seed 26  k=2   ARI= 0.000     113.1s
+pendigits     dynmsc_geo     seed 27  k=2   ARI= 0.000     118.6s
+pendigits     dynmsc_geo     seed 28  k=2   ARI= 0.000     124.5s
+pendigits     dynmsc_geo     seed 29  k=2   ARI= 0.000     135.8s
+pendigits     dynmsc_euclid  seed  0  k=2   ARI= 0.002      91.1s
+pendigits     dynmsc_euclid  seed  1  k=2   ARI= 0.002      95.1s
+pendigits     dynmsc_euclid  seed  2  k=2   ARI= 0.002      71.9s
+pendigits     dynmsc_euclid  seed  3  k=2   ARI= 0.002      76.0s
+pendigits     dynmsc_euclid  seed  4  k=2   ARI= 0.002      78.9s
+pendigits     dynmsc_euclid  seed  5  k=2   ARI= 0.002      66.1s
+pendigits     dynmsc_euclid  seed  6  k=2   ARI= 0.002      76.0s
+pendigits     dynmsc_euclid  seed  7  k=2   ARI= 0.002      72.8s
+pendigits     dynmsc_euclid  seed  8  k=2   ARI= 0.002      90.9s
+pendigits     dynmsc_euclid  seed  9  k=2   ARI= 0.002      71.0s
+pendigits     dynmsc_euclid  seed 10  k=2   ARI= 0.002      71.0s
+pendigits     dynmsc_euclid  seed 11  k=2   ARI= 0.002      74.4s
+pendigits     dynmsc_euclid  seed 12  k=2   ARI= 0.002      75.9s
+pendigits     dynmsc_euclid  seed 13  k=2   ARI= 0.002      73.7s
+pendigits     dynmsc_euclid  seed 14  k=2   ARI= 0.002      72.8s
+pendigits     dynmsc_euclid  seed 15  k=2   ARI= 0.002      76.7s
+pendigits     dynmsc_euclid  seed 16  k=2   ARI= 0.002      72.9s
+pendigits     dynmsc_euclid  seed 17  k=2   ARI= 0.002      65.0s
+pendigits     dynmsc_euclid  seed 18  k=2   ARI= 0.002      70.8s
+pendigits     dynmsc_euclid  seed 19  k=2   ARI= 0.002      68.4s
+pendigits     dynmsc_euclid  seed 20  k=2   ARI= 0.002      80.2s
+pendigits     dynmsc_euclid  seed 21  k=2   ARI= 0.002      91.4s
+pendigits     dynmsc_euclid  seed 22  k=2   ARI= 0.002      97.7s
+pendigits     dynmsc_euclid  seed 23  k=2   ARI= 0.002      81.5s
+pendigits     dynmsc_euclid  seed 24  k=2   ARI= 0.002     102.4s
+pendigits     dynmsc_euclid  seed 25  k=2   ARI= 0.002     101.4s
+finished in 34.0 min, 0 failed groups
