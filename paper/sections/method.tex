@@ -1,0 +1,146 @@
+\section{Proposed Method: Density-Aware Medoid Evolutionary Programming}\label{sec:method}
+
+DM-EP treats non-convex clustering as a search over \emph{sets of real data points}. A candidate solution is a set of medoids whose size is not fixed in advance. Its quality is measured along a $K$-nearest-neighbour graph whose edge weights make paths prefer dense regions, and the search is a self-adaptive Evolutionary Programming (EP) population~\cite{fogel1966ai,fogel1995ec}. The method has two stages (Fig.~\ref{fig:pipeline}). A deterministic precomputation builds the graph, chooses a pool of candidate medoids and tabulates the geodesic distance from every candidate to every point. The EP search then works only on that table, so no $N\times N$ matrix is ever formed.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=1.25cm, text width=2.4cm, fill=#1},
+  box/.default={white},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box=gray!10] (data) {data $X$ $(N\times d)$\\ z-score $\to Z$};
+\node[box=blue!8, right=0.4cm of data] (graph) {$K$-NN graph $G$\\ Fermat weights $\lVert z_i-z_j\rVert^{p}$\\ density $\rho_i$};
+\node[box=blue!8, right=0.4cm of graph] (pool) {density filter +\\ farthest-first pool\\ $C$, $|C|=m\le512$};
+\node[box=blue!8, right=0.4cm of pool] (tab) {geodesic table\\ $T\in\mathbb{R}^{m\times N}$\\ ($m$ Dijkstra runs)};
+\node[box=orange!12, below=1.0cm of tab] (fit) {fitness $f(S)$\\ medoid silhouette\\ $+$ penalty, $O(kN)$};
+\node[box=green!10, left=0.4cm of fit] (sel) {$(\mu{+}\mu)$\\ $q$-tournament\\ (elitist)};
+\node[box=green!10, left=0.4cm of sel] (mut) {mutation: self-adapt $\sigma$,\\ move along graph,\\ birth / death};
+\node[box=gray!10, left=0.75cm of mut] (out) {best $S^\star$, $k^\star$\\ geodesic Voronoi\\ labels};
+\draw[arr] (data) -- (graph);
+\draw[arr] (graph) -- (pool);
+\draw[arr] (pool) -- (tab);
+\draw[arr] (tab) -- (fit);
+\draw[arr] (fit) -- (sel);
+\draw[arr] (sel) -- (mut);
+\draw[arr] (mut.south) -- ++(0,-0.3) -| node[pos=0.25, below, font=\footnotesize]{evaluate the $\mu$ children} (fit.south);
+\draw[arr] (mut) -- node[above, font=\footnotesize]{end} (out);
+\draw[arr, dashed] (graph.south) -- node[right, font=\footnotesize]{$\rho$ guides birth} (mut.north);
+\node[font=\footnotesize\itshape, above=0.12cm of pool.north west, anchor=south] {precomputation (once, deterministic, no labels)};
+\end{tikzpicture}}
+\caption{DM-EP pipeline. The upper row is computed once per dataset and is shared by every search method that uses the same objective (DM-EP, the swarm SDPS and random search). The lower row is the EP loop; each fitness evaluation reads $k$ rows of the table $T$.}\label{fig:pipeline}
+\end{figure}
+
+\subsection{Why Evolutionary Programming}\label{sec:why-ep}
+The search space has an unusual shape: a solution is an unordered set of point indices whose \emph{size} is itself unknown. Swarm methods such as PSO, grey wolf or whale optimisation move fixed-length continuous vectors, so they must fix $k$ and round positions back to data points; this is the route of WOA-kMedoids~\cite{huang2025woa} and GWO-DPC~\cite{preeti2024gwo}. Differential evolution needs differences of equal-length vectors, and genetic crossover has no clear meaning between two medoid sets of different sizes. EP uses mutation only~\cite{fogel1995ec}: a child is made by moving, adding or removing medoids, which works for sets of any size, and its self-adaptive step size~\cite{back1993overview,yao1999fastep} removes the need to tune a mutation radius for each dataset (Section~\ref{sec:rq3} tests how much this matters in practice). \fullpart{None of the 31 reviewed studies uses EP (Section~\ref{sec:paradigms}).}{None of the 31 studies in our review uses EP.} To test whether this choice matters, we also implemented a swarm on the \emph{same} representation and objective, the Set-Decoded Propensity Swarm (SDPS, Section~\ref{sec:baselines}), which follows binary PSO~\cite{kennedy1997discrete}.
+
+\subsection{Problem formulation}\label{sec:formulation}
+Let $X=\{x_1,\dots,x_N\}\subset\mathbb{R}^d$ be the data and $Z$ its z-score standardisation (a constant feature becomes 0). The decision variable is a set $S$ of medoids taken from a candidate pool $C\subseteq\{1,\dots,N\}$ of $m$ data points, with $k=|S|$. DM-EP solves
+\begin{equation}\label{eq:problem}
+\min_{S\subseteq C}\; f(S)=\underbrace{-\,\mathrm{MS}(S)}_{\text{clustering loss}}+\lambda\,\mathrm{Pen}(S)+\varepsilon\,\frac{|S|}{k_{\max}}
+\quad\text{s.t.}\quad k_{\min}\le |S|\le \min(k_{\max},m),
+\end{equation}
+where every element of $S$ is a real data point (medoid feasibility, P5) and $k$ is part of the solution. No class label appears in Eq.~\eqref{eq:problem} or anywhere in the search (P3). We fix $k_{\min}=2$, $k_{\max}=\min(\lceil\sqrt N\,\rceil,30)$, $\lambda=1$ and $\varepsilon=10^{-3}$; the last term only breaks near-ties in favour of fewer medoids.
+
+\paragraph{Density-aware geometry.}
+$G$ is the symmetrised $K$-nearest-neighbour graph of $Z$ ($K=10$); edge $(i,j)$ is present if either point is among the other's $K$ neighbours, and carries the Fermat weight
+\begin{equation}\label{eq:fermat}
+w_{ij}=\lVert z_i-z_j\rVert_2^{\,p},\qquad p=2 .
+\end{equation}
+The geodesic distance $D_G(i,j)$ is the length of the shortest path between $i$ and $j$ in $G$, found with Dijkstra's algorithm~\cite{dijkstra1959note}. With $p=1$ this is the Isomap distance~\cite{tenenbaum2000isomap}. With $p>1$ one long hop costs more than a chain of short hops covering the same span, so shortest paths run through dense regions and avoid sparse gaps; this is the sample version of the Fermat distance~\cite{groisman2022fermat}. Two points at the two ends of one moon are therefore close, while two nearby points on different moons are far apart. Pairs in different connected components get the cap $\Lambda=2\max D_G$ over all finite entries. The density of point $i$ is the inverse mean distance to its neighbours,
+\begin{equation}\label{eq:density}
+\rho_i=\Big(\tfrac{1}{K}\textstyle\sum_{j\in\mathcal{N}_K(i)}\lVert z_i-z_j\rVert_2\Big)^{-1},
+\end{equation}
+which replaces the global cutoff $d_c$ of DPC\fullpart{ (Eq.~\eqref{eq:rho-gauss})}{} by a rank-based neighbourhood.
+
+\paragraph{Candidate pool and geodesic table.}
+Searching over all $N$ points would require a Dijkstra run for every point that is ever tried as a medoid. DM-EP instead fixes a pool $C$ of $m=\min\big(N,\max(100,\lceil4\sqrt N\,\rceil),512\big)$ candidates once. Points whose density is below the 15th percentile of $\rho$ are excluded, because a medoid on a sparse outlier makes a poor representative. The pool is then grown by farthest-first traversal in $D_G$: it starts from the densest allowed point, and each next candidate is the allowed point farthest, along the graph, from all candidates chosen so far; a connected component that has no candidate yet receives its densest allowed point first. Each candidate costs one Dijkstra run, and its row of distances to all $N$ points is stored:
+\begin{equation}\label{eq:table}
+T_{ji}\;=\;D_G(c_j,i)\quad\text{for } c_j\in C,\; i=1,\dots,N,\qquad T\in\mathbb{R}^{m\times N}.
+\end{equation}
+The pool-to-pool distances needed by the mutation operators are columns of the same table, $D_C=T_{:,C}\in\mathbb{R}^{m\times m}$.
+
+\paragraph{Clustering loss.}
+For a set $S$, let $a_i=\min_{s\in S}T_{si}$ and $b_i$ be the second smallest of the values $T_{si}$, $s\in S$, i.e.\ the geodesic distances from point $i$ to its nearest and second-nearest medoid. The geodesic Medoid Silhouette~\cite{rousseeuw1987silhouettes,lenssen2024medoid} over \emph{all} $N$ points is
+\begin{equation}\label{eq:msil}
+\mathrm{MS}(S)=\frac{1}{N}\sum_{i=1}^{N}\frac{b_i-a_i}{b_i}\in[0,1],
+\end{equation}
+with the term set to 0 when $b_i=0$. $\mathrm{MS}$ is high when every point is much closer \emph{along the graph} to its own medoid than to any other, which rewards non-convex clusters that a Euclidean silhouette would penalise (P2). Unlike the $k$-medoids cost $J(M)$\fullpart{ of Eq.~\eqref{eq:kmedoids}}{, the total distance from each point to its medoid}, $\mathrm{MS}$ does not improve automatically as $k$ grows, so $k$ can be searched.
+
+\paragraph{Penalty.}
+A medoid that captures only a handful of points is usually sitting on noise. With $n_s$ the number of points whose nearest medoid is $s$,
+\begin{equation}\label{eq:penalty}
+\mathrm{Pen}(S)=\frac{1}{k}\sum_{s\in S}\max\Big(0,\;1-\frac{n_s}{n_{\min}}\Big),\qquad n_{\min}=\max\big(5,\lfloor N/100\rfloor\big),
+\end{equation}
+which is 0 when every cluster holds at least $n_{\min}$ points and grows smoothly as clusters shrink. The final partition assigns every point to its geodesically nearest medoid, $c(i)=\arg\min_{s\in S^\star}T_{si}$.
+
+\subsection{Encoding and initialisation}
+An individual is a pair $(S,\sigma)$: a sorted set of distinct pool indices and a step size $\sigma>0$ measured in \emph{pool neighbours along the graph}. Each of the $\mu$ initial individuals draws $k\sim\mathcal{U}\{k_{\min},\dots,\min(k_{\max},m)\}$ and a uniformly random $k$-subset of the pool, with $\sigma=\sigma_0=2$. Initialisation is deliberately the same distribution that random search samples from, so that any advantage of DM-EP over random search comes from the evolutionary operators and not from a clever start.
+
+\subsection{Variation operators}\label{sec:operators}
+EP has no crossover. Every parent $(S,\sigma)$ creates exactly one child.
+
+\paragraph{Step-size self-adaptation.} The child first updates its step size by the lognormal rule~\cite{back1993overview}
+\begin{equation}\label{eq:sigma}
+\sigma'=\operatorname{clip}\!\big(\sigma\cdot\exp(\tau\,\xi),\;\sigma_{\min},\;\sigma_{\max}\big),\qquad \xi\sim\mathcal{N}(0,1),\qquad \tau=\big(2\sqrt{k_{\max}}\big)^{-1/2},
+\end{equation}
+with $\sigma_{\min}=1$ (a move always reaches at least the nearest free candidate) and $\sigma_{\max}=\max(2,m/4)$. A step size that produced a good child survives with it, so $\sigma$ adapts to the stage of the search without a schedule.
+
+\paragraph{Structural mutation: density-peak birth and size-guided death.} With probability $p_s=0.2$ the child changes $k$ by one, growing or shrinking with equal probability (only growing at $k_{\min}$, only shrinking at $k_{\max}$). \emph{Birth} adds a non-member candidate $c$ drawn with probability
+\begin{equation}\label{eq:birth}
+\Pr(c)\;\propto\;\rho_c\cdot\delta_c(S),\qquad \delta_c(S)=\min_{s\in S}(D_C)_{sc},
+\end{equation}
+a point that is both dense and far, along the graph, from every current medoid. This is the DPC centre score $\gamma=\rho\delta$\fullpart{ of Eq.~\eqref{eq:delta}}{ (density times the distance to the nearest denser point)} turned into a mutation operator, with $\delta$ measured to the current medoids instead of to all denser points; it links the medoid and density-peak paradigms\fullpart{ of Section~\ref{sec:paradigms}}{}. \emph{Death} removes the medoid whose cluster is smallest, using the cluster sizes $n_s$ already computed when the parent was evaluated.
+
+\paragraph{Displacement along the graph.} Otherwise each medoid moves with probability $1/k$, and at least one moves. A moving medoid $s$ jumps to the $r$-th nearest non-member candidate in the sorted row $D_C(s,\cdot)$, with
+\begin{equation}\label{eq:move}
+r=\max\big(1,\lceil |z|\,\sigma'\rceil\big),\qquad z\sim\mathcal{N}(0,1).
+\end{equation}
+Small $\sigma'$ gives local refinement along the cluster; large $\sigma'$ lets a medoid jump to another region of the graph. Because moves are made inside the pool, every child is feasible by construction (distinct, real data points, $k$ within bounds), and no repair or infeasibility penalty is needed.
+
+\subsection{Selection}
+Parents and children form a group of $2\mu$ individuals. Each meets $q$ opponents drawn at random and scores a win whenever its fitness is not worse; the $\mu$ individuals with the most wins survive, ties broken by lower fitness. This is the stochastic $(\mu+\mu)$ $q$-tournament of classical EP~\cite{fogel1995ec}. The best individual wins all of its meetings and always survives, so the best fitness never gets worse (elitism).
+
+\subsection{Algorithm}
+Algorithm~\ref{alg:dmep} lists the full procedure. All settings are fixed before any experiment and are identical on every dataset: $\mu=30$, $G=100$ generations ($E=\mu(G+1)=3{,}030$ evaluations, the same budget as SDPS and random search), $q=10$, $p_s=0.2$, $\sigma_0=2$, $\sigma_{\min}=1$, $K=10$, $p=2$, 15\% density filter, $\lambda=1$, $\varepsilon=10^{-3}$. None of them was tuned on the UCI data.
+
+\begin{algorithm}[t]
+\caption{DM-EP (written from scratch; NumPy, SciPy graph routines and scikit-learn neighbour search only)}\label{alg:dmep}
+\small
+\begin{algorithmic}[1]
+\Require data $X$ ($N\times d$); $K$, $p$; pool size rule; $\mu$, $G$, $q$, $p_s$, $\sigma_0$, $[\sigma_{\min},\sigma_{\max}]$; $k_{\min}$, $k_{\max}$, $\lambda$, $\varepsilon$
+\Ensure medoids $S^\star$ (data indices), $k^\star=|S^\star|$, labels $c(\cdot)$
+\State $Z\gets$ z-score$(X)$; build $G$ with weights Eq.~\eqref{eq:fermat}; compute $\rho$ (Eq.~\eqref{eq:density}) \Comment{once}
+\State $C\gets$ farthest-first pool on the 85\% densest points; $T\gets$ Eq.~\eqref{eq:table}; $D_C\gets T_{:,C}$ \Comment{$m$ Dijkstra runs}
+\For{$i=1$ \textbf{to} $\mu$}
+  \State $k\sim\mathcal{U}\{k_{\min},\dots,k_{\max}\}$; $S_i\gets$ random $k$-subset of $C$; $\sigma_i\gets\sigma_0$; $f_i\gets f(S_i)$ \Comment{Eq.~\eqref{eq:problem}}
+\EndFor
+\For{$t=1$ \textbf{to} $G$}
+  \For{$i=1$ \textbf{to} $\mu$} \Comment{one child per parent}
+    \State $\sigma_i'\gets\operatorname{clip}(\sigma_i e^{\tau\xi},\sigma_{\min},\sigma_{\max})$ \Comment{Eq.~\eqref{eq:sigma}}
+    \If{$\mathrm{rand}<p_s$}
+      \State $S_i'\gets S_i\cup\{c\}$ with $c$ from Eq.~\eqref{eq:birth}, \textbf{or} $S_i\setminus\{\arg\min_s n_s\}$ \Comment{birth / death}
+    \Else
+      \State $S_i'\gets S_i$; move each medoid w.p.\ $1/k$ (at least one) to its $r$-th free neighbour \Comment{Eq.~\eqref{eq:move}}
+    \EndIf
+    \State $f_i'\gets f(S_i')$ \Comment{$O(kN)$}
+  \EndFor
+  \State among the $2\mu$ parents and children, count wins against $q$ random opponents
+  \State keep the $\mu$ with most wins (ties: lower $f$) \Comment{elitist}
+\EndFor
+\State $S^\star\gets$ best survivor; $c(i)\gets\arg\min_{s\in S^\star}T_{si}$ for all $i$
+\State \Return $C[S^\star]$, $|S^\star|$, $c$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Computational complexity}\label{sec:complexity}
+Let $E=\mu(G+1)$ be the number of evaluations and $k\le k_{\max}\le30$ the number of medoids. Building $G$ with a tree index costs $O(NKd\log N)$ on average (brute force, $O(N^2d)$, only in the worst case of very high $d$). The pool needs $m$ Dijkstra runs on a graph with at most $2NK$ edges, $O(mNK\log N)$, and the table needs $O(mN)$ memory in single precision. Sorting the rows of $D_C$ costs $O(m^2\log m)$. One fitness evaluation gathers $k$ rows of $T$ and finds the two smallest entries of each column, $O(kN)$. A displacement walks one sorted row, $O(m)$ per moved medoid, and a birth costs $O(km)$. The tournament adds $O(\mu q+\mu\log\mu)$ per generation. Hence
+\begin{equation}\label{eq:complexity}
+\begin{aligned}
+T_{\text{DM-EP}}&=O\big(NKd\log N+mNK\log N+m^2\log m+E\,k\,(N+m)\big),\\
+S_{\text{DM-EP}}&=O\big(mN+NK+m^2\big).
+\end{aligned}
+\end{equation}
+Because $m\le512$ and $k\le30$ are capped and $E$ is fixed, the run time grows as $O(N\log N)$ and the memory as $O(N)$, against $\Theta(N^2)$ memory for FasterPAM and $\Theta(N^2d)$ time for exact DPC\fullpart{ (Table~\ref{tab:contrast})}{}. This is property P4, and Section~\ref{sec:scaling} measures it. The EP bookkeeping is small: with $\mu=30$ and $q=10$ the tournament costs a few hundred comparisons per generation.
+
+\input{sections/walkthrough}
