@@ -1,0 +1,8 @@
+defaults f6e5f4c22600, code tree cf70a8a20ef3, commit none: 9030 tasks, 0 already done, 9030 to run, 7 workers
+[1/9030] pendigits     woa_ksel         seed    5  k=6   ARI= 0.381   1474.9s
+[2/9030] pendigits     woa_ksel         seed    6  k=9   ARI= 0.420   1477.2s
+[3/9030] pendigits     woa_ksel         seed    0  k=7   ARI= 0.420   1514.8s
+[4/9030] pendigits     woa_ksel         seed    2  k=7   ARI= 0.416   1535.5s
+[5/9030] pendigits     woa_ksel         seed    1  k=5   ARI= 0.317   1576.6s
+[6/9030] pendigits     woa_ksel         seed    4  k=7   ARI= 0.401   1606.4s
+[7/9030] pendigits     woa_ksel         seed    3  k=6   ARI= 0.329   1614.5s
