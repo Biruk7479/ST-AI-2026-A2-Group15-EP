@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# regenerable dataset cache (rebuilt from data/raw by src/dmep/data.py)
+data/cache/
+
+# LaTeX build files (the PDFs are kept)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.toc
+paper/bibtex.out
+paper/pdflatex.out
+
+# half-written run records
+results/**/*.tmp
