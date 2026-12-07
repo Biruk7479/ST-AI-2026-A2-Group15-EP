@@ -1,0 +1,10 @@
+defaults f6e5f4c22600, code tree cf70a8a20ef3, commit none: 7 tasks, 0 already done, 7 to run, 7 workers
+[1/7] pendigits     kmeanspp_ksel    seed    0  k=8   ARI= 0.446    301.4s
+[2/7] pendigits     kmeanspp_ksel    seed    1  k=8   ARI= 0.446    304.6s
+[3/7] pendigits     kmeanspp_ksel    seed    6  k=9   ARI= 0.478    305.7s
+[4/7] pendigits     kmeanspp_ksel    seed    5  k=8   ARI= 0.446    307.5s
+[5/7] pendigits     kmeanspp_ksel    seed    2  k=8   ARI= 0.446    309.4s
+[6/7] pendigits     kmeanspp_ksel    seed    4  k=8   ARI= 0.446    310.9s
+[7/7] pendigits     kmeanspp_ksel    seed    3  k=9   ARI= 0.479    311.7s
+
+finished in 5.2 min, 7 ok, 0 failed

@@ -1,0 +1,90 @@
+%% Stage-2 extract (Proposed Solution and Experimentation): Sections 3 and 4 of main.tex only.
+%% It reuses the same section files; \fullpart picks the wording for this extract.
+%% Springer Nature LaTeX template (sn-jnl), numbered references.
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{pifont}
+\usepackage[nointegrals]{wasysym}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{url}
+
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\pmark}{\LEFTcircle}
+\newcommand{\xmark}{--}
+% shrink a table to the line width only when it is wider
+% \fullpart{text in the full paper}{text in the stage-2 extract (phase2.tex)}
+\newcommand{\fullpart}[2]{#2}
+\newcommand{\fitbox}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+
+% tighten the template's title-block spacing so the roster fits on page 1
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}{\vskip21pt}{\vskip0pt}{}{}
+\patchcmd{\@maketitle}{\removelastskip\vskip24pt}{\removelastskip\vskip5pt}{}{}
+\patchcmd{\@maketitle}{\removelastskip\vskip24pt}{\removelastskip\vskip5pt}{}{}
+\patchcmd{\@maketitle}{\removelastskip\vskip36pt}{\removelastskip\vskip6pt}{}{}
+\patchcmd{\@maketitle}{\removelastskip\vskip20pt\nointerlineskip}{\removelastskip\vskip0pt\nointerlineskip}{}{}
+\patchcmd{\@maketitle}{\vskip20pt\artauthors}{\vskip12pt\artauthors}{}{}
+\makeatother
+
+\raggedbottom
+
+\begin{document}
+
+\title[DM-EP for non-convex clustering]{Density-Aware Medoid Evolutionary Programming for Label-Free, Sub-Quadratic Non-Convex Clustering}
+
+\author*[1]{\fnm{Biruk} \sur{Ayalew}}
+\author[1]{\fnm{Abigiya} \sur{Daniel}}
+\author[1]{\fnm{Abiy} \sur{Aragie}}
+\author[1]{\fnm{Betretsion} \sur{Aklilu}}
+\author[1]{\fnm{Girma} \sur{Enkuchile}}
+
+\affil*[1]{\orgdiv{School of Information Technology and Engineering, College of Technology and Built Environment}, \orgname{Addis Ababa University}, \orgaddress{\city{Addis Ababa}, \country{Ethiopia}}}
+
+\input{sections/abstract}
+
+\keywords{medoid clustering, density peak clustering, evolutionary programming, non-convex clusters, geodesic distance, nature-inspired optimisation}
+
+\maketitle
+
+\input{sections/roster}
+
+\bmhead{About this document}
+This is Group~15's submission for the \emph{Proposed Solution and Experimentation} stage of Assignment~2. It contains Section~3 (the proposed method) and Section~4 (experimental setup, results and limitations) of our paper, numbered as in the full paper: Sections~1--2 (introduction and the PRISMA~2020 review) belonged to the previous stage, and Section~5 (conclusion) is not part of this stage. The method is designed against the five desirable properties defined in our review: P1, derivative-free global search; P2, recovery of non-convex shapes; P3, no labels or hand-set parameters needed to choose the number of clusters $k$ or the density scale; P4, time or memory that grows slower than $N^2$; and P5, every representative is a real data point. Our experiments support P2 and P3 only partly (Section~\ref{sec:limitations} and Table~\ref{tab:kfound}).
+
+\setcounter{section}{2}
+\input{sections/method}
+\input{sections/experiments}
+
+\begin{appendices}
+\section{Additional result tables}\label{app:tables}
+NMI and Euclidean Silhouette for both groups of methods, and per-dataset run times. The markers follow Table~\ref{tab:ari_free}.
+\input{tables/nmi_free}
+\input{tables/nmi_truek}
+\input{tables/sil_free}
+\input{tables/sil_truek}
+\input{tables/time}
+\end{appendices}
+
+\backmatter
+
+\bmhead{Open science and artifact availability}
+\input{sections/artifacts}
+
+\bibliography{refs}
+
+\end{document}

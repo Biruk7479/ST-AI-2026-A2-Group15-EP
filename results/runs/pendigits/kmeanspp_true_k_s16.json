@@ -1,0 +1,51 @@
+{
+ "dataset": "pendigits",
+ "method": "kmeanspp_true_k",
+ "seed": 16,
+ "n": 10992,
+ "d": 16,
+ "k_true": 10,
+ "k": 10,
+ "ari": 0.531315234874679,
+ "nmi": 0.6800523439429618,
+ "silhouette": 0.28932622610876996,
+ "labels_hash": "12484281be2feb29",
+ "cluster_sizes": [
+  424,
+  1630,
+  682,
+  1208,
+  640,
+  2429,
+  1027,
+  1116,
+  876,
+  960
+ ],
+ "medoid_data_indices": null,
+ "evaluations": null,
+ "best_so_far": null,
+ "seconds": 1.350287164999827,
+ "precompute_seconds": null,
+ "method_config": {
+  "k": 10,
+  "n_init": 10,
+  "seed": 16
+ },
+ "extra": {},
+ "meta": {
+  "defaults_hash": "f6e5f4c22600",
+  "git": {
+   "commit": "none",
+   "dirty": false,
+   "vcs": "content-hash"
+  },
+  "code_tree": "cf70a8a20ef3",
+  "timestamp": "2026-12-07T09:36:39+00:00",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1",
+  "wall_seconds": 1.351527965999594
+ }
+}
