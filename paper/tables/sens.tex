@@ -1,0 +1,28 @@
+\begin{table*}[!htbp]
+\caption{Sensitivity of DM-EP to the graph: neighbourhood size $K$ (default 10) and Fermat exponent $p$ (default 2; $p=1$ gives plain edge lengths). Median ARI over 30 seeds; markers compare the default with each setting as in Table~\ref{tab:ari_free}.}\label{tab:sens}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fitbox{\begin{tabular}{@{}lccccc@{}}
+\toprule
+Dataset & $K=5$ & $K=10$ & $K=15$ & $K=20$ & $p=1$ \\
+\midrule
+Iris & 0.568$^{\approx}$ & 0.568 & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.568$^{\approx}$ \\
+Wine & 0.461$^{-}$ & 0.454 & 0.477$^{-}$ & 0.461$^{-}$ & 0.439$^{+}$ \\
+Seeds & 0.486$^{-}$ & 0.481 & 0.503$^{-}$ & 0.503$^{-}$ & 0.497$^{-}$ \\
+Blobs-convex & 1.000$^{\approx}$ & 1.000 & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ \\
+Blobs-hard & 0.820$^{\approx}$ & 0.820 & 0.820$^{\approx}$ & 0.820$^{\approx}$ & 0.820$^{\approx}$ \\
+Blobs-mild & 1.000$^{\approx}$ & 1.000 & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ \\
+Circles & 1.000$^{\approx}$ & 1.000 & 1.000$^{\approx}$ & 0.750$^{+}$ & 1.000$^{\approx}$ \\
+Circles-noisy & 0.237$^{\approx}$ & 0.183 & 0.186$^{\approx}$ & 0.179$^{\approx}$ & 0.159$^{+}$ \\
+Moons & 0.860$^{+}$ & 1.000 & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ \\
+Moons-noisy & 0.665$^{-}$ & 0.652 & 0.698$^{-}$ & 0.652$^{+}$ & 0.500$^{+}$ \\
+Spirals & 0.571$^{+}$ & 0.705 & 0.243$^{+}$ & 0.223$^{+}$ & 0.518$^{+}$ \\
+WDBC & 0.214$^{-}$ & 0.161 & 0.218$^{-}$ & 0.226$^{-}$ & 0.354$^{-}$ \\
+Banknote & 0.189$^{\approx}$ & 0.230 & 0.377$^{\approx}$ & 0.324$^{\approx}$ & 0.104$^{+}$ \\
+Digits & 0.655$^{\approx}$ & 0.642 & 0.573$^{\approx}$ & 0.467$^{\approx}$ & 0.603$^{\approx}$ \\
+Pendigits & 0.361$^{\approx}$ & 0.359 & 0.272$^{\approx}$ & 0.262$^{\approx}$ & 0.260$^{\approx}$ \\
+\midrule
+W/T/L of $K=10,p=2$ & 2/9/4 & -- & 1/10/4 & 3/9/3 & 5/8/2 \\
+\botrule
+\end{tabular}}
+\end{table*}

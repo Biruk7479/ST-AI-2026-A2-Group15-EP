@@ -1,0 +1,17 @@
+\begin{table*}[!htbp]
+\caption{Ablation of DM-EP. Gap: mean optimality gap on $f$ (\%) over the datasets, relative to the best value found on DM-EP's candidate pool (DM-EP itself: 3.15\%); the last two variants search a larger candidate set, so their gap can be negative. W/T/L: datasets where full DM-EP is significantly better / not different / worse than the variant (Wilcoxon, Holm). ARI: mean over datasets of the median ARI, with full DM-EP on the same datasets in brackets.}\label{tab:ablation}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fitbox{\begin{tabular}{@{}lrrcrc@{}}
+\toprule
+Variant & sets & gap & W/T/L on $f$ & ARI (DM-EP) & W/T/L on ARI \\
+\midrule
+no self-adaptation & 15 & 3.28 & 0/15/0 & 0.613 (0.617) & 0/15/0 \\
+blind displacement & 15 & 2.35 & 3/12/0 & 0.600 (0.617) & 1/14/0 \\
+blind birth & 15 & 3.30 & 1/14/0 & 0.615 (0.617) & 0/15/0 \\
+no birth/death & 15 & 7.91 & 7/8/0 & 0.594 (0.617) & 3/12/0 \\
+all points as candidates & 14 & 0.04 & 0/2/12 & 0.636 (0.635) & 4/9/1 \\
+no density filter & 15 & -1.67 & 2/4/9 & 0.556 (0.617) & 5/8/2 \\
+\botrule
+\end{tabular}}
+\end{table*}
