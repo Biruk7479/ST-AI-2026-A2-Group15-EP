@@ -1,0 +1,103 @@
+%% Results. Every number below comes from analysis/paper_results.py (paper/tables, results/tables/paper_summary.md).
+\subsection{Results and discussion}\label{sec:results}
+
+Each of the following parts answers one research question; every table and figure belongs to one of them, and the last part draws the lessons together.
+
+\subsubsection{RQ1: clustering quality}\label{sec:rq1}
+
+Table~\ref{tab:ari_free} gives the ARI of the methods that must find $k$ themselves. DM-EP has the best average rank (3.63, against 4.20 to 6.77 for the others). Over the seven methods of the main batch the Friedman test does not separate the methods ($p=0.23$). With the two DynMSC variants added it does ($p=0.014$), but the Nemenyi critical difference of the average ranks (3.10) separates DM-EP only from DynMSC on Euclidean distances, so among the competitive methods the ranking is a tendency and not a proven order. The pairwise tests say more. Against SDPS and random search, which share DM-EP's graph, pool and objective, DM-EP wins on three datasets and ties on the rest, apart from one loss to random search on WDBC. The three wins are the three largest sets, Banknote, Digits and Pendigits. On the twelve smaller sets the three searches end in the same partition in almost every run (Section~\ref{sec:rq2}), so the ARI there describes the objective rather than the search. Against K-Means++$_s$ and WOA-kMed$_s$, which pick $k$ by the Euclidean silhouette, DM-EP wins on seven sets, ties on five and loses on three. It wins on the five shape sets, where the convex methods cut each ring, moon or spiral into 9 to 23 pieces (Table~\ref{tab:kfound}), and on Seeds and Banknote. It loses on Wine, WDBC and Blobs-hard, whose classes are compact groups that a Euclidean method separates well.
+
+The \emph{Components} column has to be read before any of this counts as a win. On five synthetic sets (the three blob sets, Circles and Moons) the connected components of the 10-NN graph already reproduce the classes exactly. Any method that respects the graph, including DM-EP, HDBSCAN and spectral clustering, therefore scores 1.0 there. The informative synthetic sets are the three on which the graph is connected. On Spirals DM-EP is the best method in either table (0.705, against 0.518 for spectral clustering given $k=2$ and below 0.2 for the density-based methods). On Moons-noisy it is second to DBSCAN (0.652 against 0.869). On Circles-noisy it fails: it returns about 13 clusters and an ARI of 0.183, while DBSCAN and HDBSCAN reach about 0.59. Section~\ref{sec:lessons} explains this failure.
+
+Digits is the clearest result on real data. DM-EP finds a median of 9 clusters and reaches an ARI of 0.642, the best value among the methods not told $k$ and close to the methods told $k=10$ (spectral clustering 0.695, DM-EP$_k$ 0.661). This result has to be read with Section~\ref{sec:rq2}: on Digits, SDPS and random search reach a lower $f$ with a degenerate outlier split, so DM-EP's ARI reflects the partition its search settles on rather than the optimum of the objective. Pendigits is less favourable. DM-EP (0.359, 7 clusters) is far ahead of SDPS and random search, which stop at $k=2$ (0.107), but it does not beat K-Means++$_s$ (0.446; the difference is not significant after Holm's correction). Figure~\ref{fig:partitions} shows typical partitions, and Figure~\ref{fig:boxplots} shows the spread over the 30 seeds.
+
+\paragraph{The same objective, optimised by DynMSC.} DynMSC$_g$ maximises the plain Medoid Silhouette on DM-EP's geodesic distances over all points, so it shows what the objective alone prefers (Table~\ref{tab:dynmsc}). Scored on the same distance matrix, its medoids reach a higher Medoid Silhouette than DM-EP's in every run on every dataset, as expected from an optimiser that is neither limited to the candidate pool nor penalised for small clusters. On eight sets the two partitions have nearly the same ARI (within 0.02), and on Circles-noisy both fail. On WDBC, Banknote, Digits and Pendigits the higher silhouette comes from splitting off a few far points (a smallest cluster of 2, 12, 1 and 24 points), and the ARI drops to about zero (Digits: silhouette 0.955 against 0.455, ARI 0.000 against 0.642; Pendigits: 0.886 against 0.585, ARI 0.000 against 0.359). On Spirals the gain in silhouette is small (0.763 against 0.759), but DynMSC$_g$ returns a median of 18.5 clusters, some of three or four points, and an ARI of 0.211. Blobs-hard goes the other way: DynMSC$_g$ keeps the sparse 50-point cluster that DM-EP's density filter removes, and reaches 1.000. On Euclidean distances DynMSC behaves like the other convex methods and cuts Moons and Circles into 11 and 22 pieces. A stronger optimiser of the plain objective therefore gives a worse partition on five of the fifteen sets: DM-EP's results come from its density filter and size penalty, not from searching harder.
+
+
+When the true $k$ is given (Table~\ref{tab:ari_truek}), spectral clustering has the best average rank (2.53), DM-EP$_k$ is second (3.30) and the Friedman test is again not significant ($p=0.19$). DM-EP$_k$ beats the convex methods (K-Means++, FasterPAM and WOA-kMed) by a wide margin on the non-convex sets (Spirals 0.705 against at most 0.026; Circles 1.000 against about 0) and loses to them on Iris, Wine, WDBC and Blobs-hard. FasterPAM solves the same medoid problem with an exact swap search on Euclidean distances, so its gap to DM-EP$_k$ on the shape sets measures the effect of the geodesic distance alone. Fixing $k$ inside DM-EP is also informative. It raises the ARI on Seeds (0.481 to 0.774) and Pendigits (0.359 to 0.541) but lowers it on Iris, Wine and Blobs-hard; Section~\ref{sec:lessons} returns to this.
+
+NMI (Appendix~\ref{app:tables}) gives the same picture as ARI, and DM-EP again has the best average rank (3.13). The Euclidean Silhouette ranks K-Means++$_s$ first (2.00) and DM-EP fourth (3.97), as expected for a score that favours convex groups. On Spirals, DM-EP's correct two-arm partition has a Euclidean Silhouette of 0.025, while the 23 convex pieces of K-Means++$_s$ score 0.524. This is why we do not use the Euclidean Silhouette to judge non-convex recovery.
+
+\input{tables/ari_free}
+\input{tables/ari_truek}
+\input{tables/kfound}
+\input{tables/dynmsc}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/partitions.pdf}
+\caption{Partitions of seed 0 on four two-dimensional sets (rows). DM-EP must find $k$; K-Means++ and spectral clustering are told the true $k$; HDBSCAN finds $k$ itself (its noise points form one extra group). Stars mark the medoids chosen by DM-EP. On Blobs-hard the sparse third cluster has no candidate medoid after the density filter, so DM-EP merges it with a neighbour.}\label{fig:partitions}
+\end{figure*}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/boxplots.pdf}
+\caption{ARI over 30 seeds on six datasets. Left of the dotted line: methods that are not told $k$; right: methods told the true $k$. Dashed lines: the deterministic methods DBSCAN, HDBSCAN and DPC.}\label{fig:boxplots}
+\end{figure*}
+
+\subsubsection{RQ2: search efficiency}\label{sec:rq2}
+
+Table~\ref{tab:optim} isolates the search. DM-EP, SDPS and random search use the same graph, pool, fitness, initial distribution and 3{,}030 evaluations. For every seed, DM-EP's first population is exactly the first 30 samples of random search; we checked this in all 450 pairs of runs. DM-EP reaches a lower objective value than random search on 13 of the 15 sets (one tie, one loss) and than SDPS on 4 (nine ties, two losses). On eleven of the twelve sets with $N\le569$, DM-EP's mean gap to the best known value is at most 0.35\%, and its standard deviation is often zero to four decimals, which means it returns the same partition in all 30 runs. SDPS stays within 0.25\% on ten of the twelve, the exceptions being Circles-noisy (4.26\%) and WDBC (1.79\%). For a guided search with this budget these sets are easy: DM-EP and SDPS both reach the final value of random search after a median of 150 to 540 evaluations, less than a fifth of the budget.
+
+The differences appear on the larger and noisier sets (Figure~\ref{fig:convergence}). On Circles-noisy and Pendigits, DM-EP is clearly the best search, with gaps of 1.19\% and 4.70\% against 4.26\% and 9.36\% for SDPS and 10.26\% and 14.38\% for random search. On Pendigits the swarm locks into $k=2$ in 29 of 30 runs, whereas DM-EP's birth operator keeps adding clusters while they improve $f$ and ends with a median of 7. On Banknote and Digits the order is reversed: SDPS, and on Banknote also random search, reach lower values of $f$ than DM-EP. In both cases the lower values belong to a degenerate two-cluster partition. The best known solution on Banknote splits 12 points from the other 1{,}360, and the best solution found on DM-EP's pool for Digits splits 53 points from 1{,}744. All of DM-EP's moves are local. A displacement moves a medoid to a nearby graph neighbour, a birth adds a density peak and a death removes the smallest cluster, so a population that has settled on 9 to 12 clusters rarely crosses over to such a split. SDPS and random search, by contrast, resample $k$ and the medoids globally. Here the weaker optimiser gives the better clustering (ARI 0.230 against $-0.003$ on Banknote, 0.642 against 0.004 on Digits). That is a statement about the objective, not a merit of the search, and Section~\ref{sec:lessons} takes it up.
+
+\input{tables/optim}
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/convergence.pdf}
+\caption{Best objective value found so far (median over 30 seeds; band: interquartile range) against the number of evaluations, for DM-EP, SDPS and random search on the same graph, pool and fitness. Lower is better.}\label{fig:convergence}
+\end{figure*}
+
+\subsubsection{RQ3: design choices}\label{sec:rq3}
+
+Table~\ref{tab:ablation} removes one component at a time. Birth and death matter most. Without them each individual keeps the number of medoids it was born with, the mean gap grows from 3.15\% to 7.91\%, $f$ is worse on seven sets and the ARI falls most on Digits (0.642 to 0.459) and Pendigits (0.359 to 0.272). Displacement guided by graph-neighbour rank helps on three sets and density-peak birth on one. Step-size self-adaptation helps on none: removing it changes neither $f$ nor ARI significantly on any dataset. Figure~\ref{fig:sigma} shows why. The mean step size does adapt, growing for the first 20 to 50 generations and then settling at a level that differs between datasets. But a step of size $\sigma$ only chooses the $r$-th nearest free candidate with $r=\lceil|z|\sigma\rceil$, so the difference between $\sigma=2$ and $\sigma=3$ is a rank or two, which elitist selection over 3{,}030 evaluations absorbs. The operators cost almost nothing, so we keep them, but the evidence supports a simpler engine. What DM-EP needs is a search that can change $k$.
+
+One number in the table needs a comment. The mean gap of \emph{blind displacement} (2.35\%) is below that of DM-EP (3.15\%), although blind displacement is never significantly better on any set. The mean is dominated by Banknote, where random jumps reach the degenerate two-cluster optimum more often (gap 15\% against 29\%) and the ARI falls from 0.230 to 0.044.
+
+The last two rows change the candidate set rather than the search. With every point as a candidate, which we ran only up to $N=2{,}000$ because the table $T$ becomes $N\times N$, the variant finds a lower $f$ than DM-EP on 12 of 14 sets. The ARI, however, is worse on four sets and better on only one. Without the density filter (a pool of the same size, but sparse points allowed), $f$ is lower on nine sets, and the ARI collapses on WDBC (0.161 to 0.012), Digits (0.642 to 0.000) and Pendigits (0.359 to 0.057). The lower values of $f$ are again outlier splits; on WDBC the best one separates 5 points from 564. The density filter is therefore not a speed measure: it stops the objective from rewarding medoids placed in sparse outlier groups. Its cost shows on Blobs-hard. The sparse third cluster has 50 points, and all 50 lie among the 15\% least dense points, so the cluster has no candidate medoid and DM-EP merges it with a neighbour ($k=2$, ARI 0.820, Figure~\ref{fig:partitions}). Both pool variants recover it (ARI 1.000).
+
+\input{tables/ablation}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/sigma.pdf}
+\caption{Mean mutation step size $\sigma$ of the parent population over the generations (median of 30 runs) on four datasets.}\label{fig:sigma}
+\end{figure}
+
+\paragraph{Sensitivity to the graph.}\label{sec:ksens}
+Table~\ref{tab:sens} varies the graph. Compared with $K=5$, 15 and 20, the default $K=10$ is significantly better on 2, 1 and 3 sets and worse on 4, 4 and 3, so no single $K$ dominates. The two ways of failing are clear, though. A larger $K$ adds shortcut edges between nearby parts of different clusters, and on Spirals the ARI falls from 0.705 to 0.243 ($K=15$) and 0.223 ($K=20$). A smaller $K$ makes the graph fragile and splits Moons (0.860 at $K=5$). The gains elsewhere are small: 0.01 to 0.07 on Wine, Seeds, Moons-noisy and WDBC. Replacing the Fermat weights with plain edge lengths ($p=1$) is worse on five sets and better on two. Moons-noisy drops from 0.652 to 0.500, Spirals from 0.705 to 0.518 and Banknote from 0.230 to 0.104, while WDBC improves from 0.161 to 0.354. Squaring the edge lengths makes paths through sparse regions expensive, and this pays off on the sets that combine non-convex shapes with noise.
+
+\input{tables/sens}
+
+\subsubsection{RQ4: scalability}\label{sec:scaling}
+
+Table~\ref{tab:scaling} and Figure~\ref{fig:scaling} measure run time and extra memory on nested Covertype subsamples ($d=54$), one job at a time. Covertype's seven forest-cover classes are not separated in feature space, and no method exceeds an ARI of 0.12 on it, so we use it only to measure cost. DM-EP's time grows as $N^{1.18}$, from 1.0~s at 2{,}000 points to 42.6~s at 50{,}000. Part of this exponent comes from the pool, which grows as $4\sqrt N$ until it reaches its cap of 512 at $N\approx16{,}400$; between 20{,}000 and 50{,}000 points, with $m$ fixed, the exponent is 1.10. The extra memory grows linearly, from 5~MB to 185~MB, of which the table $T$ ($512\times50{,}000$ single-precision values) accounts for about 100~MB. At 50{,}000 points the precomputation (graph and 512 Dijkstra runs) takes 19.7~s and the 3{,}030 evaluations take 22.7~s, so the graph build becomes a larger share of the cost as $N$ grows, as Section~\ref{sec:complexity} predicts for $d=54$. SDPS works on the same table and costs the same.
+
+The quadratic methods behave as expected. FasterPAM's distance matrix grows as $N^2$ (485~MB at 10{,}000 points) and would need 10~GB at 50{,}000, so we stopped it at 10{,}000. Our DPC computes distances in blocks and needs less memory, but its time still grows as $N^{1.83}$ and its memory reaches 690~MB at 50{,}000 points. HDBSCAN grows fastest, as $N^{2.09}$; at 50{,}000 points it takes 272~s and 804~MB, six times DM-EP's time and four times its memory. Spectral clustering grows as $N^{1.73}$ and was stopped at 20{,}000 points. K-Means++ and WOA-kMedoids with the true $k$ grow linearly and are faster than DM-EP (1.8~s and 24.9~s at 50{,}000 points), but both assign points to the nearest centre in Euclidean space and must be told $k$. Choosing $k$ for them by the silhouette is expensive: on Pendigits a run of K-Means++$_s$ takes 293~s and a run of WOA-kMed$_s$ 1{,}524~s, against 35.6~s for DM-EP (Table~\ref{tab:time} in the appendix).
+
+\input{tables/scaling}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/scaling.pdf}
+\caption{Wall time and extra peak memory against $N$ on Covertype subsamples (log--log axes, median of three seeds).}\label{fig:scaling}
+\end{figure}
+
+\subsubsection{Discussion: what we learned}\label{sec:lessons}
+
+\paragraph{The objective, not the search, limits the result.} On eleven of the fifteen sets, every guided search ends in essentially the same partition, so a better search cannot change the ARI there. Table~\ref{tab:misspec} shows where the objective itself is the limit. On Seeds, Digits and Pendigits it ranks the free-$k$ partition above the one with the true $k$, although the latter has the higher ARI (Seeds 0.481 against 0.774). Over all runs on the shared objective, the Spearman correlation between $f$ and ARI has the desired negative sign on nine sets but is positive on six (Wine, Seeds, Circles-noisy, WDBC, Banknote and Digits). On those six sets a lower $f$ tends to mean a worse partition. Iris, Wine and Blobs-hard show the other side: there the objective prefers $k=2$, and the two-cluster partition really does match the labels better than a three-cluster medoid partition. Reporting the free-$k$ and true-$k$ runs side by side, as we do, is a cheap way to tell these cases apart.
+
+\paragraph{A silhouette with a weak size penalty rewards outlier splits.} The lowest values of $f$ we found on Banknote and Digits, and on WDBC once the density filter is removed, all come from the same kind of partition: a handful of points (12, 18 and 5) against everything else. The reason is the Fermat weighting. The geodesic distance from the main group to a far, sparse group includes at least one long edge, and squaring its length makes the distance very large. Every point of the main group then has a silhouette close to 1. The size penalty with $n_{\min}=\max(5,\lfloor N/100\rfloor)$ is too lenient to stop this: on Banknote, $n_{\min}=13$, and a 12-point cluster adds only $0.04$ to $f$. The density filter is our only effective guard. A larger $n_{\min}$ would also work but would forbid genuinely small clusters. DynMSC$_g$, the authors' own optimiser of the Medoid Silhouette, finds exactly such splits on the same distances (2, 12 and 1 points on WDBC, Banknote and Digits; Table~\ref{tab:dynmsc}), so they are a property of the objective and not of our search. Whatever the method, the size of the smallest cluster is worth reporting next to any silhouette-based choice of $k$.
+
+\paragraph{Check what the graph alone does.} On five of our eight synthetic sets, the connected components of the kNN graph give a perfect ARI. On such data, a near-perfect score shows that a method respects the graph, not that it searches well. Clean moons and circles are common benchmarks for shape-aware clustering, and a connected-components row next to the results would make wins on them easier to judge.
+
+\paragraph{Noise bridges break geodesic distances.} On Circles-noisy, DM-EP fails even when given the true $k$ (DM-EP$_k$: 0.179). Once noise points connect the two rings, the shortest paths cross the bridges, and no choice of two medoids gives a geodesic Voronoi partition that separates the rings. DBSCAN and HDBSCAN, which leave low-density points out, reach 0.596 and 0.586, and spectral clustering given $k$ reaches 0.393. DM-EP's density filter removes sparse points from the pool but not from the graph; removing them from the graph too is \fullpart{one of the extensions we propose in Section~\ref{sec:conclusion}}{a natural next step}.
+
+\paragraph{Every fixed rule has a cost.} The 15\% density filter protects against outlier medoids but deletes the sparse cluster of Blobs-hard. $K=10$ is a compromise between shortcuts (large $K$) and fragmentation (small $K$). The Fermat exponent $p=2$ helps on noisy shapes and hurts on WDBC. None of these rules was tuned on labels, and each one was chosen on synthetic design sets. The sensitivity study shows that the results depend on them in predictable ways.
+
+\paragraph{What the Evolutionary Programming engine adds.} The component that matters is the ability to change the number of medoids during the search. On small data any guided search finds the same answer. On Pendigits, the largest set, DM-EP finds a lower $f$ and a much better partition than the swarm, which loses the ability to add clusters once it collapses to $k=2$. Step-size self-adaptation and density-guided birth did not change the results measurably at this budget.
+
+\input{tables/misspec}
+
+\input{sections/limitations}

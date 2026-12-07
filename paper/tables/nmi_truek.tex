@@ -1,0 +1,30 @@
+\begin{table*}[!htbp]
+\caption{NMI of the methods given the true $k$.}\label{tab:nmi_truek}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\fitbox{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Dataset & DM-EP$_k$ & K-Means++ & FasterPAM & DPC & WOA-kMed & Spectral \\
+\midrule
+Iris & 0.685 & 0.659$^{+}$ & \textbf{0.700}$^{-}$ & 0.655$^{+}$ & 0.671$^{\approx}$ & 0.524$^{+}$ \\
+Wine & 0.560 & \textbf{0.876}$^{-}$ & 0.783$^{-}$ & 0.579$^{\approx}$ & 0.757$^{-}$ & 0.861$^{-}$ \\
+Seeds & 0.726 & 0.728$^{-}$ & 0.714$^{+}$ & \textbf{0.756}$^{-}$ & 0.703$^{\approx}$ & 0.734$^{-}$ \\
+Blobs-convex & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+Blobs-hard & 0.793 & 0.988$^{-}$ & 0.988$^{-}$ & \textbf{1.000}$^{-}$ & 0.988$^{-}$ & \textbf{1.000}$^{-}$ \\
+Blobs-mild & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+Circles & \textbf{1.000} & 0.000$^{+}$ & 0.000$^{+}$ & 0.005$^{+}$ & 0.000$^{+}$ & \textbf{1.000}$^{\approx}$ \\
+Circles-noisy & 0.291 & 0.000$^{+}$ & 0.000$^{+}$ & 0.025$^{+}$ & 0.000$^{+}$ & \textbf{0.444}$^{-}$ \\
+Moons & \textbf{1.000} & 0.381$^{+}$ & 0.432$^{+}$ & \textbf{1.000}$^{\approx}$ & 0.420$^{+}$ & \textbf{1.000}$^{\approx}$ \\
+Moons-noisy & 0.556 & 0.366$^{+}$ & 0.400$^{+}$ & \textbf{0.592}$^{-}$ & 0.398$^{+}$ & 0.486$^{+}$ \\
+Spirals & \textbf{0.671} & 0.020$^{+}$ & 0.020$^{+}$ & 0.012$^{+}$ & 0.020$^{+}$ & 0.530$^{+}$ \\
+WDBC & 0.210 & 0.532$^{-}$ & 0.491$^{-}$ & 0.007$^{+}$ & 0.546$^{-}$ & \textbf{0.605}$^{-}$ \\
+Banknote & 0.014 & 0.011$^{+}$ & 0.013$^{+}$ & \textbf{0.876}$^{-}$ & 0.023$^{\approx}$ & 0.000$^{+}$ \\
+Digits & 0.769 & 0.632$^{+}$ & 0.710$^{+}$ & 0.670$^{+}$ & 0.559$^{+}$ & \textbf{0.804}$^{-}$ \\
+Pendigits & 0.745 & 0.689$^{+}$ & 0.671$^{+}$ & 0.731$^{\approx}$ & 0.612$^{+}$ & \textbf{0.793}$^{-}$ \\
+\midrule
+W/T/L of DM-EP$_k$ & -- & 9/2/4 & 9/2/4 & 6/5/4 & 7/5/3 & 4/4/7 \\
+Average rank & 3.03 & 4.17 & 3.97 & 3.23 & 4.13 & 2.47 \\
+\botrule
+\end{tabular}}
+\par\smallskip\noindent\parbox{\linewidth}{\footnotesize Median over 30 seeds (deterministic methods: their single value). Markers on a baseline compare it with DM-EP$_k$: $^{+}$ DM-EP$_k$ significantly better, $^{-}$ significantly worse, $^{\approx}$ no significant difference (two-sided Wilcoxon signed-rank, paired by seed, Holm across datasets, $\alpha=0.05$). W/T/L counts these per column. Best median per row in bold. Friedman test over the 15 datasets: $p=0.031$. Nemenyi critical difference of the average ranks: 1.95; DM-EP$_k$ differs by more than this only from no method.}
+\end{table*}
