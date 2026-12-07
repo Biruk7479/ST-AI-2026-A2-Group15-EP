@@ -1,0 +1,31 @@
+# Frozen defaults, DESIGN.md section 4.14. Identical for every dataset.
+# Only the gate (DESIGN.md section 11) may change these, at most twice in total, globally,
+# and every change must be logged in DESIGN.md section 15 (the gate records this file's hash).
+graph:
+  K: 10            # kNN
+  p: 2.0           # Fermat exponent
+pool:
+  m: auto          # min(N, max(100, ceil(4 sqrt N)), 512)
+  drop_pct: 15.0   # density filter: drop the bottom 15%
+fitness:
+  kmin: 2          # kmax = min(ceil(sqrt N), 30) and n_min = max(5, floor(0.01 N)) are rules in code
+  lam: 1.0
+  eps: 0.001
+swarm:             # used from Task 3 on; recorded here so the config hash covers them
+  P: 30
+  Tmax: 100
+  omega_max: 0.9
+  omega_min: 0.4
+  c1: 1.5
+  c2: 1.5
+  vmax: 2.0
+  umax: 6.0
+  p_mut: 0.1
+  tau0: 1.0        # ablation V4 only
+ep:                # DM-EP (proposed). Same budget as the swarm: mu * (G + 1) = 3,030 evaluations.
+  mu: 30
+  G: 100
+  q: 10
+  p_struct: 0.2
+  sigma_init: 2.0
+  sigma_min: 1.0
