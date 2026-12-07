@@ -1,0 +1,397 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{25}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Fogel et~al.}{1966}]{fogel1966ai}
+\begin{bbook}
+\bauthor{\bsnm{Fogel}, \binits{L.J.}},
+\bauthor{\bsnm{Owens}, \binits{A.J.}},
+\bauthor{\bsnm{Walsh}, \binits{M.J.}}:
+\bbtitle{Artificial Intelligence Through Simulated Evolution}.
+\bpublisher{Wiley},
+\blocation{New York}
+(\byear{1966})
+\end{bbook}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Fogel}{1995}]{fogel1995ec}
+\begin{bbook}
+\bauthor{\bsnm{Fogel}, \binits{D.B.}}:
+\bbtitle{Evolutionary Computation: Toward a New Philosophy of Machine
+  Intelligence}.
+\bpublisher{IEEE Press},
+\blocation{Piscataway, NJ}
+(\byear{1995})
+\end{bbook}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Huang and Tsutsumida}{2025}]{huang2025woa}
+\begin{barticle}
+\bauthor{\bsnm{Huang}, \binits{C.}},
+\bauthor{\bsnm{Tsutsumida}, \binits{N.}}:
+\batitle{A scalable $k$-medoids clustering via whale optimization algorithm}.
+\bjtitle{Array}
+\bvolume{28},
+\bfpage{100599}
+(\byear{2025})
+\doiurl{10.1016/j.array.2025.100599}
+\end{barticle}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{{Preeti} and Deep}{2024}]{preeti2024gwo}
+\begin{barticle}
+\bauthor{\bsnm{{Preeti}}},
+\bauthor{\bsnm{Deep}, \binits{K.}}:
+\batitle{Density peak clustering using grey wolf optimization approach}.
+\bjtitle{Journal of Classification}
+\bvolume{41}(\bissue{2}),
+\bfpage{338}--\blpage{370}
+(\byear{2024})
+\doiurl{10.1007/s00357-024-09475-1}
+\end{barticle}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{B{\"a}ck and
+  Schwefel}{1993}]{back1993overview}
+\begin{barticle}
+\bauthor{\bsnm{B{\"a}ck}, \binits{T.}},
+\bauthor{\bsnm{Schwefel}, \binits{H.-P.}}:
+\batitle{An overview of evolutionary algorithms for parameter optimization}.
+\bjtitle{Evolutionary Computation}
+\bvolume{1}(\bissue{1}),
+\bfpage{1}--\blpage{23}
+(\byear{1993})
+\doiurl{10.1162/evco.1993.1.1.1}
+\end{barticle}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Yao et~al.}{1999}]{yao1999fastep}
+\begin{barticle}
+\bauthor{\bsnm{Yao}, \binits{X.}},
+\bauthor{\bsnm{Liu}, \binits{Y.}},
+\bauthor{\bsnm{Lin}, \binits{G.}}:
+\batitle{Evolutionary programming made faster}.
+\bjtitle{IEEE Transactions on Evolutionary Computation}
+\bvolume{3}(\bissue{2}),
+\bfpage{82}--\blpage{102}
+(\byear{1999})
+\doiurl{10.1109/4235.771163}
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Kennedy and
+  Eberhart}{1997}]{kennedy1997discrete}
+\begin{bchapter}
+\bauthor{\bsnm{Kennedy}, \binits{J.}},
+\bauthor{\bsnm{Eberhart}, \binits{R.C.}}:
+\bctitle{A discrete binary version of the particle swarm algorithm}.
+In: \bbtitle{Proceedings of the IEEE International Conference on Systems, Man,
+  and Cybernetics},
+vol. \bseriesno{5},
+pp. \bfpage{4104}--\blpage{4108}
+(\byear{1997}).
+\doiurl{10.1109/ICSMC.1997.637339}
+\end{bchapter}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Dijkstra}{1959}]{dijkstra1959note}
+\begin{barticle}
+\bauthor{\bsnm{Dijkstra}, \binits{E.W.}}:
+\batitle{A note on two problems in connexion with graphs}.
+\bjtitle{Numerische Mathematik}
+\bvolume{1},
+\bfpage{269}--\blpage{271}
+(\byear{1959})
+\doiurl{10.1007/BF01386390}
+\end{barticle}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Tenenbaum et~al.}{2000}]{tenenbaum2000isomap}
+\begin{barticle}
+\bauthor{\bsnm{Tenenbaum}, \binits{J.B.}},
+\bauthor{\bsnm{Silva}, \binits{V.}},
+\bauthor{\bsnm{Langford}, \binits{J.C.}}:
+\batitle{A global geometric framework for nonlinear dimensionality reduction}.
+\bjtitle{Science}
+\bvolume{290}(\bissue{5500}),
+\bfpage{2319}--\blpage{2323}
+(\byear{2000})
+\doiurl{10.1126/science.290.5500.2319}
+\end{barticle}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Groisman et~al.}{2022}]{groisman2022fermat}
+\begin{barticle}
+\bauthor{\bsnm{Groisman}, \binits{P.}},
+\bauthor{\bsnm{Jonckheere}, \binits{M.}},
+\bauthor{\bsnm{Sapienza}, \binits{F.}}:
+\batitle{Nonhomogeneous {E}uclidean first-passage percolation and distance
+  learning}.
+\bjtitle{Bernoulli}
+\bvolume{28}(\bissue{1}),
+\bfpage{255}--\blpage{276}
+(\byear{2022})
+\end{barticle}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Rousseeuw}{1987}]{rousseeuw1987silhouettes}
+\begin{barticle}
+\bauthor{\bsnm{Rousseeuw}, \binits{P.J.}}:
+\batitle{Silhouettes: a graphical aid to the interpretation and validation of
+  cluster analysis}.
+\bjtitle{Journal of Computational and Applied Mathematics}
+\bvolume{20},
+\bfpage{53}--\blpage{65}
+(\byear{1987})
+\doiurl{10.1016/0377-0427(87)90125-7}
+\end{barticle}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Lenssen and
+  Schubert}{2024}]{lenssen2024medoid}
+\begin{barticle}
+\bauthor{\bsnm{Lenssen}, \binits{L.}},
+\bauthor{\bsnm{Schubert}, \binits{E.}}:
+\batitle{Medoid silhouette clustering with automatic cluster number selection}.
+\bjtitle{Information Systems}
+\bvolume{120},
+\bfpage{102290}
+(\byear{2024})
+\doiurl{10.1016/j.is.2023.102290}
+\end{barticle}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Kelly et~al.}{2026}]{kelly2026uci}
+\begin{botherref}
+\oauthor{\bsnm{Kelly}, \binits{M.}},
+\oauthor{\bsnm{Longjohn}, \binits{R.}},
+\oauthor{\bsnm{Nottingham}, \binits{K.}}:
+The {UCI} Machine Learning Repository.
+\url{https://archive.ics.uci.edu}.
+Accessed 7 December 2026
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Blackard and
+  Dean}{1999}]{blackard1999covertype}
+\begin{barticle}
+\bauthor{\bsnm{Blackard}, \binits{J.A.}},
+\bauthor{\bsnm{Dean}, \binits{D.J.}}:
+\batitle{Comparative accuracies of artificial neural networks and discriminant
+  analysis in predicting forest cover types from cartographic variables}.
+\bjtitle{Computers and Electronics in Agriculture}
+\bvolume{24}(\bissue{3}),
+\bfpage{131}--\blpage{151}
+(\byear{1999})
+\doiurl{10.1016/S0168-1699(99)00046-0}
+\end{barticle}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Arthur and
+  Vassilvitskii}{2007}]{arthur2007kmeanspp}
+\begin{bchapter}
+\bauthor{\bsnm{Arthur}, \binits{D.}},
+\bauthor{\bsnm{Vassilvitskii}, \binits{S.}}:
+\bctitle{k-means++: The advantages of careful seeding}.
+In: \bbtitle{Proceedings of the 18th Annual ACM-SIAM Symposium on Discrete
+  Algorithms (SODA)},
+pp. \bfpage{1027}--\blpage{1035}
+(\byear{2007})
+\end{bchapter}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Mirjalili and Lewis}{2016}]{mirjalili2016woa}
+\begin{barticle}
+\bauthor{\bsnm{Mirjalili}, \binits{S.}},
+\bauthor{\bsnm{Lewis}, \binits{A.}}:
+\batitle{The whale optimization algorithm}.
+\bjtitle{Advances in Engineering Software}
+\bvolume{95},
+\bfpage{51}--\blpage{67}
+(\byear{2016})
+\doiurl{10.1016/j.advengsoft.2016.01.008}
+\end{barticle}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Schubert and
+  Rousseeuw}{2021}]{schubert2021fasterpam}
+\begin{barticle}
+\bauthor{\bsnm{Schubert}, \binits{E.}},
+\bauthor{\bsnm{Rousseeuw}, \binits{P.J.}}:
+\batitle{Fast and eager $k$-medoids clustering: {$O(k)$} runtime improvement of
+  the {PAM}, {CLARA}, and {CLARANS} algorithms}.
+\bjtitle{Information Systems}
+\bvolume{101},
+\bfpage{101804}
+(\byear{2021})
+\doiurl{10.1016/j.is.2021.101804}
+\end{barticle}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Rodriguez and Laio}{2014}]{rodriguez2014dpc}
+\begin{barticle}
+\bauthor{\bsnm{Rodriguez}, \binits{A.}},
+\bauthor{\bsnm{Laio}, \binits{A.}}:
+\batitle{Clustering by fast search and find of density peaks}.
+\bjtitle{Science}
+\bvolume{344}(\bissue{6191}),
+\bfpage{1492}--\blpage{1496}
+(\byear{2014})
+\doiurl{10.1126/science.1242072}
+\end{barticle}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Pedregosa et~al.}{2011}]{pedregosa2011sklearn}
+\begin{barticle}
+\bauthor{\bsnm{Pedregosa}, \binits{F.}},
+\bauthor{\bsnm{Varoquaux}, \binits{G.}},
+\bauthor{\bsnm{Gramfort}, \binits{A.}}, \betal:
+\batitle{Scikit-learn: Machine learning in {P}ython}.
+\bjtitle{Journal of Machine Learning Research}
+\bvolume{12},
+\bfpage{2825}--\blpage{2830}
+(\byear{2011})
+\end{barticle}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Hubert and Arabie}{1985}]{hubert1985comparing}
+\begin{barticle}
+\bauthor{\bsnm{Hubert}, \binits{L.}},
+\bauthor{\bsnm{Arabie}, \binits{P.}}:
+\batitle{Comparing partitions}.
+\bjtitle{Journal of Classification}
+\bvolume{2}(\bissue{1}),
+\bfpage{193}--\blpage{218}
+(\byear{1985})
+\doiurl{10.1007/BF01908075}
+\end{barticle}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Strehl and Ghosh}{2002}]{strehl2002cluster}
+\begin{barticle}
+\bauthor{\bsnm{Strehl}, \binits{A.}},
+\bauthor{\bsnm{Ghosh}, \binits{J.}}:
+\batitle{Cluster ensembles -- a knowledge reuse framework for combining
+  multiple partitions}.
+\bjtitle{Journal of Machine Learning Research}
+\bvolume{3},
+\bfpage{583}--\blpage{617}
+(\byear{2002})
+\end{barticle}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Wilcoxon}{1945}]{wilcoxon1945individual}
+\begin{barticle}
+\bauthor{\bsnm{Wilcoxon}, \binits{F.}}:
+\batitle{Individual comparisons by ranking methods}.
+\bjtitle{Biometrics Bulletin}
+\bvolume{1}(\bissue{6}),
+\bfpage{80}--\blpage{83}
+(\byear{1945})
+\doiurl{10.2307/3001968}
+\end{barticle}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Holm}{1979}]{holm1979simple}
+\begin{barticle}
+\bauthor{\bsnm{Holm}, \binits{S.}}:
+\batitle{A simple sequentially rejective multiple test procedure}.
+\bjtitle{Scandinavian Journal of Statistics}
+\bvolume{6}(\bissue{2}),
+\bfpage{65}--\blpage{70}
+(\byear{1979})
+\end{barticle}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Friedman}{1937}]{friedman1937use}
+\begin{barticle}
+\bauthor{\bsnm{Friedman}, \binits{M.}}:
+\batitle{The use of ranks to avoid the assumption of normality implicit in the
+  analysis of variance}.
+\bjtitle{Journal of the American Statistical Association}
+\bvolume{32}(\bissue{200}),
+\bfpage{675}--\blpage{701}
+(\byear{1937})
+\doiurl{10.1080/01621459.1937.10503522}
+\end{barticle}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Dem{\v{s}}ar}{2006}]{demsar2006statistical}
+\begin{barticle}
+\bauthor{\bsnm{Dem{\v{s}}ar}, \binits{J.}}:
+\batitle{Statistical comparisons of classifiers over multiple data sets}.
+\bjtitle{Journal of Machine Learning Research}
+\bvolume{7},
+\bfpage{1}--\blpage{30}
+(\byear{2006})
+\end{barticle}
+\endbibitem
+
+\end{thebibliography}
