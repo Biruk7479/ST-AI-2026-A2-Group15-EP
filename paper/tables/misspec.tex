@@ -1,0 +1,27 @@
+\begin{table*}[!htbp]
+\caption{Is the objective or the search the limit? Median $f$ and ARI of DM-EP with $k$ searched and with $k$ fixed to the true value. When $f_{\text{free}}<f_{k^\ast}$ the objective itself ranks a partition with the wrong $k$ above the one with the true $k$. $\rho$: Spearman correlation between $f$ and ARI over all runs on the shared objective (negative is desirable, since $f$ is minimised).}\label{tab:misspec}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fitbox{\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Dataset & $f_{\text{free}}$ & $f_{k^\ast}$ & ARI$_{\text{free}}$ & ARI$_{k^\ast}$ & $\rho(f,\text{ARI})$ \\
+\midrule
+Iris & -0.9053 & -0.8295 & 0.568 & 0.515 & -0.48 \\
+Wine & -0.6352 & -0.5674 & 0.454 & 0.417 & 0.28 \\
+Seeds$^\dagger$ & -0.6742 & -0.6072 & 0.481 & 0.774 & 0.63 \\
+Blobs-convex & -0.9530 & -0.9530 & 1.000 & 1.000 & -0.45 \\
+Blobs-hard & -0.8671 & -0.7799 & 0.820 & 0.774 & -0.90 \\
+Blobs-mild & -0.9765 & -0.9765 & 1.000 & 1.000 & -0.50 \\
+Circles & -0.8491 & -0.8491 & 1.000 & 1.000 & -0.45 \\
+Circles-noisy & -0.6431 & -0.5665 & 0.183 & 0.179 & 0.24 \\
+Moons & -0.8903 & -0.8903 & 1.000 & 1.000 & -0.38 \\
+Moons-noisy & -0.6515 & -0.6515 & 0.652 & 0.652 & -0.07 \\
+Spirals & -0.7594 & -0.7594 & 0.705 & 0.705 & -0.61 \\
+WDBC & -0.6369 & -0.6369 & 0.161 & 0.161 & 0.82 \\
+Banknote & -0.6183 & -0.7326 & 0.230 & 0.008 & 0.69 \\
+Digits$^\dagger$ & -0.4550 & -0.4418 & 0.642 & 0.661 & 0.39 \\
+Pendigits$^\dagger$ & -0.5849 & -0.5596 & 0.359 & 0.541 & -0.33 \\
+\botrule
+\end{tabular}}
+\par\smallskip\noindent\parbox{\linewidth}{\footnotesize $^\dagger$ the objective prefers the free-$k$ solution although the true-$k$ solution has a higher ARI.}
+\end{table*}

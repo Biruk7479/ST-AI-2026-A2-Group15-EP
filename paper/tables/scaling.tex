@@ -1,0 +1,19 @@
+\begin{table*}[!htbp]
+\caption{Scalability on nested Covertype subsamples: median wall time (s) and, in brackets, the extra peak memory of the run (MB); one run at a time, each in a fresh process. Slope: least-squares exponent $b$ of time $\propto N^{b}$. -- : not run (quadratic memory).}\label{tab:scaling}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\fitbox{\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Method & $N=2$k & $N=5$k & $N=10$k & $N=20$k & $N=50$k & slope \\
+\midrule
+DM-EP & 1.0 (5) & 2.9 (14) & 5.4 (33) & 15.6 (74) & 42.6 (185) & 1.18 \\
+SDPS & 1.3 (5) & 2.9 (14) & 5.4 (33) & 13.4 (74) & 44.5 (184) & 1.09 \\
+K-Means++ & 0.1 (3) & 0.1 (7) & 0.2 (13) & 0.6 (26) & 1.8 (63) & 1.04 \\
+WOA-kMed & 1.2 (2) & 2.0 (5) & 5.5 (9) & 11.9 (17) & 24.9 (42) & 1.00 \\
+FasterPAM & 0.1 (48) & 1.1 (154) & 4.4 (485) & -- & -- & 2.22 \\
+DPC & 0.2 (95) & 0.9 (106) & 3.5 (219) & 13.3 (329) & 72.7 (690) & 1.83 \\
+Spectral & 0.1 (6) & 0.5 (13) & 2.5 (30) & 6.6 (70) & -- & 1.73 \\
+HDBSCAN & 0.3 (3) & 2.0 (10) & 8.3 (38) & 37.1 (138) & 272.0 (804) & 2.09 \\
+\botrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,39 @@
+{
+ "per_method": {
+  "cc_diagnostic": [
+   15,
+   15
+  ],
+  "dbscan": [
+   15,
+   15
+  ],
+  "kmeanspp_ksel": [
+   427,
+   427
+  ],
+  "kmeanspp_true_k": [
+   450,
+   450
+  ],
+  "random_search": [
+   450,
+   450
+  ],
+  "sdps": [
+   450,
+   450
+  ],
+  "woa_ksel": [
+   427,
+   427
+  ],
+  "woa_true_k": [
+   450,
+   450
+  ]
+ },
+ "identical": 2684,
+ "compared": 2684,
+ "differences": []
+}
