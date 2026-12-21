@@ -1,0 +1,178 @@
+\section{Related Work}\label{sec:related}
+
+This section reports a systematic review of the 2023--2026 literature, carried out and reported following the PRISMA 2020 guideline~\cite{page2021prisma}. It covers the review protocol, the search results, a thematic synthesis by algorithmic paradigm, a theoretical contrast of medoid-based and density-peak estimators, and a gap analysis that motivates the method of Section~\ref{sec:method}.
+
+\subsection{Review protocol}\label{sec:review-method}
+
+\paragraph{Research questions.}
+\textbf{RQ1:} Which algorithmic paradigms have been proposed since 2023 for finding medoids or density-based cluster centres in non-convex data?
+\textbf{RQ2:} How do nature-inspired and other derivative-free methods turn medoid selection into a fitness-minimisation problem, and which objectives do they use?
+\textbf{RQ3:} Which failure modes remain open: sensitivity to the cutoff distance, a manually set number of clusters $k$, $O(n^2)$ distance cost, local optima, or poor recovery of non-convex shapes?
+
+\paragraph{Search strategy.}
+The search was run on 20 November 2026 and covered publications from 1 January 2023 to that date. The records came via two routes: a database search of OpenAlex (an open bibliographic index of journal and conference records) and a first pass web/citation search. Direct Scopus and IEEE Xplore queries require institutional access, so the Scopus indexing and SCImago quartile of each venue were checked separately. Table~\ref{tab:search} lists the six title-field search strings. The equivalent Scopus string, for re-running with institutional access, is
+\texttt{TITLE(("density peak*" OR medoid*) AND (optimi?ation OR adaptive OR fast OR "large-scale")) OR TITLE("automatic clustering" AND "multi-objective") AND PUBYEAR > 2022 AND PUBYEAR < 2027}.
+
+\begin{table}[!htbp]
+\caption{Database search strings (OpenAlex, title field, 2023--2026).}\label{tab:search}
+\centering\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+String & Title terms & Records \\
+\midrule
+S1 & density peak optimization & 36 \\
+S2 & medoids optimization & 44 \\
+S3 & fast medoids & 6 \\
+S4 & adaptive density peak clustering & 43 \\
+S5 & density peaks large-scale & 5 \\
+S6 & automatic clustering multi-objective & 5 \\
+\midrule
+Total & & 139 \\
+\botrule
+\end{tabular}
+\end{table}
+
+\paragraph{Eligibility criteria.}
+Inclusion: (I1) peer-reviewed journal article or full conference paper, published 2023--2026; (I2) the venue is a Scopus journal ranked Q1 or Q2 by SCImago, or a CORE A* or A conference; (I3) the study proposes or improves a method that selects cluster representatives (medoids, density peaks, prototypes) or sets $k$ or the density parameters automatically; (I4) the study reports a quantitative evaluation on benchmark data.
+Exclusion: (E1) out of scope: application studies that reuse an existing method, and other tasks such as outlier detection, routing, image segmentation or optimiser design; (E2) published before 2023; (E3) preprints, theses, datasets, software records and conference abstracts; (E4) the venue falls below I2, or its rank could not be verified.
+
+\paragraph{Study selection and data extraction.}
+Screening was done on titles and abstracts. Eligibility was determined using abstracts and publisher metadata (venue, year, DOI), and venue ranks were checked against the SCImago and CORE lists. For each of the studies included we extracted the publication year and venue, the method family, the type of representative (medoid, density peak, centroid or prototype), the search mechanism, how $k$ and the density scale are set, the stated computational complexity and the evaluation data. These were the fields we used to score each study against the five desirable properties outlined below. The studies were grouped by method family for a narrative synthesis rather than a meta-analysis, as their datasets and metrics are too disparate to be combined.
+
+\subsection{PRISMA 2020 flow and study characteristics}\label{sec:prisma}
+
+Of the 220 records identified (139 from the database, 81 from web and citation searching), 31 studies met all the criteria (Fig.~\ref{fig:prisma}). Twenty of these, covering all the method families, are entered into the gap analysis matrix (Table~\ref{tab:matrix}). Database records were removed before screening on the grounds that they either duplicated another record (8) or were not peer-reviewed papers (9: 5 preprints, 1 dataset, 1 software record, 1 conference abstract and 1 repository entry). Only the 18 studies that the database strings had missed were carried forward from the web and citation route, and of these 7 failed the venue criterion. The 11 included studies that are not shown in Table~\ref{tab:matrix} are further adaptive density peak variants, grouped together as a single category in the synthesis~\cite{wang2023threeway,guo2024hybrid,li2024tree,ren2024spiking,su2024neighbor,zang2025dpcmfp,liu2025interaction,han2025atsdpc,wang2025ahdpc,zhang2025agbdpc,wei2026relative}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\linewidth]{figures/prisma_flow.png}
+\caption{PRISMA 2020 flow diagram of the literature search and selection.}\label{fig:prisma}
+\end{figure}
+
+The studies included are all fairly recent and predominantly journal papers (28 of the 31), with the remainder at AAAI or NeurIPS. Density peak methods are by far the most popular, with 21 of the 31 (Table~\ref{tab:years}). Only one 2026 study was identified, which is presumably a result of the indexing lag for this year.
+
+\begin{table}[!htbp]
+\caption{Included studies by paradigm and year.}\label{tab:years}
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Paradigm & 2023 & 2024 & 2025 & 2026 & Total \\
+\midrule
+A. Scalable medoid search & 1 & 2 & 1 & 0 & 4 \\
+B. Density-peak and multi-prototype & 3 & 8 & 9 & 1 & 21 \\
+C. Nature-inspired and evolutionary & 2 & 3 & 1 & 0 & 6 \\
+\midrule
+Total & 6 & 13 & 11 & 1 & 31 \\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{Thematic synthesis by paradigm}\label{sec:paradigms}
+
+The 31 studies fall into three paradigms. Each one addresses part of the problem and leaves another part of the problem untouched. Table~\ref{tab:summary} summarises the 20 studies of the gap analysis matrix: what each study did, its key finding and its key limitation in relation to non-convex medoid search, taken from the abstracts of the respective studies.
+
+\paragraph{Paradigm A: scalable local-search medoid methods (4 studies).}
+This line keeps PAM's swap search and attacks its $O(n^2)$ cost. BanditPAM++ reuses the bandit sampling information both within and across iterations and is $O(k)$ faster than BanditPAM~\cite{tiwari2023banditpam}. An $l_1$-norm $k$-medoids with split and merge restarts runs in $O(n\cdot\max\{\log n, K\}\cdot d)$ time~\cite{capo2024l1}. OneBatchPAM estimates the objective from a single batch of size $m=O(\log n)$, which reduces the number of distance computations to $O(mn)$~\cite{mathelin2025onebatch}. Lenssen and Schubert optimise the Medoid Silhouette directly and use it to select $k$~\cite{lenssen2024medoid}. All four methods assign points to the nearest medoid, so the clusters remain convex, and three of the four require $k$ as an input.
+\emph{How our work differs:} DM-EP keeps the medoid representation and the Medoid Silhouette objective of this line~\cite{lenssen2024medoid}, and, like OneBatchPAM, avoids the full distance matrix (here through a fixed pool of candidates whose graph distances to all points are tabulated once). It replaces nearest-medoid Euclidean assignment by geodesic assignment on a density-weighted $k$-nearest-neighbour graph, and replaces greedy swaps by a population search in which $k$ itself evolves.
+
+\paragraph{Paradigm B: density-peak and multi-prototype methods (21 studies).}
+These methods are mostly variants of density peak clustering (DPC)~\cite{rodriguez2014dpc} in one form or another and are able to recover non-convex shapes. One group of methods re-defines the local density using neighbourhoods: fuzzy weighted shared neighbours for non-uniform density~\cite{zhao2023fwsn}, adaptive nearest neighbours~\cite{yan2024anndpc}, a weighted version which reduces the bias~\cite{xie2025wanndpc}, graph distance with adaptive $K$ selection~\cite{sun2024gakdpc}, and adaptive kNN density with micro-cluster merging~\cite{lv2025dpcnm}. A Delaunay graph variant sets both $d_c$ and $k$ automatically~\cite{wei2025delaunay}. The scalable variants include exact and approximate DPC for static and dynamic data~\cite{amagata2023efficient} and granular-ball DPC for large data~\cite{cheng2024granular}. EDPC incorporates an MLP for dimensionality reduction in order to find the representative peaks in high-dimensional data~\cite{wang2025edpc}, and MCKM covers each cluster with a number of prototypes before merging them and estimating $k$~\cite{li2024mckm}. Eleven further adaptive variants improve upon the neighbourhood density, prototype merging or point assignment~\cite{wang2023threeway,guo2024hybrid,li2024tree,ren2024spiking,su2024neighbor,zang2025dpcmfp,liu2025interaction,han2025atsdpc,wang2025ahdpc,zhang2025agbdpc,wei2026relative}. Most of this paradigm still relies on pairwise distances, and the scalable variants all keep a manual $d_c$ or decision-graph step.
+\emph{How our work differs:} DM-EP borrows the density idea in two places: the DPC score $\rho\delta$ becomes its birth operator, and the graph edges are weighted so that distances follow dense regions. It never builds the $n\times n$ matrix, never asks for a global cutoff $d_c$, and replaces the one-shot decision graph with an evolutionary search over medoid sets scored by a label-free objective.
+
+\paragraph{Paradigm C: nature-inspired and evolutionary optimisation (6 studies).}
+A population searches the clustering space without gradients. A firefly--PSO hybrid tuned with I/F-Race selects the $k$ medoids on 10 UCI datasets~\cite{khennak2023firefly}. Remora optimisation~\cite{anandarao2023remora} and black widow optimisation~\cite{huang2024blackwidow} are used to tune the DPC cutoff distance, and grey wolf optimisation is used to place the cluster centres themselves with an automatic cutoff~\cite{preeti2024gwo}. A multi-objective bio-inspired algorithm selects $k$ by combining clustering validity indices and places the centroids~\cite{azevedo2024multi}. WOA-kMedoids uses the whale optimisation algorithm to select the medoids and brings the PAM quadratic cost down to near linear; on 25 UCR time series datasets it achieves a mean Rand Index of 0.731 as opposed to PAM's 0.739~\cite{huang2025woa}. Only~\cite{huang2025woa} reports sub-quadratic cost, and BWDPC's fitness is accuracy, which requires ground-truth labels~\cite{huang2024blackwidow}.
+\emph{How our work differs:} none of these studies uses Evolutionary Programming. DM-EP searches the discrete medoid set itself (not one scalar such as $d_c$), lets the set grow and shrink so that $k$ is searched, keeps every representative a real data point because all moves stay inside a pool of real points, and uses a fitness that needs no labels. We also run a swarm on the same representation, so the effect of the search paradigm itself is measured rather than assumed.
+
+\begin{table}[p]
+\caption{Summary of the 20 studies in the gap analysis matrix.}\label{tab:summary}
+\centering\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}p{0.17\linewidth}p{0.27\linewidth}p{0.25\linewidth}p{0.25\linewidth}@{}}
+\toprule
+Study & What the study did & Main finding & Limitation for this problem \\
+\midrule
+Tiwari et al.~\cite{tiwari2023banditpam} & Speeds up bandit-based PAM by reusing distance samples & $O(k)$ faster than BanditPAM & Nearest-medoid (convex) clusters; $k$ fixed \\
+Cap\'o et al.~\cite{capo2024l1} & $l_1$-norm K-medoids with split-and-merge restarts & Runs in $O(n\max\{\log n,K\}d)$ time & Convex clusters; $k$ fixed \\
+Lenssen \& Schubert~\cite{lenssen2024medoid} & Optimises the Medoid Silhouette directly & Chooses the number of clusters automatically & Quadratic distance cost; convex clusters \\
+de Mathelin et al.~\cite{mathelin2025onebatch} & Estimates the PAM objective from one batch of size $O(\log n)$ & Cuts distance computations to $O(mn)$ & Convex clusters; $k$ fixed \\
+Zhao et al.~\cite{zhao2023fwsn} & DPC with fuzzy weighted shared-neighbour density & Handles clusters of uneven density & No sub-quadratic cost; decision-rule centres \\
+Amagata \& Hara~\cite{amagata2023efficient} & Exact and approximate DPC for static and dynamic data & Efficient DPC in Euclidean space & Needs a hand-set cutoff distance \\
+Cheng et al.~\cite{cheng2024granular} & Granular-ball representation for DPC & Scales DPC to large datasets & Manual centre selection; ball centres need not be data points \\
+Yan et al.~\cite{yan2024anndpc} & DPC with adaptive nearest neighbours & Removes the fixed neighbourhood size & No sub-quadratic cost \\
+Sun et al.~\cite{sun2024gakdpc} & DPC with graph distance and adaptive K selection & Selects the neighbourhood size automatically & No sub-quadratic cost \\
+Li et al.~\cite{li2024mckm} & Multi-prototype K-means with convex merging & Fits non-convex clusters and estimates $k$ & Prototypes are means, not data points \\
+Wang et al.~\cite{wang2025edpc} & MLP-based dimension reduction before DPC & Representative peaks in high-dimensional data & No sub-quadratic cost claimed \\
+Wei \& Li~\cite{wei2025delaunay} & DPC on a Delaunay graph & Sets the cutoff and $k$ automatically & No sub-quadratic cost claimed \\
+Xie et al.~\cite{xie2025wanndpc} & Weighted adaptive nearest neighbours for DPC & Reduces the neighbour bias of ANN-DPC & No sub-quadratic cost \\
+Lv et al.~\cite{lv2025dpcnm} & Adaptive kNN density with micro-cluster merging & Avoids a manual neighbourhood choice & No sub-quadratic cost \\
+Khennak et al.~\cite{khennak2023firefly} & Firefly--PSO hybrid tuned by I/F-Race selects $k$ medoids & Evaluated on 10 UCI datasets & Convex clusters; $k$ fixed \\
+Anandarao \& Chellasamy~\cite{anandarao2023remora} & Remora optimisation tunes the DPC cutoff & Improves DPC clustering quality & Centres still from the decision rule \\
+Huang et al.~\cite{huang2024blackwidow} & Improved black widow optimisation tunes the cutoff & Raises clustering accuracy & Fitness needs ground-truth labels \\
+Preeti \& Deep~\cite{preeti2024gwo} & Grey wolf optimisation places DPC centres & Automatic cutoff, no manual centre picking & Continuous positions; no sub-quadratic cost \\
+Azevedo et al.~\cite{azevedo2024multi} & Multi-objective bio-inspired clustering over validity indices & Chooses $k$ automatically & Centroid-based, convex clusters \\
+Huang \& Tsutsumida~\cite{huang2025woa} & Whale optimisation selects medoids & Near-linear cost; Rand Index 0.731 vs.\ PAM 0.739 on 25 UCR sets & Convex clusters; $k$ not searched \\
+\botrule
+\end{tabular}
+\end{table}
+
+\input{sections/theory}
+
+\subsection{Desirable properties and gap analysis matrix}\label{sec:gap}
+
+An ideal medoid-density solver for non-convex data needs to have all five of the following properties at the same time (Table~\ref{tab:props}). P2--P5 are requirements of the problem itself: the representatives have to be real points (P5), the clusters can be of any shape (P2), the method has to run without labels or any hand tuning (P3), and it has to work on the large UCI datasets (P4). P1 is the search mechanism that this paper is looking at and is scored separately, so that a method can satisfy all the problem requirements without it.
+
+\begin{table}[!htbp]
+\caption{Desirable properties of an ideal medoid-density solver.}\label{tab:props}
+\centering\small
+\begin{tabular}{@{}lp{3.2cm}p{7.2cm}@{}}
+\toprule
+ID & Property & What counts as satisfying it \\
+\midrule
+P1 & Derivative-free global search & Representatives are searched by a nature-inspired or evolutionary population, not by greedy swaps or a decision graph alone \\
+P2 & Non-convex shape recovery & Assignment is density-, graph- or multi-prototype-aware, so clusters are not forced into nearest-centre (Voronoi) cells \\
+P3 & Label-free parameter autonomy & $k$ and the density scale ($d_c$ or neighbourhood size) are set without ground-truth labels or manual decision-graph picking \\
+P4 & Sub-quadratic scalability & Time or memory grows slower than $O(n^2)$ in the number of points $n$ \\
+P5 & Medoid feasibility & Every representative is an actual data point, kept feasible by the search (discrete encoding or a repair operator) \\
+\botrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Comparative synthesis matrix of related work vs.\ desirable properties (2023--2026). \cmark{} = satisfied, \pmark{} = partly satisfied, -- = not satisfied. Scores come from the abstracts and publisher metadata of each study.}\label{tab:matrix}
+\centering\footnotesize
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Paper (year) & Method & P1 & P2 & P3 & P4 & P5 \\
+\midrule
+Tiwari et al.~\cite{tiwari2023banditpam} (2023) & BanditPAM++ & \xmark& \xmark& \xmark& \cmark & \cmark \\
+Cap\'o et al.~\cite{capo2024l1} (2024) & $l_1$-norm fast K-medoids & \xmark& \xmark& \xmark& \cmark & \cmark \\
+Lenssen \& Schubert~\cite{lenssen2024medoid} (2024) & Medoid Silhouette (auto $k$) & \xmark& \xmark& \cmark & \xmark& \cmark \\
+de Mathelin et al.~\cite{mathelin2025onebatch} (2025) & OneBatchPAM & \xmark& \xmark& \xmark& \cmark & \cmark \\
+Zhao et al.~\cite{zhao2023fwsn} (2023) & DPC-FWSN & \xmark& \cmark & \pmark& \xmark& \cmark \\
+Amagata \& Hara~\cite{amagata2023efficient} (2023) & Ex-/Approx-DPC & \xmark& \cmark & \xmark& \cmark & \cmark \\
+Cheng et al.~\cite{cheng2024granular} (2024) & Granular-ball DPC & \xmark& \cmark & \xmark& \cmark & \pmark\\
+Yan et al.~\cite{yan2024anndpc} (2024) & ANN-DPC & \xmark& \cmark & \pmark& \xmark& \cmark \\
+Sun et al.~\cite{sun2024gakdpc} (2024) & GAK-DPC & \xmark& \cmark & \pmark& \xmark& \cmark \\
+Li et al.~\cite{li2024mckm} (2024) & MCKM & \xmark& \cmark & \pmark& \pmark& \xmark\\
+Wang et al.~\cite{wang2025edpc} (2025) & EDPC & \xmark& \cmark & \pmark& \xmark& \cmark \\
+Wei \& Li~\cite{wei2025delaunay} (2025) & Delaunay adaptive DPC & \xmark& \cmark & \cmark & \xmark& \cmark \\
+Xie et al.~\cite{xie2025wanndpc} (2025) & WANN-DPC & \xmark& \cmark & \pmark& \xmark& \cmark \\
+Lv et al.~\cite{lv2025dpcnm} (2025) & DPC-NM & \xmark& \cmark & \pmark& \xmark& \cmark \\
+Khennak et al.~\cite{khennak2023firefly} (2023) & FA-PSO-KMED & \cmark & \xmark& \xmark& \xmark& \cmark \\
+Anandarao \& Chellasamy~\cite{anandarao2023remora} (2023) & ROA-DPC & \cmark & \cmark & \pmark& \xmark& \cmark \\
+Huang et al.~\cite{huang2024blackwidow} (2024) & BWDPC & \cmark & \cmark & \xmark& \xmark& \cmark \\
+Preeti \& Deep~\cite{preeti2024gwo} (2024) & GWO-DPC & \cmark & \cmark & \pmark& \xmark& \pmark\\
+Azevedo et al.~\cite{azevedo2024multi} (2024) & Multi-objective clustering & \cmark & \xmark& \cmark & \xmark& \xmark\\
+Huang \& Tsutsumida~\cite{huang2025woa} (2025) & WOA-kMedoids & \cmark & \xmark& \xmark& \cmark & \cmark \\
+\midrule
+\textbf{DM-EP (ours)} & \textbf{Density-aware medoid EP} & \cmark & \pmark & \pmark & \cmark & \cmark \\
+\botrule
+\end{tabular}
+\end{table}
+
+\paragraph{Synthesis and research gap identification.}
+As Table~\ref{tab:matrix} shows, no reviewed study satisfies all five properties. WOA-kMedoids~\cite{huang2025woa} is the only one that achieves both population search (P1) and sub-quadratic cost (P4), and it retains the nearest-medoid assignment, so it cannot recover non-convex shapes. BWDPC scores -- on P3 because its cutoff fitness is labelled accuracy, and WOA-kMedoids scores -- on P3 because its abstract does not report searching $k$. The matrix points to four gaps:
+(G1)~\emph{The metaheuristics search too little.} Two of the three DPC wrappers only tune the scalar $d_c$~\cite{anandarao2023remora,huang2024blackwidow}, so the representatives still come from a decision rule; the third searches the centre positions directly~\cite{preeti2024gwo}, but not as a discrete medoid set with a repair step, and one wrapper requires labels for its fitness~\cite{huang2024blackwidow}.
+(G2)~\emph{Scalable medoid search is convex.} BanditPAM++, the $l_1$-norm K-medoids, OneBatchPAM and WOA-kMedoids are all sub-quadratic~\cite{tiwari2023banditpam,capo2024l1,mathelin2025onebatch,huang2025woa}, but they all keep the nearest-medoid assignment and a fixed $k$, so they cannot recover rings, spirals or moons.
+(G3)~\emph{Density-aware methods are either quadratic or hand-tuned.} Most DPC variants are based on pairwise distances and do not claim sub-quadratic cost~\cite{zhao2023fwsn,yan2024anndpc,sun2024gakdpc,wang2025edpc,wei2025delaunay,xie2025wanndpc,lv2025dpcnm}; the scalable ones keep a manual $d_c$ or decision-graph step~\cite{amagata2023efficient,cheng2024granular}.
+(G4)~\emph{The evolutionary auto-$k$ methods use centroids.} The multi-objective bio-inspired method chooses $k$ well but places centroids with nearest-centre assignment~\cite{azevedo2024multi}, losing the interpretability of the medoid and keeping a convex bias.
+Across the 31 studies, methods that follow arbitrary shapes are quadratic or hand-tuned, and methods that scale are convex. What is missing is a single, label-free search over real data points that is density-aware and sub-quadratic at the same time. DM-EP is our attempt at this. Each individual encodes a variable-size set of real data points, so medoids stay feasible (P5) and $k$ is searched with global settings that never see a label (P3); the fitness is a Medoid Silhouette computed on density-weighted geodesic distances, so clusters are not forced into Euclidean Voronoi cells (P2); the geodesic distances come from a capped pool of candidates, so time grows as $O(N\log N)$ and memory as $O(N)$ (P4); and the search is a self-adaptive Evolutionary Programming population (P1). It is the only row of Table~\ref{tab:matrix} that addresses all five properties, but we score it by what our experiments (Section~\ref{sec:experiments}, thirteen baselines on fifteen datasets) support, not by its design. P2 is only partly met (\pmark): geodesic distances fail when noise points bridge two clusters, as on Circles-noisy (ARI 0.180). P3 is only partly met (\pmark): $k$ is searched without labels, but the result depends on the fixed $K$, $p$ and 15\% density filter, and the search returns the wrong $k$ on Iris, Wine, Seeds and Blobs-hard (2 instead of 3) and over-splits Banknote and Circles-noisy.

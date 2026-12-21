@@ -1,0 +1,30 @@
+\begin{table*}[!htbp]
+\caption{ARI of DM-EP (not told $k$) against all eleven baselines in one comparison; FasterPAM, DPC and spectral clustering are told the true $k$. Markers, W/T/L and ranks as in Table~\ref{tab:ari_free}.}\label{tab:ari_unified}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\fitbox{\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+Dataset & DM-EP & SDPS & RS & DynMSC$_g$ & K-Means++$_s$ & WOA-kMed$_s$ & DynMSC & DBSCAN & HDBSCAN & FasterPAM & DPC & Spectral \\
+\midrule
+Iris & 0.568 & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.544$^{+}$ & 0.564$^{+}$ & \textbf{0.676}$^{-}$ & 0.457$^{+}$ & 0.476$^{+}$ \\
+Wine & 0.454 & 0.454$^{\approx}$ & 0.454$^{\approx}$ & 0.446$^{+}$ & \textbf{0.897}$^{-}$ & 0.777$^{-}$ & -0.005$^{+}$ & -0.007$^{+}$ & 0.342$^{+}$ & 0.741$^{-}$ & 0.499$^{-}$ & 0.880$^{-}$ \\
+Seeds & 0.481 & 0.481$^{\approx}$ & 0.476$^{\approx}$ & 0.465$^{+}$ & 0.481$^{+}$ & 0.476$^{+}$ & 0.382$^{+}$ & 0.000$^{+}$ & 0.210$^{+}$ & 0.747$^{-}$ & \textbf{0.800}$^{-}$ & 0.769$^{-}$ \\
+Blobs-convex & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.883$^{+}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+Blobs-hard & 0.820 & 0.820$^{\approx}$ & 0.820$^{\approx}$ & \textbf{1.000}$^{-}$ & 0.995$^{-}$ & \textbf{1.000}$^{-}$ & \textbf{1.000}$^{-}$ & 0.968$^{-}$ & \textbf{1.000}$^{-}$ & 0.995$^{-}$ & \textbf{1.000}$^{-}$ & \textbf{1.000}$^{-}$ \\
+Blobs-mild & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.942$^{+}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+Circles & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.113$^{+}$ & 0.117$^{+}$ & 0.105$^{+}$ & 0.550$^{+}$ & \textbf{1.000}$^{\approx}$ & -0.002$^{+}$ & 0.004$^{+}$ & \textbf{1.000}$^{\approx}$ \\
+Circles-noisy & 0.180 & 0.183$^{\approx}$ & 0.237$^{\approx}$ & 0.156$^{+}$ & 0.115$^{+}$ & 0.111$^{+}$ & 0.112$^{+}$ & \textbf{0.596}$^{-}$ & 0.586$^{-}$ & -0.002$^{+}$ & 0.031$^{+}$ & 0.393$^{-}$ \\
+Moons & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.185$^{+}$ & 0.236$^{+}$ & 0.184$^{+}$ & 0.411$^{+}$ & \textbf{1.000}$^{\approx}$ & 0.520$^{+}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+Moons-noisy & 0.652 & 0.652$^{\approx}$ & 0.665$^{\approx}$ & 0.639$^{\approx}$ & 0.461$^{+}$ & 0.472$^{+}$ & 0.472$^{+}$ & \textbf{0.869}$^{-}$ & 0.064$^{+}$ & 0.500$^{+}$ & 0.652$^{-}$ & 0.571$^{+}$ \\
+Spirals & \textbf{0.705} & \textbf{0.705}$^{\approx}$ & \textbf{0.705}$^{\approx}$ & 0.211$^{+}$ & 0.091$^{+}$ & 0.095$^{+}$ & 0.092$^{+}$ & 0.157$^{+}$ & 0.188$^{+}$ & 0.025$^{+}$ & 0.013$^{+}$ & 0.518$^{+}$ \\
+WDBC & 0.161 & 0.161$^{\approx}$ & 0.244$^{-}$ & 0.005$^{+}$ & 0.654$^{-}$ & 0.656$^{-}$ & 0.007$^{+}$ & 0.015$^{+}$ & 0.156$^{+}$ & 0.608$^{-}$ & 0.019$^{+}$ & \textbf{0.725}$^{-}$ \\
+Banknote & 0.241 & -0.003$^{+}$ & -0.003$^{+}$ & -0.003$^{+}$ & 0.101$^{+}$ & 0.058$^{+}$ & 0.050$^{+}$ & 0.719$^{-}$ & 0.298$^{\approx}$ & 0.011$^{+}$ & \textbf{0.920}$^{-}$ & 0.000$^{+}$ \\
+Digits & 0.608 & 0.004$^{+}$ & 0.009$^{+}$ & 0.000$^{+}$ & 0.607$^{\approx}$ & 0.468$^{\approx}$ & -0.000$^{+}$ & 0.000$^{+}$ & 0.106$^{+}$ & 0.633$^{\approx}$ & 0.464$^{\approx}$ & \textbf{0.695}$^{-}$ \\
+Pendigits & 0.386 & 0.107$^{+}$ & 0.107$^{+}$ & 0.000$^{+}$ & 0.446$^{\approx}$ & 0.424$^{\approx}$ & 0.002$^{+}$ & 0.001$^{+}$ & 0.262$^{+}$ & 0.565$^{-}$ & 0.529$^{-}$ & \textbf{0.676}$^{-}$ \\
+\midrule
+W/T/L of DM-EP & -- & 3/12/0 & 3/11/1 & 8/6/1 & 7/5/3 & 7/5/3 & 11/3/1 & 11/0/4 & 8/5/2 & 6/3/6 & 5/4/6 & 4/4/7 \\
+Average rank & 5.27 & 6.27 & 5.97 & 7.33 & 6.43 & 6.30 & 8.77 & 8.33 & 6.53 & 6.30 & 6.23 & 4.27 \\
+\botrule
+\end{tabular}}
+\par\smallskip\noindent\parbox{\linewidth}{\footnotesize Median over 30 seeds (deterministic methods: their single value). Markers on a baseline compare it with DM-EP: $^{+}$ DM-EP significantly better, $^{-}$ significantly worse, $^{\approx}$ no significant difference (two-sided Wilcoxon signed-rank, paired by seed, Holm across datasets, $\alpha=0.05$). W/T/L counts these per column. Best median per row in bold. Friedman test over the 15 datasets: $p=0.025$. Nemenyi critical difference of the average ranks: 4.30; DM-EP differs by more than this only from no method.}
+\end{table*}
