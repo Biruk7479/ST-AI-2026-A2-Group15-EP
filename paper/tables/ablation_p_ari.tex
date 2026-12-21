@@ -1,0 +1,26 @@
+\begin{table*}[!htbp]
+\caption{Ablation, dataset by dataset: Holm-adjusted $p$-value of the two-sided Wilcoxon signed-rank test (paired by seed, 30 seeds) of full DM-EP against each variant on the ARI; $^{+}$ DM-EP significantly better, $^{-}$ significantly worse, bold: $p<0.05$; -- not run (all points as candidates: $N\le2{,}000$ only). Variants: A1: single-rate rule (one swap, one $\tau$); A2: one swap on average; A3: individual $\tau$ only; A4: ABC hybrid (20\% bee moves); A5: no self-adaptation; A6: blind displacement; A7: blind birth; A8: no birth/death; A9: all points as candidates; A10: no density filter.}\label{tab:ablation_p_ari}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\fitbox{\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Dataset & A1 & A2 & A3 & A4 & A5 & A6 & A7 & A8 & A9 & A10 \\
+\midrule
+Iris & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.769 & 1.000 & 1.000 \\
+Wine & 0.683 & 0.924 & 1.000 & 0.990 & 1.000 & 1.000 & 1.000 & 0.769 & \textbf{$<$0.001}$^{+}$ & \textbf{$<$0.001}$^{+}$ \\
+Seeds & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.442 & \textbf{$<$0.001}$^{+}$ & \textbf{$<$0.001}$^{-}$ \\
+Blobs-convex & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & \textbf{0.003}$^{+}$ & 1.000 & 1.000 \\
+Blobs-hard & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & \textbf{0.014} & \textbf{$<$0.001}$^{-}$ & \textbf{$<$0.001}$^{-}$ \\
+Blobs-mild & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & \textbf{$<$0.001}$^{+}$ & 1.000 & 0.525 \\
+Circles & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & \textbf{0.012} & 1.000 & 1.000 \\
+Circles-noisy & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.347 & \textbf{0.013}$^{-}$ & 1.000 & 0.703 \\
+Moons & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & \textbf{0.023} & 1.000 & 1.000 \\
+Moons-noisy & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.364 & \textbf{0.020}$^{+}$ & 0.308 \\
+Spirals & 1.000 & 0.254 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & \textbf{0.013}$^{+}$ & 1.000 & 0.714 \\
+WDBC & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & \textbf{0.014} & 0.063 & \textbf{$<$0.001}$^{+}$ \\
+Banknote & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & \textbf{0.032}$^{+}$ & 0.132 & 0.769 & 0.078 & 0.714 \\
+Digits & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.442 & 1.000 & \textbf{$<$0.001}$^{+}$ \\
+Pendigits & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & \textbf{0.023}$^{+}$ & -- & \textbf{$<$0.001}$^{+}$ \\
+\botrule
+\end{tabular}}
+\end{table*}

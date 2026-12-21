@@ -1,17 +1,21 @@
 \begin{table*}[!htbp]
-\caption{Ablation of DM-EP. Gap: mean optimality gap on $f$ (\%) over the datasets, relative to the best value found on DM-EP's candidate pool (DM-EP itself: 3.15\%); the last two variants search a larger candidate set, so their gap can be negative. W/T/L: datasets where full DM-EP is significantly better / not different / worse than the variant (Wilcoxon, Holm). ARI: mean over datasets of the median ARI, with full DM-EP on the same datasets in brackets.}\label{tab:ablation}
+\caption{Ablation of DM-EP. Gap: mean optimality gap on $f$ (\%) over the datasets, relative to the best value found on DM-EP's candidate pool (DM-EP itself: 3.12\%); the two pool variants search a larger candidate set, so their gap can be negative. The first four rows concern the mutation schedule (Section~\ref{sec:schwefel}) and the optional ABC hybrid. W/T/L: datasets where full DM-EP is significantly better / not different / worse than the variant (Wilcoxon signed-rank paired by seed, Holm across datasets). $p$: two-sided Wilcoxon signed-rank test over the datasets, paired per dataset (the variant's gap, or median ARI, against full DM-EP's), Holm-adjusted across the 10 variants; bold: $p<0.05$. ARI: mean over datasets of the median ARI, with full DM-EP on the same datasets in brackets.}\label{tab:ablation}
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
-\fitbox{\begin{tabular}{@{}lrrcrc@{}}
+\fitbox{\begin{tabular}{@{}lrrcrrcr@{}}
 \toprule
-Variant & sets & gap & W/T/L on $f$ & ARI (DM-EP) & W/T/L on ARI \\
+Variant & sets & gap & W/T/L on $f$ & $p$ ($f$) & ARI (DM-EP) & W/T/L on ARI & $p$ (ARI) \\
 \midrule
-no self-adaptation & 15 & 3.28 & 0/15/0 & 0.613 (0.617) & 0/15/0 \\
-blind displacement & 15 & 2.35 & 3/12/0 & 0.600 (0.617) & 1/14/0 \\
-blind birth & 15 & 3.30 & 1/14/0 & 0.615 (0.617) & 0/15/0 \\
-no birth/death & 15 & 7.91 & 7/8/0 & 0.594 (0.617) & 3/12/0 \\
-all points as candidates & 14 & 0.04 & 0/2/12 & 0.636 (0.635) & 4/9/1 \\
-no density filter & 15 & -1.67 & 2/4/9 & 0.556 (0.617) & 5/8/2 \\
+single-rate rule (one swap, one $\tau$) & 15 & 3.17 & 0/15/0 & 1.000 & 0.617 (0.617) & 0/15/0 & 1.000 \\
+one swap on average & 15 & 3.21 & 0/15/0 & 1.000 & 0.614 (0.617) & 0/15/0 & 1.000 \\
+individual $\tau$ only & 15 & 3.28 & 0/15/0 & 0.256 & 0.626 (0.617) & 0/15/0 & 1.000 \\
+ABC hybrid (20\% bee moves) & 15 & 3.27 & 0/15/0 & 0.658 & 0.612 (0.617) & 0/15/0 & 1.000 \\
+no self-adaptation & 15 & 3.22 & 1/14/0 & 0.697 & 0.619 (0.617) & 0/15/0 & 0.679 \\
+blind displacement & 15 & 2.84 & 4/11/0 & 1.000 & 0.610 (0.617) & 1/14/0 & 1.000 \\
+blind birth & 15 & 3.39 & 1/14/0 & 0.405 & 0.621 (0.617) & 0/15/0 & 1.000 \\
+no birth/death & 15 & 8.40 & 8/7/0 & \textbf{$<$0.001} & 0.589 (0.617) & 4/10/1 & 1.000 \\
+all points as candidates & 14 & 0.26 & 0/3/11 & 0.549 & 0.632 (0.634) & 3/10/1 & 1.000 \\
+no density filter & 15 & -1.08 & 4/2/9 & 1.000 & 0.561 (0.617) & 4/9/2 & 1.000 \\
 \botrule
 \end{tabular}}
 \end{table*}
