@@ -50,7 +50,7 @@ def main(argv=None) -> int:
         _, pre, _ = ra.prep(d, defaults)
         D, _ = geodesic_matrix(pre.G)
         row = {"dataset": d}
-        for tag, folder, method in (("dmep", RUNS, "dmep"), ("dyn", DYN, "dynmsc_geo")):
+        for tag, folder, method in (("dmep", RUNS.parent / "runs_v2", "dmep"), ("dyn", DYN, "dynmsc_geo")):
             ms, ari, kk, small = [], [], [], []
             for s in SEEDS:
                 r = load(folder / d / f"{method}_s{s}.json")
