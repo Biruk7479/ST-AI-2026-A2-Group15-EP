@@ -1,0 +1,55 @@
+\subsection{Medoid and density-peak methods: a theoretical contrast}\label{sec:theory}
+
+The two families estimate different things. A medoid method estimates a set of representative data points that minimises total dissimilarity; a density-peak method estimates the modes of a density function and assigns every point to one of them. This difference decides how each family scales with the number of points $N$, how sensitive it is to its parameters, and how it behaves as the dimension $d$ grows. Foundational works outside the review window are cited here for theory only~\cite{rodriguez2014dpc,schubert2021fasterpam,beyer1999nn,aggarwal2001surprising,radovanovic2010hubs,weber1998similarity}.
+
+For a dataset $X=\{x_1,\dots,x_N\}\subset\mathbb{R}^d$ with pairwise distances $d_{ij}=d(x_i,x_j)$, $k$-medoids selects a set $M\subset X$ of $k$ data points that minimises
+\begin{equation}\label{eq:kmedoids}
+J(M)=\sum_{i=1}^{N}\min_{m\in M} d(x_i,m),\qquad |M|=k .
+\end{equation}
+DPC computes for each point a local density, using either a cutoff kernel or a Gaussian kernel with bandwidth $d_c$~\cite{rodriguez2014dpc},
+\begin{align}
+\rho_i &= \sum_{j\neq i}\chi(d_{ij}-d_c),\qquad \chi(z)=1 \text{ if } z<0,\ \text{else } 0, \label{eq:rho-cut}\\
+\rho_i &= \sum_{j\neq i}\exp\!\left(-d_{ij}^2/d_c^2\right), \label{eq:rho-gauss}
+\end{align}
+and the distance to the nearest point of higher density,
+\begin{equation}\label{eq:delta}
+\delta_i=\min_{j:\,\rho_j>\rho_i} d_{ij},\qquad \gamma_i=\rho_i\,\delta_i .
+\end{equation}
+For the densest point, $\delta$ is taken as its largest distance to any other point. Points with a large $\gamma_i$ become centres, and every other point joins the cluster of its nearest higher-density neighbour. Table~\ref{tab:contrast} sets the two families side by side on cost, parameters and dimensionality.
+
+\paragraph{Cost of pairwise distances.}
+Both families are quadratic when implemented exactly, but for different reasons. Classical PAM builds its initial medoids in $O(kN^2)$ time and evaluates $O(k(N-k))$ candidate swaps per iteration, each needing $O(N)$ distance look-ups; FasterPAM removes the factor $k$, bringing one swap iteration down to $O(N^2)$~\cite{schubert2021fasterpam}. Implementations therefore usually cache the full matrix of $N(N-1)/2$ distances. DPC needs every $\rho_i$, and Eqs.~\eqref{eq:rho-cut} and~\eqref{eq:rho-gauss} touch all $N-1$ other points, so computing all densities costs $O(N^2d)$ time; Eq.~\eqref{eq:delta} needs another pass over the higher-density points, which is $O(N^2)$ distance comparisons in the worst case. For the UCI Covertype dataset ($N=581{,}012$, $d=54$) the upper triangle alone holds about $1.7\times10^{11}$ distances, roughly 1.35\,TB in double precision, which rules out an exact implementation of either family on a single machine.
+The families differ in whether the matrix can be avoided. Evaluating Eq.~\eqref{eq:kmedoids} for one candidate medoid set needs only the $N\times k$ distances between points and medoids: $O(Nkd)$ time and $O(N)$ memory, or about $2.2\times10^{8}$ operations for Covertype with $k=7$. A search that evaluates many candidate sets can therefore run without the matrix, which is the route taken by sampling methods~\cite{tiwari2023banditpam,mathelin2025onebatch} and by population search~\cite{huang2025woa}. In DPC, $\rho$ and $\delta$ are defined over all pairs, so avoiding the matrix requires spatial indexing or approximation~\cite{amagata2023efficient,cheng2024granular}. kNN-based densities cut memory to $O(NK)$ for $K$ neighbours, but building the kNN graph still costs $O(N^2d)$ by brute force.
+
+\paragraph{Effect of the density scale and of $k$.}
+The cutoff $d_c$ acts as a kernel bandwidth, so DPC inherits the bias--variance trade-off of kernel density estimation. A small $d_c$ gives noisy densities with many spurious peaks; a large $d_c$ over-smooths the density and merges neighbouring clusters. The original heuristic chooses $d_c$ so that each point has, on average, 1--2\% of the data as neighbours~\cite{rodriguez2014dpc}, but a single global value cannot fit clusters of different density~\cite{zhao2023fwsn}. The cutoff kernel in Eq.~\eqref{eq:rho-cut} is also discontinuous: $\rho_i$ is an integer count, so a small change in $d_c$ can reorder the densities, change $\delta$ through Eq.~\eqref{eq:delta}, and so change which points become centres. The one-step assignment then propagates any early error along the chain of nearest higher-density neighbours. kNN densities replace $d_c$ with a neighbourhood size $K$, which adapts to local scale but is itself a parameter; adaptive schemes remove it~\cite{yan2024anndpc,sun2024gakdpc,xie2025wanndpc,lv2025dpcnm}, and metaheuristic tuning searches $d_c$ directly, at the price of a fitness function that may need labels~\cite{anandarao2023remora,huang2024blackwidow}.
+$k$-medoids has no bandwidth. Its parameter is $k$, and because the optimal value of $J(M)$ in Eq.~\eqref{eq:kmedoids} never increases as $k$ grows, $k$ cannot be chosen from the objective alone; a validity index such as the Medoid Silhouette is needed~\cite{lenssen2024medoid}. Its other sensitivity is to initialisation, since swap search stops at a local optimum; restarts~\cite{capo2024l1} and population search~\cite{khennak2023firefly,huang2025woa} address this. Medoids are also less sensitive to outliers than centroids and work with any dissimilarity, because they never average coordinates.
+
+\paragraph{Behaviour in high dimensions.}
+As $d$ grows, distances between points concentrate. Under broad conditions on the data distribution, the relative gap between the farthest and nearest neighbour of a query point tends to zero in probability~\cite{beyer1999nn},
+\begin{equation}\label{eq:concentration}
+\frac{D_{\max}-D_{\min}}{D_{\min}}\;\longrightarrow\;0\qquad\text{as } d\to\infty ,
+\end{equation}
+and the effect is stronger for $L_p$ norms with larger $p$~\cite{aggarwal2001surprising}. Density estimates suffer most. When all distances are similar, a fixed $d_c$ captures either almost every point or almost none, $\rho$ becomes nearly uniform, and the decision graph loses the contrast it needs to separate peaks from the rest. kNN densities are more robust because neighbourhoods are defined by rank rather than a fixed radius, but high-dimensional kNN graphs develop hubs, points that appear in very many neighbour lists~\cite{radovanovic2010hubs}. Index-based speed-ups also fade, because partitioning indexes degrade towards a sequential scan as dimensionality increases~\cite{weber1998similarity}; index-based exact DPC algorithms such as~\cite{amagata2023efficient} lose much of their advantage, and EDPC instead reduces the dimension before estimating density~\cite{wang2025edpc}.
+Medoid methods degrade more gently. The cost of Eq.~\eqref{eq:kmedoids} grows only linearly in $d$, and because a medoid is defined for any dissimilarity, the distance can be chosen to suit the data. Concentration still flattens the objective, so many medoid sets score almost the same; this makes the search harder but not more expensive.
+
+\begin{table}[!htbp]
+\caption{Medoid-based and density-peak methods side by side.}\label{tab:contrast}
+\centering\scriptsize
+\begin{tabular}{@{}p{2.2cm}p{4.6cm}p{4.6cm}@{}}
+\toprule
+Aspect & Medoid-based (PAM family) & Density-peak (DPC family) \\
+\midrule
+Quantity estimated & $k$ representative data points minimising Eq.~\eqref{eq:kmedoids} & Modes of a density, from $\rho$ and $\delta$ in Eqs.~\eqref{eq:rho-cut}--\eqref{eq:delta} \\
+Exact time & BUILD $O(kN^2)$; one swap iteration $O(N^2)$ with FasterPAM~\cite{schubert2021fasterpam} & $O(N^2d)$ for all $\rho_i$; $\delta$ adds $O(N^2)$ comparisons in the worst case \\
+Memory & $O(N^2)$ with a cached matrix; $O(N)$ when distances are computed on the fly & $O(N^2)$ in standard implementations; $O(NK)$ with kNN densities \\
+Cost of scoring one candidate & $O(Nkd)$, no distance matrix needed & Not applicable: centres follow from $\rho$ and $\delta$ \\
+Main parameter & Number of medoids $k$ & Bandwidth $d_c$ or neighbourhood size $K$, plus the decision-graph threshold \\
+Parameter sensitivity & Optimal $J(M)$ is non-increasing in $k$, so $k$ needs a validity index~\cite{lenssen2024medoid}; swap search stops at local optima & Bias--variance trade-off in $d_c$; small changes can reorder $\rho$ and change the centres; one global $d_c$ fails on uneven density~\cite{zhao2023fwsn} \\
+High-dimensional behaviour & Cost linear in $d$; any dissimilarity allowed; concentration makes many medoid sets score alike & $\rho$ and $\delta$ lose contrast~\cite{beyer1999nn,aggarwal2001surprising}; kNN hubness~\cite{radovanovic2010hubs}; index speed-ups fade~\cite{weber1998similarity} \\
+Scalable remedies (2023--2026) & Sampling and batching~\cite{tiwari2023banditpam,capo2024l1,mathelin2025onebatch}; population search~\cite{huang2025woa} & Exact and approximate indexing~\cite{amagata2023efficient}; granular balls~\cite{cheng2024granular}; dimension reduction~\cite{wang2025edpc} \\
+\botrule
+\end{tabular}
+\end{table}
+
+The comparison supports the design of Section~\ref{sec:method}. Medoid search keeps the cost of scoring a solution at $O(Nkd)$ without a distance matrix, which serves P4 and P5. Density can enter through a kNN graph, which serves P2 without a global bandwidth $d_c$. The neighbourhood size $K$ then becomes the one remaining sensitivity, which is measured in Section~\ref{sec:ksens}.
