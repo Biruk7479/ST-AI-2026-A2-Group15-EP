@@ -82,6 +82,17 @@ DMEP_VARIANTS = {
     "dmep_K5": ({}, {"K": 5}),
     "dmep_K15": ({}, {"K": 15}),
     "dmep_K20": ({}, {"K": 20}),
+    # revision (phase 3): the mutation schedule, the ABC hybrid and a wider sensitivity sweep
+    "dmep_v1": ({"swap_by_sigma": False, "two_factor": False}, {}),  # the phase-2 method: one swap on average, one tau
+    "dmep_fixed_swap": ({"swap_by_sigma": False}, {}),    # ablation: two-factor sigma but one swap on average
+    "dmep_one_factor": ({"two_factor": False}, {}),       # ablation: sigma sets the swaps, individual tau only
+    "dmep_abc": ({"abc_frac": 0.2}, {}),                  # optional ABC hybrid: 20% of evaluations are bee moves
+    "dmep_K3": ({}, {"K": 3}),
+    "dmep_K7": ({}, {"K": 7}),
+    "dmep_K30": ({}, {"K": 30}),
+    "dmep_drop5": ({}, {"drop_pct": 5.0}),
+    "dmep_drop25": ({}, {"drop_pct": 25.0}),
+    "dmep_drop35": ({}, {"drop_pct": 35.0}),
 }
 ALL_POINTS_MAX_N = 2000
 MAIN_METHODS = ["dmep", "dmep_true_k", "sdps", "random_search", "kmeanspp_true_k", "kmeanspp_ksel", "woa_true_k",
