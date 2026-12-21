@@ -1,0 +1,87 @@
+%% Full paper in Springer LNCS format: abstract, introduction, related work (PRISMA review),
+%% proposed solution, experiments and conclusion. Same section files as main.tex (sn-jnl); only the class differs.
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{pifont}
+\usepackage[nointegrals]{wasysym}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\pmark}{\LEFTcircle}
+\newcommand{\xmark}{--}
+\newcommand{\botrule}{\bottomrule}
+% \fullpart{text in the full paper}{text in the stage-2 extract}
+\newcommand{\fullpart}[2]{#1}
+% shrink a table to the line width only when it is wider
+\newcommand{\fitbox}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\tolerance=2000
+
+% the shared abstract file uses \abstract{...}; capture its text for LNCS's abstract environment
+\begingroup
+\def\abstract#1{\gdef\AbsText{#1}}
+\input{sections/abstract}
+\endgroup
+
+\begin{document}
+
+\title{Density-Aware Medoid Evolutionary Programming for Label-Free, Sub-Quadratic Non-Convex Clustering}
+\titlerunning{DM-EP for Non-Convex Clustering}
+
+\author{Biruk Ayalew \and Abigiya Daniel \and Abiy Aragie \and Betretsion Aklilu \and Girma Enkuchile}
+\authorrunning{B. Ayalew et al.}
+
+\institute{School of Information Technology and Engineering,\\ College of Technology and Built Environment,\\ Addis Ababa University, Addis Ababa, Ethiopia}
+
+\maketitle
+
+\input{sections/roster_lncs}
+
+\begin{abstract}
+\AbsText
+\keywords{Medoid clustering \and Density peak clustering \and Evolutionary programming \and Non-convex clusters \and Geodesic distance \and Nature-inspired optimisation}
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/method}
+\input{sections/experiments}
+\input{sections/conclusion}
+
+\subsubsection*{Open Science and Artifact Availability.}
+\input{sections/artifacts}
+
+\bibliographystyle{splncs04}
+\bibliography{refs}
+
+\appendix
+\section{Additional Result Tables}\label{app:tables}
+ARI and NMI of all twelve methods in one comparison (the per-dataset values behind the unified block of Table~\ref{tab:stats}), NMI and Euclidean Silhouette for both groups of methods, per-dataset run times, and the per-dataset $p$-values of the ablation. The markers follow Table~\ref{tab:ari_free}.
+\input{tables/ari_unified}
+\input{tables/nmi_unified}
+\input{tables/nmi_free}
+\input{tables/nmi_truek}
+\input{tables/sil_free}
+\input{tables/sil_truek}
+\input{tables/time}
+\input{tables/ablation_p_f}
+\input{tables/ablation_p_ari}
+
+\end{document}
