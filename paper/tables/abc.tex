@@ -1,0 +1,16 @@
+\begin{table*}[!htbp]
+\caption{Optional ABC hybrid on large data ($N=60{,}000$, 30 seeds paired, same precompute and the same budget of 3{,}030 evaluations). DM-EP+ABC spends 6 of the 30 evaluations of every generation on Artificial-Bee-Colony onlooker moves (one medoid moved to one of its 10 nearest pool neighbours, kept only if $f$ improves). $f$ after 25\%, 50\% and 100\% of the budget (median; lower is better); evaluations to reach the worse of the two final values of each seed (median); $p$: two-sided Wilcoxon signed-rank test paired by seed, Holm-adjusted across the three sets; bold: $p<0.05$.}\label{tab:abc}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\fitbox{\begin{tabular}{@{}lrrrrrrrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{$f$ at 25\%} & \multicolumn{3}{c}{$f$ at 50\%} & \multicolumn{3}{c}{final $f$} & \multicolumn{3}{c}{evaluations to target} & \multicolumn{2}{c}{ARI} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}\cmidrule(l){15-16}
+Set & $N$ & EP & +ABC & $p$ & EP & +ABC & $p$ & EP & +ABC & $p$ & EP & +ABC & $p$ & EP & +ABC \\
+\midrule
+Moons & 60{,}000 & -0.9319 & -0.9322 & 0.614 & -0.9329 & -0.9329 & 0.132 & -0.9329 & -0.9329 & 0.655 & 1485 & 1050 & 0.076 & 1.000 & 1.000 \\
+Moons, $D=50$ & 60{,}000 & -0.6602 & -0.6605 & 0.382 & -0.6624 & -0.6632 & \textbf{0.004} & -0.6624 & -0.6635 & 0.085 & 1125 & 990 & 0.076 & 0.848 & 0.849 \\
+Covertype & 60{,}000 & -0.7724 & -0.7592 & 0.542 & -0.8612 & -0.8454 & 0.059 & -0.8989 & -0.8962 & 0.085 & 2460 & 3000 & 0.076 & 0.078 & 0.076 \\
+\botrule
+\end{tabular}}
+\end{table*}
