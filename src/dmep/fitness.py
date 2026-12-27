@@ -28,6 +28,7 @@ class FitnessConfig:
     n_min: int
     lam: float = 1.0
     eps: float = 1e-3
+    valley: object = None      # a valley.ValleyTable switches to the density-valley objective (Section 3.4)
 
     @classmethod
     def from_N(cls, N: int) -> "FitnessConfig":
@@ -47,6 +48,8 @@ def fitness_terms(T: np.ndarray, S, cfg: FitnessConfig) -> FitnessTerms:
     S is sorted ascending first (clarification C1), so "ties: lowest row index" means
     "lowest pool index" and f depends only on the set, never on the order it was given in.
     """
+    if cfg.valley is not None:
+        return cfg.valley.terms(T, S, cfg)
     S = np.sort(np.asarray(S, dtype=np.int64))
     k = S.size
     if k < 2:

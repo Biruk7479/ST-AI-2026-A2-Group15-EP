@@ -1,0 +1,93 @@
+\section{Method}\label{sec:method}
+DM-EP (Density-aware Medoid Evolutionary Programming) has two stages (Fig.~\ref{fig:pipeline}). A deterministic stage builds a graph, picks at most 512 candidate medoids and tabulates their distances to all points. The search then works only on these tables, so no $N\times N$ matrix is formed.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=1.15cm, text width=2.75cm, fill=#1}, box/.default={white}, arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box=gray!10] (d) {data $X$\\ z-score $\to Z$};
+\node[box=blue!8, right=0.45cm of d] (g) {$K$-NN graph $G$\\ Fermat weights,\\ one-sided links $\times4$};
+\node[box=blue!8, right=0.45cm of g] (p) {candidate pool $C$\\ $m\le512$ points};
+\node[box=blue!8, right=0.45cm of p] (t) {tables $T$ (geodesic)\\ and $M$ (minimax),\\ each $m\times N$};
+\node[box=orange!12, below=0.9cm of t] (f) {objective $f(S)$\\ $O(kN)$};
+\node[box=green!10, left=0.45cm of f] (s) {$(\mu+\mu)$\\ tournament};
+\node[box=green!10, left=0.45cm of s] (m) {mutation: move,\\ birth, death};
+\node[box=gray!10, left=0.45cm of m] (o) {best set $S^\star$, $k^\star$\\ and labels};
+\draw[arr] (d)--(g); \draw[arr] (g)--(p); \draw[arr] (p)--(t); \draw[arr] (t)--(f); \draw[arr] (f)--(s); \draw[arr] (s)--(m); \draw[arr] (m)--(o);
+\draw[arr] (m.south) -- ++(0,-0.3) -| node[pos=0.25, below, font=\footnotesize]{next generation} (f.south);
+\end{tikzpicture}}
+\caption{DM-EP. The upper row runs once per dataset; the lower row is the search.}\label{fig:pipeline}
+\end{figure}
+
+\subsection{Graph geodesics and candidate pool}\label{sec:geometry}
+Let $Z$ be the z-scored data and $G$ its symmetrised $K$-nearest-neighbour graph with $K=10$. Edge $(i,j)$ has the Fermat weight~\cite{groisman2022fermat}
+\begin{equation}\label{eq:fermat}
+w_{ij}=c_{ij}\,\lVert z_i-z_j\rVert_2^{\,2},\qquad c_{ij}=\begin{cases}1&\text{if $i$ and $j$ list each other as neighbours,}\\4&\text{if only one of them lists the other.}\end{cases}
+\end{equation}
+Squaring makes one long hop dearer than many short ones, so shortest paths stay in dense regions. The factor $c_{ij}$ handles noise bridges. A noise point lists points of a cluster as its neighbours, but they rarely list it back, so paths through noise become expensive. Unlike a strict mutual-kNN graph, this keeps every edge and does not break sparse clusters apart. The geodesic distance $D_G(i,j)$ is the length of the shortest path in $G$; points in different components get twice the largest finite distance. The density of a point is $\rho_i$, the inverse mean distance to its $K$ neighbours.
+
+Medoids come from a pool $C$ of $m=\min(N,\max(100,\lceil4\sqrt N\rceil),512)$ candidates. The 15\% of points with the lowest density are excluded, and the pool is grown by farthest-first traversal~\cite{gonzalez1985clustering} in $D_G$. Each candidate costs one run of Dijkstra's algorithm, and its distances to all points form one row of the table $T\in\mathbb R^{m\times N}$.
+
+\subsection{Plain objective}\label{sec:plain}
+For a medoid set $S\subseteq C$ let $a_i\le b_i$ be the geodesic distances from point $i$ to its nearest and second nearest medoid, and $n_s$ the size of the cluster of $s$. The geodesic Medoid Silhouette~\cite{lenssen2024medoid} is $\mathrm{MS}(S)=\frac1N\sum_i(b_i-a_i)/b_i$. The plain objective, minimised over $S$ and over $k=|S|$, is
+\begin{equation}\label{eq:plain}
+f_0(S)=-\mathrm{MS}(S)+\frac1k\sum_{s\in S}\max\Big(0,1-\frac{n_s}{n_{\min}}\Big)+10^{-3}\frac{k}{k_{\max}},
+\end{equation}
+with $n_{\min}=\max(5,\lfloor N/100\rfloor)$, $k_{\max}=\min(\lceil\sqrt N\rceil,30)$ and all $c_{ij}=1$. Section~\ref{sec:diagnosis} shows how it fails: splitting off a few distant points gives almost every other point a silhouette near 1, and noise that joins two groups hides the boundary between them.
+
+\subsection{Density-valley objective}\label{sec:valley}
+Two groups are separate when every path between them crosses a region of low density. We measure this with the core distance $\kappa_i$, the distance from $i$ to its $K$-th neighbour, and the mutual reachability $\max(\kappa_i,\kappa_j,\lVert z_i-z_j\rVert)$ used by HDBSCAN~\cite{campello2013hdbscan}. Let $M(i,j)$ be the minimax distance, i.e.\ the largest mutual reachability on the best path between $i$ and $j$. The ratio $\max(\kappa_i,\kappa_j)/M(i,j)\in(0,1]$ is close to 1 when the path is as dense as its ends, and small when it crosses a valley. Two terms use it, with $s(i)$ the medoid of point $i$:
+\begin{equation}\label{eq:valley}
+\begin{aligned}
+\mathrm{Overlap}(S)&=\frac1k\sum_{s\in S}\max_{t\in S\setminus\{s\}}\frac{\max(\kappa_s,\kappa_t)}{M(s,t)},\\
+\mathrm{Split}(S)&=\frac1N\sum_{i=1}^N\Big(1-\frac{\kappa_i}{\max(\kappa_i,M(i,s(i)))}\Big).
+\end{aligned}
+\end{equation}
+Overlap is high when two medoids sit in the same dense region, which discourages cutting a group in pieces. Split is high when dense points reach their own medoid only through a valley, which discourages merging groups. The objective is
+\begin{equation}\label{eq:objective}
+\begin{aligned}
+f(S)={}&-\mathrm{MS}(S)+\frac1k\sum_{s\in S}\max\Big(0,1-\frac{n_s}{n_{\min}(k)}\Big)\\
+&+\alpha\,\mathrm{Overlap}(S)+\beta\,\mathrm{Split}(S)+10^{-3}\frac{k}{k_{\max}},
+\end{aligned}
+\end{equation}
+with $\alpha=0.5$, $\beta=0.25$ and $n_{\min}(k)=\max(5,N/(2k))$. The size limit is now half of the average cluster size. A cluster of a dozen outliers is penalised at $k=2$, while many small clusters remain possible at large $k$. We assign every point to its geodesically nearest medoid. Labels are not used anywhere in the search.
+
+The table $M\in\mathbb R^{m\times N}$ follows from the minimum spanning forest of the graph with mutual-reachability weights, since minimax paths run along it. One pass from the leaves to the roots and one back give all $m$ rows in $O(mN)$.
+
+\subsection{A worked example}\label{sec:example}
+Spirals, a development set of 500 points in two interleaved arms, shows what the new terms do (Fig.~\ref{fig:example}, Table~\ref{tab:example}). We minimise $f_0$ and $f$ on the same tables and score both answers with both objectives.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth,trim=0 20 0 0,clip]{figures/example.pdf}
+\caption{Spirals. (a) Reference. (b) The partition with the lowest $f_0$ cuts the outer end off each arm. (c) The partition with the lowest $f$ recovers both arms. Stars mark the medoids.}\label{fig:example}
+\end{figure}
+
+\input{tables/example}
+
+The plain objective prefers four clusters. Along an arm the geodesic distance to the medoid grows steadily, so a point at the outer end is far from its medoid. Extra medoids there raise the silhouette from 0.790 to 0.841, and $f_0$ has no term that objects. The cut, however, runs through a stretch that is as dense as the rest of the arm. Two medoids of the same arm are therefore joined by a path without a valley, and their ratio in Eq.~\eqref{eq:valley} is high. The weighted Overlap rises from 0.130 to 0.375, about five times what the silhouette gains. The size term adds a little, because the two end pieces have 70 and 57 points while $n_{\min}(4)=62.5$. The new objective thus ranks the two arms first by a clear margin ($-0.623$ against $-0.380$).
+
+The example also shows the price. Overlap is an average over medoids of their \emph{closest} neighbour, so it grows whenever clusters touch, whether or not they are truly different groups. Section~\ref{sec:failures} returns to this.
+
+\subsection{Evolutionary search}\label{sec:search}
+An individual is a pair $(S,\sigma)$ of a medoid set and a step size. The population has $\mu=30$ individuals, drawn with random $k$ and random members, and runs for 100 generations, i.e.\ 3{,}030 evaluations. EP has no crossover~\cite{fogel1995ec}, which suits sets of changing size. Every parent makes one child. The step size follows Schwefel's log-normal rule~\cite{schwefel1981numerical,back1993overview}, $\sigma'=\sigma\exp(\tau'z+\tau\xi)$, with $z$ shared by the generation, $\xi$ drawn per child, $\tau'=(2k_{\max})^{-1/2}$ and $\tau=(2\sqrt{k_{\max}})^{-1/2}$. The child then takes one of three moves.
+\begin{itemize}
+\item \emph{Move} (probability 0.8): $\max(1,\lfloor\sigma'\rfloor)$ random medoids each jump to their $r$-th nearest free candidate along the graph, $r=\lceil|\zeta|\sigma'\rceil$, $\zeta\sim\mathcal N(0,1)$.
+\item \emph{Birth} (0.1): a candidate $c$ joins with probability proportional to $\rho_c\min_{s\in S}D_G(s,c)$, the DPC centre score measured to the current medoids.
+\item \emph{Death} (0.1): the medoid with the smallest cluster leaves.
+\end{itemize}
+The $\mu$ survivors come from parents and children by tournament with $q=10$ opponents, and the best individual always survives. DM-EP$_k$ denotes the variant with $k$ fixed to the true value and no birth or death.
+
+\subsection{Cost and the effect of the pool}\label{sec:cost}
+\begin{proposition}[Cost]\label{prop:cost}
+For fixed $K$, $k_{\max}$ and evaluation budget $E$, and a pool of at most $512$ candidates, one run takes $t_{\rm kNN}(N,d)+O(mNK\log N+EkN)=t_{\rm kNN}(N,d)+O(N\log N)$ time and $O(mN+NK)=O(N)$ memory beyond the input.
+\end{proposition}
+\begin{proof}
+The graph has at most $2NK$ edges. Building the pool runs Dijkstra's algorithm $m$ times, each in $O(NK\log N)$. The spanning forest costs $O(NK\log N)$ and the two passes $O(mN)$. One evaluation reads $k$ rows of $T$ and $M$ in $O(kN)$, plus $O(k^2)$ for Overlap; variation and selection need $O(km)$ per child. Two $m\times N$ tables and the graph are stored.
+\end{proof}
+The claim of near-linear time rests on two conditions: the pool is capped, and the neighbour search is itself fast. Tree-based search is efficient only in low dimension. Above 15 dimensions scikit-learn uses exact brute force, which takes $O(dN^2)$ time, so in that setting the whole run is quadratic in time although not in memory. Section~\ref{sec:scaling} replaces that step by NN-Descent~\cite{dong2011nndescent}, an approximate method whose empirical cost is reported to be about $N^{1.14}$.
+
+Restricting medoids to the pool can cost quality. For $k$-medoids this cost can be checked after a run. Let $J(S)=\sum_i\min_{s\in S}D_G(i,s)$, let $S$ be any medoid set over all points with clusters of sizes $n_s$, and let $c(s)$ be the pool point nearest to $s$. The triangle inequality gives
+\begin{equation}\label{eq:pool}
+J(\{c(s)\}_{s\in S})\;\le\;J(S)+\sum_{s\in S}n_s\,D_G(s,c(s)).
+\end{equation}
+Dividing by $J(S)$ gives a data-dependent, after-the-fact $(1+\varepsilon)$ bound on the extra $k$-medoids cost. It is not a guarantee in advance, and it concerns the $k$-medoids cost, not the silhouette. With the plain graph ($c_{ij}=1$), on the 14 development sets with $N\le2{,}000$, the best pool-restricted solution we found cost at most 0.9\% more than the best all-points solution on the ring, moon and spiral sets, and at most 19\% more on the real sets. On Blobs-hard it cost about ten times more, because the density filter removes a whole sparse cluster (Appendix~\ref{app:pool}).
