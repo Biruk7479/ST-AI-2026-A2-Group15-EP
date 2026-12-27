@@ -17,3 +17,10 @@ paper/pdflatex.out
 
 # half-written run records
 results/**/*.tmp
+
+# journal version: LaTeX build files and the downloaded benchmark suite
+paper/journal/*.aux
+paper/journal/*.log
+paper/journal/*.out
+paper/journal/*.blg
+data/benchmark/

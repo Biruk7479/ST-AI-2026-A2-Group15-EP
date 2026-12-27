@@ -1,0 +1,21 @@
+{"set": "covertype", "n": 10000, "d": 54, "backend": "nnd", "seed": 0, "graph": 5.88, "pool": 1.283, "minimax": 0.224, "search": 1.696, "total": 9.083, "peak_mb": 796.059, "base_mb": 729.281, "k": 3, "ari": -0.042}
+{"set": "covertype", "n": 10000, "d": 54, "backend": "exact", "seed": 0, "graph": 0.666, "pool": 0.755, "minimax": 0.109, "search": 3.136, "total": 4.667, "peak_mb": 213.961, "base_mb": 151.129, "k": 24, "ari": 0.041}
+{"set": "covertype", "n": 50000, "d": 54, "backend": "nnd", "seed": 0, "graph": 6.229, "pool": 6.748, "minimax": 1.09, "search": 12.206, "total": 26.276, "peak_mb": 1119.914, "base_mb": 740.207, "k": 22, "ari": 0.043}
+{"set": "covertype", "n": 50000, "d": 54, "backend": "exact", "seed": 0, "graph": 15.286, "pool": 6.957, "minimax": 0.963, "search": 13.575, "total": 36.785, "peak_mb": 536.633, "base_mb": 159.434, "k": 20, "ari": 0.038}
+{"set": "covertype", "n": 100000, "d": 54, "backend": "nnd", "seed": 0, "graph": 6.608, "pool": 18.087, "minimax": 2.126, "search": 22.574, "total": 49.396, "peak_mb": 1456.559, "base_mb": 749.988, "k": 25, "ari": 0.04}
+{"set": "covertype", "n": 100000, "d": 54, "backend": "exact", "seed": 0, "graph": 55.859, "pool": 18.247, "minimax": 2.636, "search": 27.584, "total": 104.328, "peak_mb": 855.578, "base_mb": 169.875, "k": 26, "ari": 0.036}
+{"set": "moons200", "n": 10000, "d": 200, "backend": "nnd", "seed": 0, "graph": 5.767, "pool": 1.676, "minimax": 0.171, "search": 1.415, "total": 9.029, "peak_mb": 775.773, "base_mb": 721.199, "k": 2, "ari": 1.0}
+{"set": "moons200", "n": 10000, "d": 200, "backend": "exact", "seed": 0, "graph": 1.454, "pool": 1.802, "minimax": 0.087, "search": 1.353, "total": 4.697, "peak_mb": 216.973, "base_mb": 155.957, "k": 2, "ari": 1.0}
+{"set": "moons200", "n": 50000, "d": 200, "backend": "nnd", "seed": 0, "graph": 6.51, "pool": 11.518, "minimax": 1.188, "search": 3.812, "total": 23.031, "peak_mb": 1148.883, "base_mb": 763.18, "k": 2, "ari": 1.0}
+{"set": "moons200", "n": 50000, "d": 200, "backend": "exact", "seed": 0, "graph": 30.687, "pool": 18.365, "minimax": 1.171, "search": 4.133, "total": 54.356, "peak_mb": 557.141, "base_mb": 187.039, "k": 2, "ari": 0.999}
+{"set": "moons200", "n": 100000, "d": 200, "backend": "nnd", "seed": 0, "graph": 8.705, "pool": 43.773, "minimax": 3.157, "search": 8.394, "total": 64.03, "peak_mb": 1516.852, "base_mb": 800.637, "k": 2, "ari": 1.0}
+{"set": "moons200", "n": 100000, "d": 200, "backend": "exact", "seed": 0, "graph": 137.937, "pool": 47.117, "minimax": 2.309, "search": 8.088, "total": 195.454, "peak_mb": 918.863, "base_mb": 259.129, "k": 2, "ari": 1.0}
+{"set": "covertype", "n": 200000, "d": 54, "backend": "nnd", "seed": 0, "graph": 10.211, "pool": 48.124, "minimax": 6.042, "search": 23.937, "total": 88.332, "peak_mb": 2124.719, "base_mb": 765.352, "k": 2, "ari": 0.028}
+{"set": "moons200", "n": 200000, "d": 200, "backend": "nnd", "seed": 0, "graph": 16.023, "pool": 111.628, "minimax": 6.717, "search": 16.922, "total": 151.302, "peak_mb": 2259.016, "base_mb": 875.797, "k": 2, "ari": 1.0}
+/w/src/dmep/valley.py:119: RuntimeWarning: divide by zero encountered in divide
+  R = np.maximum(cs[:, None], cs[None]) / np.maximum(self.M[np.ix_(S, self.C[S])], 1e-12)
+{"set": "covertype", "n": 581012, "d": 54, "backend": "nnd", "seed": 0, "graph": 22.741, "pool": 262.706, "minimax": 15.952, "search": 91.743, "total": 393.153, "peak_mb": 3076.828, "base_mb": 842.68, "k": 3, "ari": -0.038}
+/w/src/dmep/valley.py:119: RuntimeWarning: divide by zero encountered in divide
+  R = np.maximum(cs[:, None], cs[None]) / np.maximum(self.M[np.ix_(S, self.C[S])], 1e-12)
+{"set": "moons200", "n": 500000, "d": 200, "backend": "nnd", "seed": 0, "graph": 41.734, "pool": 528.826, "minimax": 11.23, "search": 74.944, "total": 656.753, "peak_mb": 2895.43, "base_mb": 1174.371, "k": 2, "ari": 0.988}
+ALLDONE

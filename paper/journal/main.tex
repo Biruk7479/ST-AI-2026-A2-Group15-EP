@@ -1,0 +1,36 @@
+%% Springer Nature LaTeX template (sn-jnl, numbered mathphys references). Set \blindtrue for a double-blind copy.
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{graphicx,multirow,amsmath,amssymb,amsfonts,amsthm,mathrsfs,xcolor,textcomp,manyfoot,booktabs,url}
+\usepackage[title]{appendix}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
+\theoremstyle{plain}\newtheorem{proposition}{Proposition}
+\newcommand{\fitbox}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+\newif\ifblind\blindfalse
+\input{numbers}
+\raggedbottom
+\begin{document}
+\title[Geodesic Medoid-Silhouette clustering]{Geodesic Medoid-Silhouette Clustering with a Density-Filtered Candidate Pool and Evolutionary Programming}
+\ifblind\author{\fnm{Anonymous} \sur{Authors}}\else
+\author[1]{\fnm{Biruk} \sur{Ayalew}}
+\author[1]{\fnm{Abigiya} \sur{Daniel}}
+\author[1]{\fnm{Abiy} \sur{Aragie}}
+\author[1]{\fnm{Betretsion} \sur{Aklilu}}
+\author[1]{\fnm{Girma} \sur{Enkuchile}}
+\author*[1]{\fnm{Beakal} \sur{Gizachew Assefa}}\email{beakal.gizachew@aau.edu.et}
+\affil[1]{\orgdiv{School of Information Technology and Engineering, College of Technology and Built Environment}, \orgname{Addis Ababa University}, \orgaddress{\city{Addis Ababa}, \country{Ethiopia}}}\fi
+\input{abstract}
+\keywords{medoid clustering, geodesic distance, density valley, evolutionary programming, number of clusters, benchmark}
+\maketitle
+\input{intro}
+\input{related}
+\input{method}
+\input{setup}
+\input{diagnosis}
+\input{results}
+\input{conclusion}
+\backmatter
+\section*{Declarations}
+\input{declarations}
+\input{appendix}
+\bibliography{refs}
+\end{document}

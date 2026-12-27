@@ -5,13 +5,13 @@ Addis Ababa University, School of Information Technology and Engineering. Instru
 
 ## Group roster and contribution matrix
 
-| No. | Full name | Student ID | Assigned task / focus area | Contribution |
-|---|---|---|---|---|
-| 1 | Biruk Ayalew (submitter) | UGR/6137/15 | Experiment runner, 30-seed runs, scalability study, paper integration | 20% |
-| 2 | Abigiya Daniel | UGR/5110/15 | UCI data loaders, baselines (K-Means++, FasterPAM, DPC, WOA-kMedoids, spectral, DBSCAN, HDBSCAN), tests | 20% |
-| 3 | Abiy Aragie | UGR/8104/15 | DM-EP engine: self-adaptation, graph moves, birth/death, selection; SDPS swarm | 20% |
-| 4 | Betretsion Aklilu | UGR/4566/15 | PRISMA review, ablation study, graph sensitivity study | 20% |
-| 5 | Girma Enkuchile | UGR/8130/15 | Statistical tests (Wilcoxon, Holm, Friedman), figures, presentation | 20% |
+| No. | Full name | Assigned task / focus area | Contribution |
+|---|---|---|---|
+| 1 | Biruk Ayalew | Experiment runner, 30-seed runs, scalability study, paper integration | 20% |
+| 2 | Abigiya Daniel | UCI data loaders, baselines (K-Means++, FasterPAM, DPC, WOA-kMedoids, spectral, DBSCAN, HDBSCAN), tests | 20% |
+| 3 | Abiy Aragie | DM-EP engine: self-adaptation, graph moves, birth/death, selection; SDPS swarm | 20% |
+| 4 | Betretsion Aklilu | PRISMA review, ablation study, graph sensitivity study | 20% |
+| 5 | Girma Enkuchile | Statistical tests (Wilcoxon, Holm, Friedman), figures, presentation | 20% |
 
 ## What this repository contains
 
@@ -49,6 +49,26 @@ tests/           unit tests (python -m pytest -q)
 All metaheuristics (DM-EP, SDPS, random search, WOA-kMedoids) are written from scratch with NumPy. SciPy is used
 for Dijkstra's algorithm and the statistical tests, scikit-learn for neighbour search, the classical baselines and
 the metrics, and `kmedoids` for the FasterPAM and DynMSC baselines. No metaheuristic library (DEAP, NiaPy, PySwarms, ...) is used.
+
+## Journal version
+
+`paper/journal/` holds the journal manuscript (Springer Nature template): `main.tex` and `supplement.tex`, with their PDFs.
+It changes the objective and tests it on data that played no part in the design.
+
+- **Density-valley objective** (`src/dmep/valley.py`): adds a term against cutting a dense group, a term against merging
+  across a density valley, a size limit relative to N/k, and a graph in which one-sided neighbour links cost more.
+  The plain objective in `fitness.py` is unchanged and remains the default.
+- **Held-out benchmark** (`experiments/suite.py`, `results/suite/`): 81 datasets of the
+  [clustering benchmark suite](https://github.com/gagolews/clustering-data-v1), version 1, plus the 15 development sets.
+  The objective was frozen before the first run on the 81 sets.
+- **More baselines** (`src/baselines/extra.py`): CLASSIX, OPTICS, Genie, GMM with BIC, eigengap spectral, ACDE, ACPSO,
+  DPC-KNN, SNN-DPC and kernel k-medoids.
+- **Scaling** (`experiments/big_scaling.py`, `results/big_scaling.csv`): NN-Descent up to 581,012 points.
+- **Tables and figures**: `analysis/journal_results.py` and `analysis/journal_extras.py`. The tables in
+  `paper/journal/old/` report the earlier study of the plain objective.
+
+On the held-out sets DM-EP has the best average rank of 13 methods that must find k, but it is not significantly better than
+HDBSCAN, and the new objective has the same mean ARI as the plain one (0.676 against 0.673).
 
 ## Reproducing the results
 
@@ -102,3 +122,8 @@ K = 10 neighbours, Fermat exponent p = 2, pool m = min(N, max(100, ceil(4 sqrt N
 sparsest points, k in [2, min(ceil(sqrt N), 30)], n_min = max(5, floor(N/100)), lambda = 1, epsilon = 0.001;
 EP: mu = 30, 100 generations (3,030 evaluations, the same as SDPS, random search and WOA-kMedoids), q = 10,
 p_struct = 0.2, sigma_0 = 2, sigma_min = 1, tau = 1/sqrt(2 sqrt(k_max)), tau' = 1/sqrt(2 k_max); max(1, floor(sigma)) medoids move per step.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`). The datasets in `data/raw/` and the LaTeX class files in `paper/`
+keep the terms of their own publishers.

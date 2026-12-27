@@ -25,3 +25,18 @@ python analysis/highdim_results.py                                    # paper/ta
 python analysis/pool_distortion.py                                    # paper/tables/pool_distortion.tex (Proposition 2)
 python analysis/abc_results.py                                        # paper/tables/abc.tex, figures/abc.pdf
 python analysis/make_results.py --allow-incomplete                    # extra CSV summaries (results/tables)
+
+# Journal version: density-valley objective, held-out suite, NN-Descent scaling (paper/journal)
+BENCH=data/benchmark
+if [ ! -d "$BENCH" ]; then
+  git clone https://github.com/gagolews/clustering-data-v1.git "$BENCH"
+  git -C "$BENCH" checkout -q 1f187014a812470156d0c7443c33adc077b8c130
+fi
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+python experiments/suite.py --bench "$BENCH" --group told quick ours heavy ablation --workers 6    # 96 datasets, 5 groups
+if [ ! -f results/big_scaling.csv ]; then                              # one process per run; appends a row each
+  for s in covertype moons200; do for n in 10000 50000 100000; do for b in nnd exact; do python experiments/big_scaling.py $s $n $b 0; done; done; done
+  for a in "covertype 200000" "moons200 200000" "covertype 581012" "moons200 500000"; do python experiments/big_scaling.py $a nnd 0; done
+fi
+python analysis/journal_results.py                                    # paper/journal/tables, figures/held.pdf
+python analysis/journal_extras.py --bench "$BENCH"                    # worked example, failure cases, ablation by k
