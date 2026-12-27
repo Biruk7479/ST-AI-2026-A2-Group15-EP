@@ -1,0 +1,30 @@
+\begin{table*}[!htbp]
+\caption{ARI of the methods that are \emph{given} the true number of clusters, including DM-EP$_k$ (DM-EP with $k$ fixed, no birth/death).}\label{tab:ari_truek}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\fitbox{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Dataset & DM-EP$_k$ & K-Means++ & FasterPAM & DPC & WOA-kMed & Spectral \\
+\midrule
+Iris & 0.515 & 0.620$^{-}$ & \textbf{0.676}$^{-}$ & 0.457$^{+}$ & 0.658$^{-}$ & 0.476$^{+}$ \\
+Wine & 0.417 & \textbf{0.897}$^{-}$ & 0.741$^{-}$ & 0.499$^{\approx}$ & 0.770$^{-}$ & 0.880$^{-}$ \\
+Seeds & 0.774 & 0.773$^{+}$ & 0.747$^{+}$ & \textbf{0.800}$^{-}$ & 0.725$^{+}$ & 0.769$^{+}$ \\
+Blobs-convex & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+Blobs-hard & 0.774 & 0.995$^{-}$ & 0.995$^{-}$ & \textbf{1.000}$^{-}$ & 0.995$^{-}$ & \textbf{1.000}$^{-}$ \\
+Blobs-mild & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+Circles & \textbf{1.000} & -0.002$^{+}$ & -0.002$^{+}$ & 0.004$^{+}$ & -0.002$^{+}$ & \textbf{1.000}$^{\approx}$ \\
+Circles-noisy & 0.179 & -0.002$^{+}$ & -0.002$^{+}$ & 0.031$^{+}$ & -0.002$^{+}$ & \textbf{0.393}$^{-}$ \\
+Moons & \textbf{1.000} & 0.478$^{+}$ & 0.520$^{+}$ & \textbf{1.000}$^{\approx}$ & 0.500$^{+}$ & \textbf{1.000}$^{\approx}$ \\
+Moons-noisy & \textbf{0.652} & 0.461$^{+}$ & 0.500$^{+}$ & \textbf{0.652}$^{-}$ & 0.497$^{+}$ & 0.571$^{+}$ \\
+Spirals & \textbf{0.705} & 0.026$^{+}$ & 0.025$^{+}$ & 0.013$^{+}$ & 0.026$^{+}$ & 0.518$^{+}$ \\
+WDBC & 0.161 & 0.654$^{-}$ & 0.608$^{-}$ & 0.019$^{+}$ & 0.646$^{-}$ & \textbf{0.725}$^{-}$ \\
+Banknote & 0.008 & 0.013$^{\approx}$ & 0.011$^{\approx}$ & \textbf{0.920}$^{-}$ & 0.025$^{\approx}$ & 0.000$^{+}$ \\
+Digits & 0.658 & 0.478$^{+}$ & 0.633$^{\approx}$ & 0.464$^{+}$ & 0.432$^{+}$ & \textbf{0.695}$^{-}$ \\
+Pendigits & 0.552 & 0.546$^{\approx}$ & 0.565$^{\approx}$ & 0.529$^{\approx}$ & 0.462$^{+}$ & \textbf{0.676}$^{-}$ \\
+\midrule
+W/T/L of DM-EP$_k$ & -- & 7/4/4 & 6/5/4 & 6/5/4 & 8/3/4 & 5/4/6 \\
+Average rank & 3.23 & 3.83 & 3.83 & 3.50 & 4.07 & 2.53 \\
+\botrule
+\end{tabular}}
+\par\smallskip\noindent\parbox{\linewidth}{\footnotesize Median over 30 seeds (deterministic methods: their single value). Markers on a baseline compare it with DM-EP$_k$: $^{+}$ DM-EP$_k$ significantly better, $^{-}$ significantly worse, $^{\approx}$ no significant difference (two-sided Wilcoxon signed-rank, paired by seed, Holm across datasets, $\alpha=0.05$). W/T/L counts these per column. Best median per row in bold. Friedman test over the 15 datasets: $p=0.16$.}
+\end{table*}
