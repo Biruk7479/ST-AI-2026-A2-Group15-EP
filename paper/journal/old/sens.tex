@@ -1,0 +1,33 @@
+\begin{table*}[!htbp]
+\caption{Sensitivity of DM-EP to its graph and pool parameters: neighbourhood size $K$, which is also the bandwidth of the density estimate (default 10), Fermat exponent $p$ (default 2; $p=1$ gives plain edge lengths) and the share of low-density points removed from the candidate pool (default 15\%). Median ARI over 30 seeds; markers compare the default with each setting as in Table~\ref{tab:ari_free}.}\label{tab:sens}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\fitbox{\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & \multicolumn{7}{c}{neighbourhood size / bandwidth} & & \multicolumn{3}{c}{density filter} \\
+\cmidrule(lr){2-8}\cmidrule(l){10-12}
+Dataset & $K=3$ & $K=5$ & $K=7$ & $K=10$ & $K=15$ & $K=20$ & $K=30$ & $p=1$ & 5\% & 25\% & 35\% \\
+\midrule
+Iris & 0.470$^{+}$ & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.568 & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.568$^{\approx}$ & 0.568$^{\approx}$ \\
+Wine & 0.469$^{-}$ & 0.461$^{\approx}$ & 0.426$^{\approx}$ & 0.454 & 0.477$^{-}$ & 0.461$^{\approx}$ & 0.477$^{-}$ & 0.439$^{\approx}$ & 0.446$^{+}$ & 0.446$^{+}$ & 0.446$^{+}$ \\
+Seeds & 0.470$^{+}$ & 0.486$^{-}$ & 0.486$^{-}$ & 0.481 & 0.503$^{-}$ & 0.503$^{-}$ & 0.486$^{-}$ & 0.497$^{-}$ & 0.482$^{-}$ & 0.481$^{\approx}$ & 0.465$^{+}$ \\
+Blobs-convex & 0.982$^{+}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000 & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ \\
+Blobs-hard & 0.919$^{-}$ & 0.820$^{\approx}$ & 0.820$^{\approx}$ & 0.820 & 0.820$^{\approx}$ & 0.820$^{\approx}$ & 0.820$^{\approx}$ & 0.820$^{\approx}$ & 1.000$^{-}$ & 0.820$^{\approx}$ & 0.820$^{\approx}$ \\
+Blobs-mild & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000 & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 0.683$^{+}$ \\
+Circles & 0.188$^{+}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000 & 1.000$^{\approx}$ & 0.750$^{+}$ & 0.666$^{+}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ \\
+Circles-noisy & 0.176$^{\approx}$ & 0.237$^{\approx}$ & 0.179$^{\approx}$ & 0.180 & 0.179$^{\approx}$ & 0.180$^{\approx}$ & 0.187$^{\approx}$ & 0.138$^{+}$ & 0.187$^{\approx}$ & 0.174$^{\approx}$ & 0.155$^{+}$ \\
+Moons & 0.406$^{+}$ & 0.860$^{+}$ & 0.860$^{+}$ & 1.000 & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ & 1.000$^{\approx}$ \\
+Moons-noisy & 0.681$^{\approx}$ & 0.665$^{-}$ & 0.672$^{-}$ & 0.652 & 0.698$^{\approx}$ & 0.652$^{\approx}$ & 0.627$^{\approx}$ & 0.500$^{+}$ & 0.646$^{\approx}$ & 0.672$^{\approx}$ & 0.633$^{\approx}$ \\
+Spirals & 0.150$^{+}$ & 0.571$^{+}$ & 0.621$^{+}$ & 0.705 & 0.238$^{+}$ & 0.236$^{+}$ & 0.214$^{+}$ & 0.518$^{+}$ & 0.705$^{\approx}$ & 0.705$^{\approx}$ & 0.705$^{\approx}$ \\
+WDBC & 0.183$^{-}$ & 0.214$^{-}$ & 0.151$^{+}$ & 0.161 & 0.218$^{-}$ & 0.226$^{-}$ & 0.250$^{-}$ & 0.354$^{-}$ & 0.088$^{+}$ & 0.435$^{-}$ & 0.420$^{-}$ \\
+Banknote & 0.025$^{+}$ & 0.249$^{\approx}$ & 0.623$^{-}$ & 0.241 & 0.351$^{\approx}$ & 0.372$^{\approx}$ & 0.283$^{\approx}$ & 0.112$^{+}$ & 0.218$^{\approx}$ & 0.252$^{\approx}$ & 0.278$^{\approx}$ \\
+Digits & 0.095$^{\approx}$ & 0.654$^{\approx}$ & 0.541$^{\approx}$ & 0.608 & 0.585$^{\approx}$ & 0.514$^{\approx}$ & 0.564$^{\approx}$ & 0.665$^{\approx}$ & 0.385$^{\approx}$ & 0.608$^{\approx}$ & 0.637$^{\approx}$ \\
+Pendigits & 0.154$^{+}$ & 0.138$^{\approx}$ & 0.274$^{\approx}$ & 0.386 & 0.322$^{\approx}$ & 0.353$^{\approx}$ & 0.355$^{\approx}$ & 0.256$^{\approx}$ & 0.104$^{+}$ & 0.398$^{\approx}$ & 0.387$^{\approx}$ \\
+\midrule
+median over datasets & 0.406 & 0.571 & 0.621 & 0.608 & 0.568 & 0.514 & 0.564 & 0.518 & 0.568 & 0.608 & 0.633 \\
+W/T/L of the default & 8/4/3 & 2/10/3 & 3/9/3 & -- & 1/11/3 & 2/11/2 & 2/10/3 & 4/9/2 & 3/10/2 & 1/13/1 & 4/10/1 \\
+$p$ over datasets & 0.555 & 1.000 & 1.000 & -- & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+\botrule
+\end{tabular}}
+\par\smallskip\noindent\parbox{\linewidth}{\footnotesize $p$: two-sided Wilcoxon signed-rank test over the datasets on the median ARI, paired per dataset against the default, Holm-adjusted across the 10 settings; bold: $p<0.05$.}
+\end{table*}

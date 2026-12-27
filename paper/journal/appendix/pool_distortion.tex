@@ -1,0 +1,25 @@
+\begin{table*}[!htbp]
+\caption{Empirical check of Eq.~\eqref{eq:pool} (true $k$, geodesic metric). $m$: pool size; $\bar d$: mean geodesic distance of a point to its nearest medoid in the all-points solution; $r_{\rm med}$: largest distance from a medoid of that solution to its nearest pool point; $R_{\rm cov}$: covering radius of the pool over all points. $\varepsilon_B=B/{\rm Cost}(M_{\rm all})$ is the bound, $\varepsilon_{\rm swap}$ the excess of the solution obtained by moving every medoid to its nearest pool point, $\varepsilon_{\rm best}$ the excess of the best pool-restricted solution found (all in \%). The bound held on every dataset. Pendigits is omitted ($N>2000$, no all-points matrix).}\label{tab:pooldist}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fitbox{\fitbox{\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Dataset & $N$ & $k$ & $m$ & $\bar d$ & $r_{\rm med}$ & $R_{\rm cov}$ & $\varepsilon_B$ & $\varepsilon_{\rm swap}$ & $\varepsilon_{\rm best}$ \\
+\midrule
+Moons & 500 & 2 & 100 & 0.0876 & 0.0037 & 0.038 & 2.10 & 1.03 & 0.21 \\
+Circles & 500 & 2 & 100 & 0.25 & 0.012 & 0.097 & 3.22 & 1.08 & 0.22 \\
+Moons-noisy & 500 & 2 & 100 & 0.132 & 0.0086 & 0.28 & 6.05 & 0.49 & 0.49 \\
+Circles-noisy & 500 & 2 & 100 & 0.195 & 0.012 & 0.15 & 5.43 & 1.00 & 0.90 \\
+Spirals & 500 & 2 & 100 & 0.297 & 0.03 & 0.12 & 7.16 & 0.38 & 0.36 \\
+Blobs-mild & 500 & 3 & 100 & 0.0109 & 0.0011 & 0.19 & 4.12 & 0.51 & 0.51 \\
+Blobs-hard & 500 & 3 & 100 & 0.026 & 2.7 & 2.7 & 1041.04 & 952.30 & 951.09 \\
+Blobs-convex & 500 & 3 & 100 & 0.0139 & 0.0033 & 0.11 & 14.71 & 4.70 & 3.56 \\
+Iris & 150 & 3 & 100 & 0.479 & 0 & 1.9 & 0.00 & 0.00 & 0.00 \\
+Wine & 178 & 3 & 100 & 8.15 & 3.1 & 21 & 25.38 & 10.59 & 6.50 \\
+WDBC & 569 & 2 & 100 & 16.8 & 7.7 & 2e+02 & 20.31 & 8.04 & 5.92 \\
+Digits & 1797 & 10 & 170 & 47.5 & 30 & 2.1e+03 & 44.90 & 23.23 & 18.95 \\
+Banknote & 1372 & 2 & 149 & 0.751 & 0.052 & 1.1 & 6.73 & 2.24 & 2.24 \\
+Seeds & 210 & 3 & 100 & 1.2 & 0.28 & 3.7 & 18.74 & 4.57 & 4.02 \\
+\botrule
+\end{tabular}}}
+\end{table*}

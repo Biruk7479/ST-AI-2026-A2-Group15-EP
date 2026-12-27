@@ -1,0 +1,19 @@
+\section{Diagnosis: the objective limits the result}\label{sec:diagnosis}
+This section uses the plain objective $f_0$ on the fifteen development sets, with 30 seeds per method. Full tables are in Appendix~\ref{app:diag}.
+
+\paragraph{The search is rarely the bottleneck.} DM-EP reached a significantly lower $f_0$ than random search on 14 of 15 sets, but lower than the swarm on only 4, with 9 ties and 2 losses. In terms of the partition the difference is smaller still. On eleven of the twelve sets with $N\le569$, DM-EP and the swarm have the same median ARI. A clear gain appears only on the largest set, Pendigits, where the swarm stops at $k=2$ in 29 of 30 runs (ARI 0.107) and DM-EP keeps adding clusters (0.386).
+
+\paragraph{One operator matters.} Removing birth and death raised the mean gap to the best known value of $f_0$ from 3.12\% to 8.40\% and made $f_0$ worse on 8 of 15 sets. Removing step-size self-adaptation or the density-guided birth changed $f_0$ on one set each, and neither changed the ARI significantly on any. Replacing 20\% of the evaluations by Artificial-Bee-Colony moves~\cite{karaboga2007abc} changed nothing. We keep these parts because they cost nothing, but we do not claim that they help.
+
+\paragraph{A better optimiser gives worse clusters.} DynMSC~\cite{lenssen2024medoid} maximises the Medoid Silhouette directly. Run on our geodesic distances over all points, it reached a higher silhouette than DM-EP in every run on every dataset. On five sets its partition was much worse. On Digits the silhouette rose from 0.453 to 0.955 while the ARI fell from 0.608 to 0.000, because the solution splits one point from the rest.
+
+\paragraph{Where the plain objective fails.} We see three failure modes.
+\begin{itemize}
+\item \emph{Outlier splits.} On Banknote and Digits, and on WDBC without the density filter, the best values belong to partitions that separate a handful of points. The fixed size limit of 1\% is too weak to prevent this.
+\item \emph{Noise bridges.} On Circles-noisy, noise points connect the two rings in the graph. DM-EP returns a median of 13.5 clusters (ARI 0.180), and fixing $k=2$ does not help (0.179).
+\item \emph{Too few clusters.} On Iris, Wine and Seeds the objective prefers $k=2$ over the three labelled classes. On Seeds the true $k$ would raise the ARI from 0.481 to 0.774. On Iris and Wine it would not, so there the geometry itself supports two groups.
+\end{itemize}
+
+\paragraph{Easy wins.} On five of the eight synthetic sets the connected components of the graph already recover the classes exactly. High scores there show only that a method respects the graph.
+
+With $f_0$, DM-EP still had the best average ARI rank among nine methods that must find $k$ (3.63), but a critical difference of 3.10 separated it only from DynMSC on Euclidean distances. Among all twelve methods it ranked second (5.27) behind spectral clustering given the true $k$ (4.27). These controls told us where to work: on the objective and the graph, not on the optimiser.

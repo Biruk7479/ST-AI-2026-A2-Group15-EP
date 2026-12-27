@@ -1,0 +1,15 @@
+\section{Introduction}\label{sec:intro}
+Many uses of clustering need more than a partition. An analyst also wants a few typical records that stand for each group. Medoids give exactly that, because each representative is a real data point, and they work with any dissimilarity~\cite{kaufman1990finding,schubert2021fasterpam}. The difficulty is shape. Real groups are often elongated, curved or unevenly dense, and assigning points to the nearest medoid in Euclidean space cuts such groups into convex pieces. A useful method for this setting has to pick real points, follow the shape of the data, find the number of clusters $k$ without labels, and still run on large datasets.
+
+Existing work solves parts of this problem. Scalable medoid methods reduce the quadratic cost of PAM~\cite{tiwari2023banditpam,capo2024l1,mathelin2025onebatch}, but keep Euclidean assignment and usually a fixed $k$. Density peak clustering (DPC) and its variants follow arbitrary shapes~\cite{rodriguez2014dpc,du2016dpcknn,liu2018snndpc}, but most need all pairwise distances or a manual choice of centres. Metaheuristics search the clustering space~\cite{das2008acde,omran2006dynamic,huang2025woa,khennak2023firefly}, but place centroids or keep $k$ fixed, and they are rarely compared with random search on the \emph{same} objective. Without that control, nobody can tell whether a reported gain comes from the search or from the objective.
+
+This paper studies both questions together. We formulate shape-aware medoid clustering as a search over sets of real points of any size, scored by a Medoid Silhouette on graph geodesics, and we search it with Evolutionary Programming (EP). We then ask what limits the result. On fifteen datasets the answer is clear: the objective, not the search. EP, a swarm and even random search often end in the same partition, and a dedicated optimiser of the plain silhouette reaches better values and worse clusters. This leads us to change the objective instead of the optimiser. The new objective adds a density-valley term, charges one-sided neighbour links more, and penalises clusters that are small for their $k$. We chose its constants on the original datasets, froze them, and tested them once on \HeldN{} datasets that had played no part in the design.
+
+Our contributions are:
+\begin{itemize}
+\item a label-free medoid formulation with variable $k$ on Fermat-weighted kNN geodesics, using a candidate pool so that memory grows linearly with the number of points;
+\item an EP engine with birth and death moves, compared with a swarm and random search on the same objective and budget;
+\item a diagnostic protocol (random search on the same objective, runs with the true $k$, and the connected components of the graph) that separates the objective from the search;
+\item a density-valley objective motivated by that diagnosis, and a held-out test against \NMeth{} other methods which shows that it repairs the diagnosed failures but does not raise the average;
+\item scaling measurements with approximate neighbour search up to 581{,}012 points, and up to 200 dimensions.
+\end{itemize}

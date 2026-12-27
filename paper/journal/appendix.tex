@@ -1,0 +1,17 @@
+\begin{appendices}
+\section{Tables for the diagnosis}\label{app:diag}
+These tables support Section~\ref{sec:diagnosis}. They use the \emph{plain} objective, so $f$ stands for $f_0$ of Eq.~\eqref{eq:plain} and DM-EP for the method with that objective and an uncharged graph. All stochastic methods ran with 30 seeds. A subscript $s$ means that $k$ was chosen by the silhouette, and DynMSC$_g$ is DynMSC on our geodesic distances. RS is random search. WOA-kMed is a whale-optimisation $k$-medoids baseline in the style of~\cite{huang2025woa}.
+
+\input{appendix/optim}
+\input{appendix/dynmsc}
+\input{appendix/misspec}
+\input{appendix/ablation}
+\input{appendix/kfound}
+\input{appendix/ari_free}
+\input{appendix/stats}
+\clearpage
+\section{Check of the pool bound}\label{app:pool}
+Table~\ref{tab:pooldist} checks Eq.~\eqref{eq:pool} on the 14 development sets with $N\le2{,}000$. The all-points reference is the best of 30 FasterPAM runs.
+
+\input{appendix/pool_distortion}
+\end{appendices}

@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\caption{Ablation by the number of reference clusters (the smallest, if a dataset has several references): mean ARI, and (found) the number of datasets where $k$ is found. The split was made after seeing the results.}\label{tab:abl_k}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{2--3 clusters (39 sets)} & \multicolumn{2}{c}{4--9 clusters (30 sets)} & \multicolumn{2}{c}{10 or more clusters (12 sets)} \\
+Variant & ARI & found & ARI & found & ARI & found \\
+\midrule
+DM-EP & 0.795 & 30 & 0.655 & 10 & 0.343 & 0 \\
+no Overlap, no Split & 0.794 & 29 & 0.662 & 7 & 0.428 & 1 \\
+no Overlap & 0.798 & 30 & 0.691 & 7 & 0.438 & 0 \\
+no Split & 0.784 & 28 & 0.637 & 8 & 0.341 & 0 \\
+one-sided links not charged & 0.751 & 29 & 0.650 & 8 & 0.359 & 1 \\
+fixed $n_{\min}$ & 0.798 & 30 & 0.675 & 10 & 0.355 & 0 \\
+DM-EP, plain objective & 0.741 & 23 & 0.679 & 10 & 0.438 & 2 \\
+\botrule
+\end{tabular}
+\end{table}

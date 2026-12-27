@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\caption{Ablation of the objective on the held-out suite (81 datasets). Columns as in Table~\ref{tab:held_free}; W/T/L and $p$ compare full DM-EP with the variant.}\label{tab:held_abl}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Method & rank & mean ARI & median ARI & mean NMI & $k$ found & W/T/L & $p$ \\
+\midrule
+DM-EP & 4.02 & 0.676 & 0.797 & 0.755 & 40 & -- & -- \\
+no Overlap & 3.45 & 0.705 & 0.867 & 0.785 & 37 & 10/48/23 & 0.274 \\
+fixed $n_{\min}$ & 3.70 & 0.686 & 0.861 & 0.765 & 40 & 8/54/19 & 0.274 \\
+no Overlap, no Split & 3.82 & 0.691 & 0.855 & 0.773 & 37 & 12/50/19 & 0.769 \\
+DM-EP, plain objective & 4.12 & 0.673 & 0.776 & 0.754 & 35 & 25/33/23 & 0.769 \\
+no Split & 4.43 & 0.664 & 0.766 & 0.745 & 36 & 13/67/1 & \textbf{0.017}$^{+}$ \\
+one-sided links not charged & 4.46 & 0.655 & 0.719 & 0.732 & 38 & 21/50/10 & 0.274 \\
+\botrule
+\end{tabular}
+\end{table}
