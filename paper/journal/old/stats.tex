@@ -1,0 +1,51 @@
+\begin{table*}[!htbp]
+\caption{Statistical summary over all datasets, for ARI and NMI. W/T/L: datasets on which the reference is significantly better / not different / worse than the baseline (two-sided Wilcoxon signed-rank test paired by seed, Holm across datasets, $\alpha=0.05$). Rank: Friedman average rank within the group (1 is best). $p$: two-sided Wilcoxon signed-rank test over the datasets on the per-dataset medians, Holm-adjusted across the baselines of the group; bold when $p<0.05$, with $^{+}$ if the reference is better and $^{-}$ if it is worse. CD: Nemenyi critical difference.}\label{tab:stats}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\fitbox{\begin{tabular}{@{}lcrrcrr@{}}
+\toprule
+ & \multicolumn{3}{c}{ARI} & \multicolumn{3}{c}{NMI} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Method & W/T/L & rank & $p$ & W/T/L & rank & $p$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{All baselines in one comparison (unified); reference DM-EP}} \\
+DM-EP & -- & 5.27 & -- & -- & 4.90 & -- \\
+SDPS & 3/12/0 & 6.27 & 1.000 & 3/12/0 & 6.10 & 0.543 \\
+RS & 3/11/1 & 5.97 & 1.000 & 3/12/0 & 5.63 & 1.000 \\
+DynMSC$_g$ & 8/6/1 & 7.33 & 0.284 & 8/6/1 & 7.07 & 0.218 \\
+K-Means++$_s$ & 7/5/3 & 6.43 & 1.000 & 7/5/3 & 6.27 & 0.980 \\
+WOA-kMed$_s$ & 7/5/3 & 6.30 & 1.000 & 7/5/3 & 6.60 & 0.948 \\
+DynMSC & 11/3/1 & 8.77 & 0.084 & 11/3/1 & 8.43 & 0.052 \\
+DBSCAN & 11/0/4 & 8.33 & 0.851 & 11/0/4 & 8.20 & 0.271 \\
+HDBSCAN & 8/5/2 & 6.53 & 1.000 & 7/5/3 & 6.40 & 0.543 \\
+FasterPAM & 6/3/6 & 6.30 & 1.000 & 7/4/4 & 7.43 & 0.980 \\
+DPC & 5/4/6 & 6.23 & 1.000 & 6/4/5 & 6.37 & 1.000 \\
+Spectral & 4/4/7 & 4.27 & 1.000 & 4/5/6 & 4.60 & 1.000 \\
+\textit{total W/T/L} & 73/58/34 & & & 74/61/30 & & \\
+\textit{Friedman $p$; CD} & \multicolumn{3}{c}{$p=0.025$; CD $=4.30$} & \multicolumn{3}{c}{$p=0.041$; CD $=4.30$} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Not told $k$; reference DM-EP}} \\
+DM-EP & -- & 3.63 & -- & -- & 3.47 & -- \\
+SDPS & 3/12/0 & 4.43 & 0.721 & 3/12/0 & 4.53 & 0.339 \\
+RS & 3/11/1 & 4.20 & 0.816 & 3/12/0 & 4.13 & 0.479 \\
+DynMSC$_g$ & 8/6/1 & 5.50 & 0.199 & 8/6/1 & 5.50 & 0.153 \\
+K-Means++$_s$ & 7/5/3 & 4.73 & 0.816 & 7/5/3 & 4.77 & 0.479 \\
+WOA-kMed$_s$ & 7/5/3 & 4.63 & 0.816 & 7/5/3 & 4.93 & 0.474 \\
+DynMSC & 11/3/1 & 6.77 & 0.061 & 11/3/1 & 6.63 & \textbf{0.038}$^{+}$ \\
+DBSCAN & 11/0/4 & 6.27 & 0.568 & 11/0/4 & 6.27 & 0.181 \\
+HDBSCAN & 8/5/2 & 4.83 & 0.721 & 7/5/3 & 4.77 & 0.339 \\
+\textit{total W/T/L} & 58/47/15 & & & 57/48/15 & & \\
+\textit{Friedman $p$; CD} & \multicolumn{3}{c}{$p=0.014$; CD $=3.10$} & \multicolumn{3}{c}{$p=0.015$; CD $=3.10$} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Told the true $k$; reference DM-EP$_k$}} \\
+DM-EP$_k$ & -- & 3.23 & -- & -- & 3.03 & -- \\
+K-Means++ & 7/4/4 & 3.83 & 1.000 & 9/2/4 & 4.17 & 0.865 \\
+FasterPAM & 6/5/4 & 3.83 & 1.000 & 9/2/4 & 3.97 & 0.865 \\
+DPC & 6/5/4 & 3.50 & 1.000 & 6/5/4 & 3.23 & 0.865 \\
+WOA-kMed & 8/3/4 & 4.07 & 1.000 & 8/4/3 & 4.13 & 0.865 \\
+Spectral & 5/4/6 & 2.53 & 1.000 & 4/4/7 & 2.47 & 0.865 \\
+\textit{total W/T/L} & 32/21/22 & & & 36/17/22 & & \\
+\textit{Friedman $p$; CD} & \multicolumn{3}{c}{$p=0.16$; CD $=1.95$} & \multicolumn{3}{c}{$p=0.031$; CD $=1.95$} \\
+\botrule
+\end{tabular}}
+\end{table*}

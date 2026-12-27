@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\caption{Development sets: median ARI over 10 seeds; in brackets the median $k$ found. The constants of the density-valley objective were chosen on 14 of these sets (all but Pendigits), so this table shows fit, not evidence of generalisation. Spectral and Genie are told $k$.}\label{tab:dev}
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{DM-EP objective} & \multicolumn{2}{c}{new objective} & & & \multicolumn{2}{c}{told $k$} \\
+Dataset & $k$ & plain & new & swarm & random & DM-EP$_k$ & HDBSCAN & Spectral & Genie \\
+\midrule
+Iris & 3 & 0.57 (2) & 0.57 (2) & 0.57 & 0.57 & 0.44 & 0.56 & 0.48 & \textbf{0.64} \\
+Wine & 3 & 0.45 (2) & 0.41 (2) & 0.41 & 0.41 & 0.73 & 0.34 & \textbf{0.88} & 0.74 \\
+Seeds & 3 & 0.48 (2) & 0.48 (2) & 0.48 & 0.45 & \textbf{0.78} & 0.21 & 0.77 & 0.38 \\
+WDBC & 2 & 0.16 (2) & 0.56 (2) & 0.56 & 0.49 & 0.56 & 0.16 & \textbf{0.72} & 0.43 \\
+Banknote & 2 & 0.25 (13.5) & \textbf{0.96} (2) & \textbf{0.96} & 0.93 & \textbf{0.96} & 0.30 & 0.00 & \textbf{0.96} \\
+Digits & 10 & 0.59 (9) & 0.67 (8) & 0.13 & 0.43 & \textbf{0.70} & 0.11 & \textbf{0.70} & 0.64 \\
+Pendigits & 10 & 0.44 (9) & 0.12 (2) & 0.00 & 0.12 & 0.62 & 0.26 & 0.68 & \textbf{0.70} \\
+Blobs-convex & 3 & \textbf{1.00} (3) & \textbf{1.00} (3) & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+Blobs-mild & 3 & \textbf{1.00} (3) & \textbf{1.00} (3) & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+Blobs-hard & 3 & 0.82 (2) & 0.82 (2) & 0.82 & 0.82 & 0.91 & \textbf{1.00} & \textbf{1.00} & 0.60 \\
+Moons & 2 & \textbf{1.00} (2) & \textbf{1.00} (2) & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+Moons-noisy & 2 & 0.65 (2) & 0.65 (2) & 0.65 & 0.70 & 0.70 & 0.06 & 0.57 & \textbf{0.97} \\
+Circles & 2 & \textbf{1.00} (2) & \textbf{1.00} (2) & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+Circles-noisy & 2 & 0.18 (14.5) & 0.62 (3) & 0.35 & 0.34 & 0.35 & 0.59 & 0.39 & \textbf{1.00} \\
+Spirals & 2 & 0.71 (2) & \textbf{1.00} (2) & \textbf{1.00} & 0.99 & \textbf{1.00} & 0.19 & 0.52 & \textbf{1.00} \\
+\midrule
+Mean & & 0.62 & 0.72 & 0.66 & 0.68 & 0.78 & 0.52 & 0.71 & 0.80 \\
+\botrule
+\end{tabular}
+\end{table}

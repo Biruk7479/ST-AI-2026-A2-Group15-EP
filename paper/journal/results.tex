@@ -1,0 +1,68 @@
+\section{Results with the density-valley objective}\label{sec:results}
+
+\subsection{Development sets}\label{sec:devres}
+Table~\ref{tab:dev} shows what the new objective was designed to do. It removes the outlier split on Banknote (ARI 0.25 to 0.96, two clusters instead of a median of 13.5), solves Spirals (0.71 to 1.00), and improves WDBC (0.16 to 0.56) and Circles-noisy (0.18 to 0.62, although it finds three clusters instead of two). The mean rises from 0.62 to 0.72. Two failures remain. Iris, Wine and Seeds still get two clusters. On Pendigits, the only development set not used to choose the constants, the result drops from 0.44 to 0.12, because the new objective merges ten digit classes into two groups. That drop already warned us that the gain might not carry over.
+
+\input{tables/dev}
+
+\subsection{Held-out suite: methods that must find $k$}\label{sec:heldres}
+Table~\ref{tab:held_free} and Fig.~\ref{fig:held} give the results on the \HeldN{} held-out datasets. DM-EP has the best average rank (4.94), the highest mean ARI (0.676) and NMI (0.755), and finds a reference $k$ on 40 datasets, the same number as HDBSCAN (noise not counted as a cluster) and more than any other method. It is significantly better than OPTICS, CLASSIX, eigengap spectral clustering, ACDE and ACPSO. It is \emph{not} significantly better than HDBSCAN (0.658), Gaussian mixtures, K-Means with the silhouette, or DBSCAN.
+
+\input{tables/held_free}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/held.pdf}
+\caption{Held-out suite. Left: ARI per dataset, with average ranks in brackets; line: median, diamond: mean. Right: density-valley against plain objective, one point per dataset. Blue: the new objective is better by more than 0.01; orange: worse.}\label{fig:held}
+\end{figure}
+
+\paragraph{The new objective does not win on average.} This is the main negative result of the paper. On the held-out sets the plain objective reaches a mean ARI of 0.673, practically the same as the new one (25 wins, 33 ties, 23 losses, adjusted $p=1$). The averages hide two opposite effects. On the 39 sets with two or three reference clusters the new objective is better (0.795 against 0.741) and finds $k$ on 30 sets instead of 23. On the 12 sets with ten or more clusters it is worse (0.343 against 0.438) and never finds $k$. In between (30 sets) the two are close (0.655 against 0.679). We made this split after seeing the results, so it is a description and not a test. The development sets have two or three clusters in 13 of 15 cases, which explains the bias: the constants were chosen where merging is rarely punished.
+
+\paragraph{Ablation.} Table~\ref{tab:held_abl} removes one part at a time. The Split term helps (0.664 without it, adjusted $p=0.017$). Charging one-sided links adds 0.02, which is not significant. The Overlap term is the part that does not transfer. Without it the mean is 0.705 and the rank improves, though not significantly ($p=0.274$). Overlap penalises neighbouring clusters that touch, and the loss is largest on \textsf{s2} (15 overlapping Gaussian clusters), where the median ARI drops by 0.83 against the plain objective. Section~\ref{sec:failures} examines that case. We keep the frozen configuration as our result. The variant without Overlap is a hypothesis for new data, since choosing it now would mean tuning on the test sets.
+
+\input{tables/held_abl}
+
+Table~\ref{tab:abl_k} splits the same runs by the number of reference clusters. With two or three clusters, the variants that charge one-sided links all lie between 0.784 and 0.798, while the variant that does not charge them falls to 0.751. In this range the graph matters more than any single term, and most of the gain over the plain objective (0.741) comes from it. With ten or more clusters the picture is reversed. Every variant that contains Overlap lies between 0.341 and 0.359, and every variant without it, the plain objective included, between 0.428 and 0.438. The loss on many clusters can therefore be traced to this one term. Split has a small positive effect in the first two groups and almost none in the third. The relative size limit does not pay off on this suite: the fixed limit is slightly better in all three groups.
+
+\input{tables/abl_k}
+
+\subsection{Is it still the objective?}\label{sec:search2}
+On the development sets the search hardly mattered. The larger suite gives a more detailed answer. On the same new objective, DM-EP reached a lower median $f$ than the swarm on 49 of 81 sets (10 equal, 22 higher; Wilcoxon over datasets, $p=0.009$) and than random search on 75 ($p<0.001$). Its mean ARI is higher by about 0.04 than either, and both differences are significant (adjusted $p=0.003$). So the EP search does help once the datasets are varied enough. Even so, 50 of the 81 sets give the same ARI, within 0.01, for DM-EP and the swarm.
+
+The objective costs more than the search. DM-EP returns a wrong $k$ on 41 sets, with too few clusters on 34 of them. Where it finds $k$, its mean ARI is 0.886; elsewhere it is 0.471. Giving it the true $k$ raises the mean from 0.698 to 0.761 on the 78 sets where that is possible. The choice of $k$ by a label-free objective is therefore the largest remaining problem.
+
+\subsection{Failure cases}\label{sec:failures}
+A wrong $k$ can have two causes. Either the objective gives the wrong partition a better value, or the search misses a better one. To tell them apart, we compare the values of $f$ that DM-EP reached with those of partitions that have a reference $k$. For the latter we take the ten runs with $k$ given and, in addition, the partition obtained by placing one medoid in each reference class. This uses the labels and serves only as a diagnosis. Since these are candidates and not proven optima, the comparison can overstate the share of the objective, but not that of the search.
+
+On 38 of the 41 held-out sets with a wrong $k$ a reference $k$ lies within our limit. On 35 of these the best of the ten DM-EP runs has a lower $f$ than every candidate with a reference $k$, and on 33 even the median run does. A better optimiser of the same objective would not be led to the candidates there. The three exceptions are \textsf{s2}, \textsf{s4} and \textsf{trapped\_lovers}. On all seven development sets with a wrong $k$ the best run again beats the candidates. Table~\ref{tab:failures} breaks down six cases and Fig.~\ref{fig:failures} shows two of them.
+
+\input{tables/failures}
+
+\paragraph{Iris, Wine and Seeds: two groups fit better than three.} In all three sets, going from two clusters to three lowers the silhouette and raises Overlap, so both main parts of $f$ vote for $k=2$. Iris is the clearest case. Two of its species form one continuous region, and merging them gives a silhouette of 0.962 against 0.625 for the medoids of the three species. The new terms were meant to detect valleys, and between these classes our graph shows hardly any. On Wine and Seeds the partition is good once $k$ is known (ARI 0.732 and 0.784), so only the choice of $k$ fails. On Iris the best partition with three clusters splits the well separated species instead (ARI 0.440). There the objective fails even with $k$ given.
+
+\paragraph{Pendigits: classes that touch.} The ten reference medoids give an ARI of 0.790 and a \emph{better} silhouette than the two clusters DM-EP returns (0.584 against 0.534). Overlap reverses the order: its weighted value is 0.477 for ten clusters and 0.232 for two, which outweighs the gain in silhouette and in Split. The pool and the graph are adequate here, and the Overlap term alone causes the error.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{figures/failures.pdf}
+\caption{Two failures; for each, the reference and a typical DM-EP run (the run whose ARI is closest to the median). Stars mark the medoids.}\label{fig:failures}
+\end{figure}
+
+\paragraph{Circles-noisy: noise between the rings.} The rings are joined by noise points. DM-EP keeps the inner ring nearly whole and cuts the outer one in two, with part of the outer ring attached to the inner one. The best partition with $k=2$ has almost the same objective value ($-0.285$ against $-0.292$) but a much lower ARI (0.349), so giving $k$ does not repair this case. Charging one-sided links weakens the bridges and does not remove them.
+
+\paragraph{Overlapping Gaussians (s2): the search gets stuck.} This case is different. The 15 reference medoids have the lowest value of all ($-0.511$), so the objective ranks the right answer first, but no run finds it. Six of the ten runs stop at $k=2$, and the others end between 5 and 13 clusters. Without Overlap the same search ends with 13 to 15 clusters in all ten runs. The term therefore does harm in a second way: even where it leaves the best partition in place, it makes that partition harder to reach. Restarts help a little. Keeping, on each dataset, the run with the lowest objective value out of ten needs no labels and raises the mean ARI over the suite from 0.676 to 0.689; for the plain objective it rises from 0.673 to 0.698.
+
+\paragraph{What follows.} Except for the noise bridges, these failures share a contributing cause: a penalty on touching clusters that does not adapt to how many clusters there are. This is a more specific target than ``a better objective'': a separation term should compare each pair of neighbours with what is usual in the same dataset, and it should be tested for the search landscape it creates as well as for its minimum. We leave this to future work, because any repair made now would be tuned to the sets on which we found the problem.
+
+\subsection{Held-out suite: methods told $k$}
+With $k$ given, DM-EP$_k$ is level with the best methods we tested (Table~\ref{tab:held_told}). Genie has the best mean (0.786), followed by DM-EP$_k$ and spectral clustering (both 0.761) and SNN-DPC (0.724), and none of these differ significantly. DM-EP$_k$ is significantly better than DPC, DPC-KNN, K-Means++, FasterPAM and kernel $k$-medoids. Kernel $k$-medoids has the lowest mean (0.432), so a Gaussian kernel with one global width is no substitute for graph geodesics here. Genie is also far faster. It does not return medoids and needs $k$, so the choice between the two depends on whether representatives and an estimate of $k$ are needed.
+
+\input{tables/held_told}
+
+\subsection{Scaling with approximate neighbour search}\label{sec:scaling}
+\input{scaling}
+
+\section{Discussion}\label{sec:discussion}
+\paragraph{What the held-out test changed.} Had we stopped at the development sets, we would have reported a gain of 0.10 in mean ARI from the new objective. The suite shows a gain of 0.003. The mechanism works for the failures it was built for, but the weights encode an expectation of few, well separated groups. We think this gap between development and held-out results is common in clustering papers, where the same small datasets serve for both design and evaluation.
+
+\paragraph{When to use DM-EP.} It suits data with few clusters of irregular shape, where a user wants real representatives and does not know $k$. It does not suit data with many touching, roughly Gaussian clusters. There, mixtures with the BIC (mean ARI 0.765 on the sets with ten or more clusters) or K-Means with the silhouette (0.751) are much better. It is slower than HDBSCAN, with a median of 3.9~s against 0.3~s on sets with at least 5{,}000 points.
+
+\paragraph{Limitations.} (i)~The constants of the new objective were chosen with the help of labels on small datasets, most of them with two or three clusters. (ii)~The held-out suite has mostly two-dimensional sets; only six come from real measurements, and on those the mean ARI is 0.16. (iii)~$k_{\max}=30$ excludes the correct answer on three sets. (iv)~CLASSIX and OPTICS ran with one global parameter setting; tuning per dataset would raise their scores. (v)~ACDE, ACPSO, DPC-KNN and SNN-DPC are our own implementations. (vi)~The suite used 10 seeds per method, which is enough for tests over datasets but not for tests within each of 81 datasets. (vii)~The density filter can remove a genuine sparse cluster, as on Blobs-hard.
