@@ -1,0 +1,30 @@
+\begin{table*}[!htbp]
+\caption{ARI of the methods that are \emph{not} told the number of clusters. \textit{Components}: connected components of the kNN graph, a diagnostic (not a competitor) showing what graph connectivity alone achieves.}\label{tab:ari_free}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\fitbox{\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Dataset & DM-EP & SDPS & RS & DynMSC$_g$ & K-Means++$_s$ & WOA-kMed$_s$ & DynMSC & DBSCAN & HDBSCAN & \textit{Components} \\
+\midrule
+Iris & \textbf{0.568} & \textbf{0.568}$^{\approx}$ & \textbf{0.568}$^{\approx}$ & \textbf{0.568}$^{\approx}$ & \textbf{0.568}$^{\approx}$ & \textbf{0.568}$^{\approx}$ & \textbf{0.568}$^{\approx}$ & 0.544$^{+}$ & 0.564$^{+}$ & \textit{0.000} \\
+Wine & 0.454 & 0.454$^{\approx}$ & 0.454$^{\approx}$ & 0.446$^{+}$ & \textbf{0.897}$^{-}$ & 0.777$^{-}$ & -0.005$^{+}$ & -0.007$^{+}$ & 0.342$^{+}$ & \textit{0.000} \\
+Seeds & \textbf{0.481} & \textbf{0.481}$^{\approx}$ & 0.476$^{\approx}$ & 0.465$^{+}$ & \textbf{0.481}$^{+}$ & 0.476$^{+}$ & 0.382$^{+}$ & 0.000$^{+}$ & 0.210$^{+}$ & \textit{0.000} \\
+Blobs-convex & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.883$^{+}$ & \textbf{1.000}$^{\approx}$ & \textit{1.000} \\
+Blobs-hard & 0.820 & 0.820$^{\approx}$ & 0.820$^{\approx}$ & \textbf{1.000}$^{-}$ & 0.995$^{-}$ & \textbf{1.000}$^{-}$ & \textbf{1.000}$^{-}$ & 0.968$^{-}$ & \textbf{1.000}$^{-}$ & \textit{1.000} \\
+Blobs-mild & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.942$^{+}$ & \textbf{1.000}$^{\approx}$ & \textit{1.000} \\
+Circles & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.113$^{+}$ & 0.117$^{+}$ & 0.105$^{+}$ & 0.550$^{+}$ & \textbf{1.000}$^{\approx}$ & \textit{1.000} \\
+Circles-noisy & 0.180 & 0.183$^{\approx}$ & 0.237$^{\approx}$ & 0.156$^{+}$ & 0.115$^{+}$ & 0.111$^{+}$ & 0.112$^{+}$ & \textbf{0.596}$^{-}$ & 0.586$^{-}$ & \textit{0.000} \\
+Moons & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.185$^{+}$ & 0.236$^{+}$ & 0.184$^{+}$ & 0.411$^{+}$ & \textbf{1.000}$^{\approx}$ & \textit{1.000} \\
+Moons-noisy & 0.652 & 0.652$^{\approx}$ & 0.665$^{\approx}$ & 0.639$^{\approx}$ & 0.461$^{+}$ & 0.472$^{+}$ & 0.472$^{+}$ & \textbf{0.869}$^{-}$ & 0.064$^{+}$ & \textit{0.000} \\
+Spirals & \textbf{0.705} & \textbf{0.705}$^{\approx}$ & \textbf{0.705}$^{\approx}$ & 0.211$^{+}$ & 0.091$^{+}$ & 0.095$^{+}$ & 0.092$^{+}$ & 0.157$^{+}$ & 0.188$^{+}$ & \textit{0.000} \\
+WDBC & 0.161 & 0.161$^{\approx}$ & 0.244$^{-}$ & 0.005$^{+}$ & 0.654$^{-}$ & \textbf{0.656}$^{-}$ & 0.007$^{+}$ & 0.015$^{+}$ & 0.156$^{+}$ & \textit{0.000} \\
+Banknote & 0.241 & -0.003$^{+}$ & -0.003$^{+}$ & -0.003$^{+}$ & 0.101$^{+}$ & 0.058$^{+}$ & 0.050$^{+}$ & \textbf{0.719}$^{-}$ & 0.298$^{\approx}$ & \textit{-0.003} \\
+Digits & \textbf{0.608} & 0.004$^{+}$ & 0.009$^{+}$ & 0.000$^{+}$ & 0.607$^{\approx}$ & 0.468$^{\approx}$ & -0.000$^{+}$ & 0.000$^{+}$ & 0.106$^{+}$ & \textit{0.000} \\
+Pendigits & 0.386 & 0.107$^{+}$ & 0.107$^{+}$ & 0.000$^{+}$ & \textbf{0.446}$^{\approx}$ & 0.424$^{\approx}$ & 0.002$^{+}$ & 0.001$^{+}$ & 0.262$^{+}$ & \textit{0.000} \\
+\midrule
+W/T/L of DM-EP & -- & 3/12/0 & 3/11/1 & 8/6/1 & 7/5/3 & 7/5/3 & 11/3/1 & 11/0/4 & 8/5/2 & \\
+Average rank & 3.63 & 4.43 & 4.20 & 5.50 & 4.73 & 4.63 & 6.77 & 6.27 & 4.83 & \\
+\botrule
+\end{tabular}}
+\par\smallskip\noindent\parbox{\linewidth}{\footnotesize Median over 30 seeds (deterministic methods: their single value). Markers on a baseline compare it with DM-EP: $^{+}$ DM-EP significantly better, $^{-}$ significantly worse, $^{\approx}$ no significant difference (two-sided Wilcoxon signed-rank, paired by seed, Holm across datasets, $\alpha=0.05$). W/T/L counts these per column. Best median per row in bold. Friedman test over the 15 datasets: $p=0.014$. Nemenyi critical difference of the average ranks: 3.10; DM-EP differs by more than this only from DynMSC.}
+\end{table*}

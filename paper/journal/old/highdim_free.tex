@@ -1,0 +1,27 @@
+\begin{table*}[!htbp]
+\caption{High-dimensional study, methods \emph{not} told $k$: median ARI over 30 seeds on three shapes lifted to $D$ dimensions ($N=1{,}000$). Markers, W/T/L and ranks as in Table~\ref{tab:ari_free}. \textit{Components}: connected components of the kNN graph (diagnostic).}\label{tab:highdim_free}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\fitbox{\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Dataset & DM-EP & SDPS & RS & DynMSC$_g$ & K-Means++$_s$ & WOA-kMed$_s$ & DynMSC & DBSCAN & HDBSCAN & \textit{Components} \\
+\midrule
+Moons, $D=10$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.512$^{+}$ & 0.508$^{+}$ & 0.527$^{+}$ & 0.996$^{+}$ & \textbf{1.000}$^{\approx}$ & \textit{1.000} \\
+Moons, $D=50$ & \textbf{0.972} & \textbf{0.972}$^{\approx}$ & 0.949$^{+}$ & 0.968$^{+}$ & 0.512$^{+}$ & 0.462$^{+}$ & 0.538$^{+}$ & 0.000$^{+}$ & 0.854$^{+}$ & \textit{0.000} \\
+Moons, $D=100$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.504$^{+}$ & 0.490$^{+}$ & 0.512$^{+}$ & 0.000$^{+}$ & 0.903$^{+}$ & \textit{1.000} \\
+Moons, $D=200$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.518$^{+}$ & 0.504$^{+}$ & 0.538$^{+}$ & 0.000$^{+}$ & 0.874$^{+}$ & \textit{1.000} \\
+Circles, $D=10$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.155$^{+}$ & -0.001$^{+}$ & 0.185$^{+}$ & \textbf{1.000}$^{\approx}$ & 0.998$^{+}$ & \textit{1.000} \\
+Circles, $D=50$ & 0.247 & 0.247$^{\approx}$ & \textbf{0.260}$^{\approx}$ & 0.230$^{+}$ & -0.001$^{+}$ & -0.001$^{+}$ & -0.000$^{+}$ & 0.000$^{+}$ & 0.213$^{+}$ & \textit{0.000} \\
+Circles, $D=100$ & 0.192 & 0.186$^{\approx}$ & \textbf{0.233}$^{\approx}$ & 0.188$^{\approx}$ & -0.001$^{+}$ & -0.001$^{+}$ & -0.001$^{+}$ & 0.000$^{+}$ & 0.200$^{\approx}$ & \textit{0.000} \\
+Circles, $D=200$ & 0.169 & 0.080$^{\approx}$ & 0.047$^{+}$ & \textbf{0.217}$^{-}$ & -0.001$^{+}$ & -0.001$^{+}$ & -0.000$^{+}$ & 0.000$^{+}$ & 0.153$^{\approx}$ & \textit{0.000} \\
+Blobs, $D=10$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.972$^{+}$ & \textbf{1.000}$^{\approx}$ & \textit{1.000} \\
+Blobs, $D=50$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.993$^{+}$ & \textbf{1.000}$^{\approx}$ & \textit{1.000} \\
+Blobs, $D=100$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textit{1.000} \\
+Blobs, $D=200$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textit{1.000} \\
+\midrule
+W/T/L of DM-EP & -- & 0/12/0 & 2/10/0 & 2/9/1 & 8/4/0 & 8/4/0 & 8/4/0 & 9/3/0 & 5/7/0 & \\
+Average rank & 3.25 & 3.58 & 3.42 & 3.50 & 6.92 & 7.08 & 6.00 & 6.83 & 4.42 & \\
+\botrule
+\end{tabular}}
+\par\smallskip\noindent\parbox{\linewidth}{\footnotesize Median over 30 seeds (deterministic methods: their single value). Markers on a baseline compare it with DM-EP: $^{+}$ DM-EP significantly better, $^{-}$ significantly worse, $^{\approx}$ no significant difference (two-sided Wilcoxon signed-rank, paired by seed, Holm across datasets, $\alpha=0.05$). W/T/L counts these per column. Best median per row in bold. Friedman test over the 12 datasets: $p=8.5\times10^{-9}$. Nemenyi critical difference of the average ranks: 3.47; DM-EP differs by more than this only from K-Means++$_s$, WOA-kMed$_s$, DBSCAN.}
+\end{table*}

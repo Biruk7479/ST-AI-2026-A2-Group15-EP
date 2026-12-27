@@ -1,0 +1,27 @@
+\begin{table*}[!htbp]
+\caption{High-dimensional study, methods told the true $k$: median ARI over 30 seeds.}\label{tab:highdim_truek}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\fitbox{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Dataset & DM-EP$_k$ & K-Means++ & FasterPAM & DPC & WOA-kMed & Spectral \\
+\midrule
+Moons, $D=10$ & \textbf{1.000} & 0.512$^{+}$ & 0.506$^{+}$ & \textbf{1.000}$^{\approx}$ & 0.501$^{+}$ & \textbf{1.000}$^{\approx}$ \\
+Moons, $D=50$ & 0.972 & 0.512$^{+}$ & 0.446$^{+}$ & 0.972$^{\approx}$ & 0.480$^{+}$ & \textbf{1.000}$^{-}$ \\
+Moons, $D=100$ & \textbf{1.000} & 0.504$^{+}$ & 0.559$^{+}$ & 0.712$^{+}$ & 0.491$^{+}$ & \textbf{1.000}$^{\approx}$ \\
+Moons, $D=200$ & \textbf{1.000} & 0.518$^{+}$ & 0.427$^{+}$ & 0.000$^{+}$ & 0.522$^{+}$ & \textbf{1.000}$^{\approx}$ \\
+Circles, $D=10$ & \textbf{1.000} & -0.001$^{+}$ & -0.001$^{+}$ & 0.002$^{+}$ & -0.001$^{+}$ & \textbf{1.000}$^{\approx}$ \\
+Circles, $D=50$ & 0.247 & -0.001$^{+}$ & -0.001$^{+}$ & 0.003$^{+}$ & -0.001$^{+}$ & \textbf{1.000}$^{-}$ \\
+Circles, $D=100$ & 0.186 & -0.001$^{+}$ & -0.001$^{+}$ & -0.001$^{+}$ & -0.001$^{+}$ & \textbf{1.000}$^{-}$ \\
+Circles, $D=200$ & 0.097 & -0.001$^{+}$ & -0.001$^{+}$ & 0.012$^{+}$ & -0.001$^{+}$ & \textbf{1.000}$^{-}$ \\
+Blobs, $D=10$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+Blobs, $D=50$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+Blobs, $D=100$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+Blobs, $D=200$ & \textbf{1.000} & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.682$^{+}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+\midrule
+W/T/L of DM-EP$_k$ & -- & 8/4/0 & 8/4/0 & 7/5/0 & 8/4/0 & 0/8/4 \\
+Average rank & 2.38 & 4.21 & 4.54 & 3.67 & 4.21 & 2.00 \\
+\botrule
+\end{tabular}}
+\par\smallskip\noindent\parbox{\linewidth}{\footnotesize Median over 30 seeds (deterministic methods: their single value). Markers on a baseline compare it with DM-EP$_k$: $^{+}$ DM-EP$_k$ significantly better, $^{-}$ significantly worse, $^{\approx}$ no significant difference (two-sided Wilcoxon signed-rank, paired by seed, Holm across datasets, $\alpha=0.05$). W/T/L counts these per column. Best median per row in bold. Friedman test over the 12 datasets: $p=3.2\times10^{-5}$. Nemenyi critical difference of the average ranks: 2.18; DM-EP$_k$ differs by more than this only from no method.}
+\end{table*}

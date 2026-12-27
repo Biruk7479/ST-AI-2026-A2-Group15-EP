@@ -1,0 +1,29 @@
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{graphicx,multirow,amsmath,amssymb,amsfonts,amsthm,mathrsfs,xcolor,textcomp,manyfoot,booktabs,url,longtable}
+\usepackage{tikz}
+\newcommand{\fitbox}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+\newcommand{\cmark}{Y}
+\raggedbottom
+\renewcommand{\thesection}{S\arabic{section}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\title[Supplement]{Supplementary Information: Geodesic Medoid-Silhouette Clustering with a Density-Filtered Candidate Pool and Evolutionary Programming}
+\maketitle
+Sections S1 to S5 report the study of the \emph{plain} objective on the development sets (30 seeds). There, DM-EP denotes the method with the plain objective and an uncharged graph. Section S6 reports the held-out suite.
+\section{Clustering quality with the plain objective}\label{app:tables}
+\input{old/stats}\input{old/ari_free}\input{old/ari_truek}\input{old/kfound}\input{old/dynmsc}\input{old/misspec}\input{old/time}\clearpage
+\section{Search, ablation and sensitivity}\label{sec:schwefel}
+Convergence curves and step sizes are in Fig.~\ref{fig:conv}. The ABC rows refer to a hybrid that spends 20\% of the evaluations on Artificial-Bee-Colony onlooker moves.
+\begin{figure}[!htbp]\centering\includegraphics[width=0.95\textwidth]{figures/convergence.pdf}\\\includegraphics[width=0.45\textwidth]{figures/sigma.pdf}\caption{Best objective found so far (median and interquartile range, 30 seeds) and mean step size over the generations.}\label{fig:conv}\end{figure}
+\input{old/optim}\input{old/ablation}\input{old/sens}\input{old/abc}\clearpage
+\section{Check of the pool bound}\label{prop:coreset}
+The table checks Eq.~(5) of the paper on the 14 development sets with $N\le2{,}000$. The all-points reference is the best of 30 FasterPAM runs.
+\input{old/pool_distortion}
+\section{High-dimensional study}
+Moons, Circles and Blobs-mild were lifted to $D$ dimensions by adding Gaussian noise coordinates and a random rotation.
+\input{old/highdim_free}\input{old/highdim_truek}\input{old/highdim_scaling}\clearpage
+\section{Scaling of the plain objective with exact neighbour search}
+\input{old/scaling}
+\section{Held-out suite, every dataset}
+Methods from Genie to K-Means++ and DM-EP$_k$ are told $k$. A dash marks a reference $k$ above the limit $k_{\max}$ of our method.
+\input{tables/supp_all}
+\end{document}
